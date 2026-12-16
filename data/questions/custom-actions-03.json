@@ -1,0 +1,3441 @@
+[
+  {
+    "id": "GH200-CA-0109",
+    "category": "custom-actions",
+    "subcategory": "Marketplace",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "全GitHub利用者に向けてMarketplaceへ掲載するアクションの保管先は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "公開リポジトリ",
+        "explanation": "掲載の前提",
+        "id": "a"
+      },
+      {
+        "text": "社内限定リポジトリ",
+        "explanation": "公開要件外",
+        "id": "b"
+      },
+      {
+        "text": "組織の非公開リポジトリ",
+        "explanation": "組織内共有は掲載と異なる",
+        "id": "c"
+      },
+      {
+        "text": "個人の非公開リポジトリ",
+        "explanation": "一般公開されない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "掲載の前提。",
+    "references": [
+      {
+        "title": "GitHub · Marketplace",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace"
+      }
+    ],
+    "tags": [
+      "Marketplace",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0110",
+    "category": "custom-actions",
+    "subcategory": "Marketplace",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "Marketplaceの公開要件を満たしたアクションでも、リリースごとにGitHubによる手動コード審査の終了を待つ必要がある。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "審査待ちが前提ではない",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "要件を満たせば即時掲載される",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "要件を満たせば即時掲載される。",
+    "references": [
+      {
+        "title": "GitHub · Marketplace",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace"
+      }
+    ],
+    "tags": [
+      "Marketplace",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0111",
+    "category": "custom-actions",
+    "subcategory": "Marketplace",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "未使用の掲載名でも予約されていて使えないものを2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "自分の所有する組織名",
+        "explanation": "所有者本人の公開には例外がある",
+        "id": "a"
+      },
+      {
+        "text": "自作した固有の造語",
+        "explanation": "他の禁止条件に該当しなければ選べる",
+        "id": "b"
+      },
+      {
+        "text": "既存のMarketplaceカテゴリ名",
+        "explanation": "カテゴリとの一致は禁止",
+        "id": "c"
+      },
+      {
+        "text": "GitHubの機能名",
+        "explanation": "GitHubが予約する",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c",
+      "d"
+    ],
+    "explanation": "カテゴリとの一致は禁止。GitHubが予約する。",
+    "references": [
+      {
+        "title": "GitHub · Marketplace",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace"
+      }
+    ],
+    "tags": [
+      "Marketplace",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0112",
+    "category": "custom-actions",
+    "subcategory": "Marketplace",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "公開予定の名前が他ユーザーのアカウント名と一致し、既存掲載名とは異なる。該当ユーザーと無関係な組織が公開できるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "名前を変更する必要がある",
+        "explanation": "アカウント名の一致は所有者による公開に限る",
+        "id": "a"
+      },
+      {
+        "text": "認証済みなら可能",
+        "explanation": "認証バッジでは所有者要件を満たさない",
+        "id": "b"
+      },
+      {
+        "text": "カテゴリを変えれば可能",
+        "explanation": "名前の制約は共通",
+        "id": "c"
+      },
+      {
+        "text": "公開可能",
+        "explanation": "既存の掲載名以外にも条件あり",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "アカウント名の一致は所有者による公開に限る。",
+    "references": [
+      {
+        "title": "GitHub · Marketplace",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace"
+      }
+    ],
+    "tags": [
+      "Marketplace",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0113",
+    "category": "custom-actions",
+    "subcategory": "Marketplace",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Release Action画面で掲載チェックが無効で契約承諾リンクも見えない。組織メンバーがまず依頼すべきことは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "CIの再実行",
+        "explanation": "同意を代行しない",
+        "id": "a"
+      },
+      {
+        "text": "作者欄への記名",
+        "explanation": "任意メタデータ",
+        "id": "b"
+      },
+      {
+        "text": "所有者による開発者契約の承諾",
+        "explanation": "アカウント側の同意が必要",
+        "id": "c"
+      },
+      {
+        "text": "タグの作り直し",
+        "explanation": "契約状態は変わらない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "アカウント側の同意が必要。",
+    "references": [
+      {
+        "title": "GitHub · Marketplace",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace"
+      }
+    ],
+    "tags": [
+      "Marketplace",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0114",
+    "category": "custom-actions",
+    "subcategory": "Marketplace",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "公開手続きでリリースの発行者に必要なアカウント保護は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "組織の認証バッジのみ",
+        "explanation": "個人の認証要件とは別",
+        "id": "a"
+      },
+      {
+        "text": "OIDCのみ",
+        "explanation": "クラウド向け連携と混同",
+        "id": "b"
+      },
+      {
+        "text": "二要素認証",
+        "explanation": "掲載の公開手順に要求される",
+        "id": "c"
+      },
+      {
+        "text": "署名付きコミットのみ",
+        "explanation": "ログイン時の認証を代替しない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "掲載の公開手順に要求される。",
+    "references": [
+      {
+        "title": "GitHub · Marketplace",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace"
+      }
+    ],
+    "tags": [
+      "Marketplace",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0115",
+    "category": "custom-actions",
+    "subcategory": "Marketplace",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "掲載画面がメタデータのラベルに警告を出した。どのファイルを修正して再確認する？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "action.yml",
+        "explanation": "掲載情報の元となる定義",
+        "id": "a"
+      },
+      {
+        "text": "CODEOWNERS",
+        "explanation": "レビュー担当の指定",
+        "id": "b"
+      },
+      {
+        "text": "LICENSE",
+        "explanation": "利用許諾の文書",
+        "id": "c"
+      },
+      {
+        "text": "CIワークフロー",
+        "explanation": "検査の起動条件などを定義",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "掲載情報の元となる定義。",
+    "references": [
+      {
+        "title": "GitHub · Marketplace",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace"
+      }
+    ],
+    "tags": [
+      "Marketplace",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0116",
+    "category": "custom-actions",
+    "subcategory": "Marketplace",
+    "difficulty": "beginner",
+    "type": "boolean",
+    "question": "利用者が用途から探しやすくするための分類は主カテゴリに加え、副カテゴリを任意で指定できる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "追加カテゴリは省略可能",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "必ず2件でも1件限定でもない",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "追加カテゴリは省略可能。",
+    "references": [
+      {
+        "title": "GitHub · Marketplace",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace"
+      }
+    ],
+    "tags": [
+      "Marketplace",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0117",
+    "category": "custom-actions",
+    "subcategory": "Marketplace",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "リリース作成時にMarketplaceの版として利用者に示す値を記載する欄は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "作者欄",
+        "explanation": "開発者名用",
+        "id": "a"
+      },
+      {
+        "text": "タイトル欄",
+        "explanation": "リリースの見出し",
+        "id": "b"
+      },
+      {
+        "text": "タグ欄",
+        "explanation": "リリース版の識別子となる",
+        "id": "c"
+      },
+      {
+        "text": "カテゴリ欄",
+        "explanation": "分類の指定用",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "リリース版の識別子となる。",
+    "references": [
+      {
+        "title": "GitHub · Marketplace",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace"
+      }
+    ],
+    "tags": [
+      "Marketplace",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0118",
+    "category": "custom-actions",
+    "subcategory": "Marketplace",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "4件の掲載リリースを保持したまま製品全体の掲載を終了する。必要な手順は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "READMEを削除",
+        "explanation": "リリースの設定が残る",
+        "id": "a"
+      },
+      {
+        "text": "各リリースの掲載指定を外し更新",
+        "explanation": "公開した各版を個別に扱う",
+        "id": "b"
+      },
+      {
+        "text": "タグ名を変更",
+        "explanation": "掲載解除の設定にならない",
+        "id": "c"
+      },
+      {
+        "text": "最新版だけ掲載解除",
+        "explanation": "旧版が掲載されたまま",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "公開した各版を個別に扱う。",
+    "references": [
+      {
+        "title": "GitHub · Marketplace",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace"
+      }
+    ],
+    "tags": [
+      "Marketplace",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0119",
+    "category": "custom-actions",
+    "subcategory": "Marketplace",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "リポジトリを移管後、既存のMarketplaceページから後続版を配布したい。何がページとの対応を維持する？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "旧所有者名",
+        "explanation": "移管で変化する",
+        "id": "a"
+      },
+      {
+        "text": "リリースのタイトル",
+        "explanation": "版ごとに変えられる",
+        "id": "b"
+      },
+      {
+        "text": "固有のアクション名",
+        "explanation": "掲載を識別するキー",
+        "id": "c"
+      },
+      {
+        "text": "過去のコミットSHA",
+        "explanation": "版ごとに異なる",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "掲載を識別するキー。",
+    "references": [
+      {
+        "title": "GitHub · Marketplace",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace"
+      }
+    ],
+    "tags": [
+      "Marketplace",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0120",
+    "category": "custom-actions",
+    "subcategory": "Marketplace",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "アクションリポジトリを削除すると、Marketplaceの掲載は消えるが固有の掲載名は永久に予約される。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "永久予約ではない",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "掲載削除とともに名前は再利用可能になる",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "掲載削除とともに名前は再利用可能になる。",
+    "references": [
+      {
+        "title": "GitHub · Marketplace",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace"
+      }
+    ],
+    "tags": [
+      "Marketplace",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0121",
+    "category": "custom-actions",
+    "subcategory": "Marketplace",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "移管先組織のプロフィールはVerifiedだがMarketplaceの検証済み作成者ではない。移管時の影響を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "プロフィールの認証が自動継承",
+        "explanation": "2種類の認証は別",
+        "id": "a"
+      },
+      {
+        "text": "全リリースを再登録",
+        "explanation": "移管だけでは不要",
+        "id": "b"
+      },
+      {
+        "text": "作成者バッジを失う",
+        "explanation": "移管先が対象資格を持たない",
+        "id": "c"
+      },
+      {
+        "text": "新組織でも同じ掲載から次版を配布可能",
+        "explanation": "固有名で紐付く",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c",
+      "d"
+    ],
+    "explanation": "移管先が対象資格を持たない。固有名で紐付く。",
+    "references": [
+      {
+        "title": "GitHub · Marketplace",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace"
+      }
+    ],
+    "tags": [
+      "Marketplace",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0122",
+    "category": "custom-actions",
+    "subcategory": "Marketplace",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "検証済み作成者バッジが示す範囲は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "互換性の保証",
+        "explanation": "各版の動作は別途確認",
+        "id": "a"
+      },
+      {
+        "text": "作成者がパートナー組織として確認された",
+        "explanation": "開発元の確認を示す",
+        "id": "b"
+      },
+      {
+        "text": "全コードの監査済み",
+        "explanation": "個別実装の保証はない",
+        "id": "c"
+      },
+      {
+        "text": "全タグの固定",
+        "explanation": "リリース設定とは別",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "開発元の確認を示す。",
+    "references": [
+      {
+        "title": "GitHub · Marketplace",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace"
+      }
+    ],
+    "tags": [
+      "Marketplace",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0123",
+    "category": "custom-actions",
+    "subcategory": "immutable",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "イミュータブルリリースかどうかを利用者がWebで直接見分ける場所は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "最新リリース表示",
+        "explanation": "新旧の判定",
+        "id": "a"
+      },
+      {
+        "text": "組織プロフィールのVerified",
+        "explanation": "組織の確認",
+        "id": "b"
+      },
+      {
+        "text": "リリースタイトル下のImmutable表示",
+        "explanation": "該当版の状態を示す",
+        "id": "c"
+      },
+      {
+        "text": "ブランチ保護アイコン",
+        "explanation": "ブランチの設定",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "該当版の状態を示す。",
+    "references": [
+      {
+        "title": "GitHub · immutable",
+        "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases"
+      }
+    ],
+    "tags": [
+      "immutable",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0124",
+    "category": "custom-actions",
+    "subcategory": "immutable",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "イミュータブルとして配布後も修正できる項目を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "対応タグの参照先",
+        "explanation": "コミットは固定",
+        "id": "a"
+      },
+      {
+        "text": "添付バイナリ",
+        "explanation": "資産は変更不可",
+        "id": "b"
+      },
+      {
+        "text": "リリースタイトル",
+        "explanation": "表示用情報は編集可能",
+        "id": "c"
+      },
+      {
+        "text": "リリースノート",
+        "explanation": "解説文は固定対象外",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c",
+      "d"
+    ],
+    "explanation": "表示用情報は編集可能。解説文は固定対象外。",
+    "references": [
+      {
+        "title": "GitHub · immutable",
+        "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases"
+      }
+    ],
+    "tags": [
+      "immutable",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0125",
+    "category": "custom-actions",
+    "subcategory": "immutable",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "公開済みで固定されたプレリリースを同じファイルのまま正式版にする。必要な操作は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "プレリリース指定を解除",
+        "explanation": "状態の変更は許される",
+        "id": "a"
+      },
+      {
+        "text": "対応タグを付け直す",
+        "explanation": "既存リリースのタグは変更不可",
+        "id": "b"
+      },
+      {
+        "text": "バイナリを上書き",
+        "explanation": "資産の変更は禁止",
+        "id": "c"
+      },
+      {
+        "text": "必ず別リポジトリに移管",
+        "explanation": "状態変更に移管は不要",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "状態の変更は許される。",
+    "references": [
+      {
+        "title": "GitHub · immutable",
+        "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases"
+      }
+    ],
+    "tags": [
+      "immutable",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0126",
+    "category": "custom-actions",
+    "subcategory": "immutable",
+    "difficulty": "advanced",
+    "type": "boolean",
+    "question": "不変リリースを削除後にタグも削除すれば、そのタグ名を同じリポジトリで別のコミットに再利用できる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "名称の保護は残る",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "削除できても同じ名前は再利用できない",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "削除できても同じ名前は再利用できない。",
+    "references": [
+      {
+        "title": "GitHub · immutable",
+        "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases"
+      }
+    ],
+    "tags": [
+      "immutable",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0127",
+    "category": "custom-actions",
+    "subcategory": "immutable",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "元リポジトリを消して同名で作り直した場合、以前の不変リリースに使われたタグ名はどうなる？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "全て再利用可能",
+        "explanation": "過去の保護が残る",
+        "id": "a"
+      },
+      {
+        "text": "引き続き再利用禁止",
+        "explanation": "同名復活による差し替えも防ぐ",
+        "id": "b"
+      },
+      {
+        "text": "1日後なら可能",
+        "explanation": "時限式の保護ではない",
+        "id": "c"
+      },
+      {
+        "text": "プレリリースなら可能",
+        "explanation": "タグ名の保護に反する",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "同名復活による差し替えも防ぐ。",
+    "references": [
+      {
+        "title": "GitHub · immutable",
+        "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases"
+      }
+    ],
+    "tags": [
+      "immutable",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0128",
+    "category": "custom-actions",
+    "subcategory": "immutable",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "不変リリースの作成で自動生成されるリリース証明に記録されるものを2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "タグとコミットSHA",
+        "explanation": "版とソースを対応させる",
+        "id": "a"
+      },
+      {
+        "text": "公開したリリース資産",
+        "explanation": "配布物の整合性を検証できる",
+        "id": "b"
+      },
+      {
+        "text": "全依存の脆弱性判定",
+        "explanation": "脆弱性診断とは別の仕組み",
+        "id": "c"
+      },
+      {
+        "text": "将来のmain先端",
+        "explanation": "後続変更は証明の対象外",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "版とソースを対応させる。配布物の整合性を検証できる。",
+    "references": [
+      {
+        "title": "GitHub · immutable",
+        "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases"
+      }
+    ],
+    "tags": [
+      "immutable",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0129",
+    "category": "custom-actions",
+    "subcategory": "immutable",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "OS別バイナリを順番に生成して不変リリースにまとめる。適切な順序は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "下書きに全資産を添付して公開",
+        "explanation": "固定前に配布物を揃える",
+        "id": "a"
+      },
+      {
+        "text": "不足分を同名タグで再発行",
+        "explanation": "タグ名の再利用は禁止",
+        "id": "b"
+      },
+      {
+        "text": "空のまま公開し後で追加",
+        "explanation": "資産が固定される前に添付する必要がある",
+        "id": "c"
+      },
+      {
+        "text": "公開後に順次差し替え",
+        "explanation": "公開で固定される",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "固定前に配布物を揃える。",
+    "references": [
+      {
+        "title": "GitHub · immutable",
+        "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases"
+      }
+    ],
+    "tags": [
+      "immutable",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0130",
+    "category": "custom-actions",
+    "subcategory": "release",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "公式のリリース運用例では、開発中のmainに毎回依存コード一式をコミットする必要がある。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "タグ付きコミットと開発用を区別する",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "リリース時にビルドして依存を配布用コミットに限定する例が示される",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "リリース時にビルドして依存を配布用コミットに限定する例が示される。",
+    "references": [
+      {
+        "title": "GitHub · release",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/release-and-maintain-actions"
+      }
+    ],
+    "tags": [
+      "release",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0131",
+    "category": "custom-actions",
+    "subcategory": "testing",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "開発ブランチのpushテストは成功した。さらにpull_requestテストで確認できることは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "Marketplace契約の自動承諾",
+        "explanation": "テストとは無関係",
+        "id": "a"
+      },
+      {
+        "text": "公開タグの不変性",
+        "explanation": "イベントだけでは証明しない",
+        "id": "b"
+      },
+      {
+        "text": "マージ結果での動作",
+        "explanation": "統合後の組み合わせを検証できる",
+        "id": "c"
+      },
+      {
+        "text": "全利用者での互換性",
+        "explanation": "実行した構成に限定される",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "統合後の組み合わせを検証できる。",
+    "references": [
+      {
+        "title": "GitHub · testing",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/release-and-maintain-actions"
+      }
+    ],
+    "tags": [
+      "testing",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0132",
+    "category": "custom-actions",
+    "subcategory": "testing",
+    "difficulty": "exam",
+    "type": "single",
+    "question": "外部API連携を含むアクションで単体テストだけで見逃す結合不良を減らす。妥当な追加策は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "構文検査だけ追加",
+        "explanation": "応答処理は実行されない",
+        "id": "a"
+      },
+      {
+        "text": "テスト用APIと接続する一連の動作試験",
+        "explanation": "認証と応答処理まで検証できる",
+        "id": "b"
+      },
+      {
+        "text": "リリース作成だけ確認",
+        "explanation": "実行時の連携は未確認",
+        "id": "c"
+      },
+      {
+        "text": "全APIを固定モックに統一",
+        "explanation": "実サービスとの差を検出できない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "認証と応答処理まで検証できる。",
+    "references": [
+      {
+        "title": "GitHub · testing",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/release-and-maintain-actions"
+      }
+    ],
+    "tags": [
+      "testing",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  }
+,
+  {
+    "id": "GH200-CA-0133",
+    "category": "custom-actions",
+    "subcategory": "sharing",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "個人所有の非公開リポジトリ間でアクションを共有する。配布元のAccessで選ぶのは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "同じEnterprise全体",
+        "explanation": "個人所有とは境界が異なる",
+        "id": "a"
+      },
+      {
+        "text": "全フォーク",
+        "explanation": "所有者単位の指定と異なる",
+        "id": "b"
+      },
+      {
+        "text": "同じユーザー所有のリポジトリ",
+        "explanation": "同一個人内で利用可能にする",
+        "id": "c"
+      },
+      {
+        "text": "全公開リポジトリ",
+        "explanation": "非公開共有の範囲外",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "同一個人内で利用可能にする。",
+    "references": [
+      {
+        "title": "GitHub · sharing",
+        "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/share-across-private-repositories"
+      }
+    ],
+    "tags": [
+      "sharing",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0134",
+    "category": "custom-actions",
+    "subcategory": "sharing",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "組織内の非公開アクションを他の非公開リポジトリから呼べない。共有元で確認する画面は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "Secrets → Actions",
+        "explanation": "機密値管理用",
+        "id": "a"
+      },
+      {
+        "text": "Pages",
+        "explanation": "サイト公開用",
+        "id": "b"
+      },
+      {
+        "text": "Settings → Actions → General → Access",
+        "explanation": "配布元で利用範囲を設定する",
+        "id": "c"
+      },
+      {
+        "text": "Environments",
+        "explanation": "デプロイ条件用",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "配布元で利用範囲を設定する。",
+    "references": [
+      {
+        "title": "GitHub · sharing",
+        "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/share-with-your-organization"
+      }
+    ],
+    "tags": [
+      "sharing",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0135",
+    "category": "custom-actions",
+    "subcategory": "sharing",
+    "difficulty": "advanced",
+    "type": "boolean",
+    "question": "非公開アクションの直接閲覧を許していない外部協力者でも、利用先の実行ログから内部情報を読める場合がある。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "共有先のログを通じ間接的に情報が見える",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "直接のリポジトリ権限だけでは判断できない",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "共有先のログを通じ間接的に情報が見える。",
+    "references": [
+      {
+        "title": "GitHub · sharing",
+        "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/share-with-your-organization"
+      }
+    ],
+    "tags": [
+      "sharing",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0136",
+    "category": "custom-actions",
+    "subcategory": "sharing",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "Enterprise内の共有アクションをダウンロードするためにランナーに渡される専用トークンの特徴を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "全リポジトリの書き込み",
+        "explanation": "取得用として過大",
+        "id": "a"
+      },
+      {
+        "text": "対象リポジトリの読み取り権限",
+        "explanation": "ダウンロード用に範囲を絞る",
+        "id": "b"
+      },
+      {
+        "text": "所有者のPATを複製",
+        "explanation": "個人の資格情報ではない",
+        "id": "c"
+      },
+      {
+        "text": "1時間で自動失効",
+        "explanation": "一時的なインストールトークンを使う",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "d"
+    ],
+    "explanation": "ダウンロード用に範囲を絞る。一時的なインストールトークンを使う。",
+    "references": [
+      {
+        "title": "GitHub · sharing",
+        "url": "https://docs.github.com/en/enterprise-cloud%40latest/actions/how-tos/reuse-automations/share-with-your-enterprise"
+      }
+    ],
+    "tags": [
+      "sharing",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0137",
+    "category": "custom-actions",
+    "subcategory": "sharing",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "Enterprise Cloudで同じ企業内のinternalとprivateの両方から呼びたい。一般公開せず条件を満たす配置は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "internalで共有禁止",
+        "explanation": "他のリポジトリから使えない",
+        "id": "a"
+      },
+      {
+        "text": "privateで企業内共有",
+        "explanation": "internalから呼べない",
+        "id": "b"
+      },
+      {
+        "text": "internalに配置し企業内共有を許可",
+        "explanation": "双方が対象にできる",
+        "id": "c"
+      },
+      {
+        "text": "公開して掲載だけ避ける",
+        "explanation": "ソースは一般公開される",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "双方が対象にできる。",
+    "references": [
+      {
+        "title": "GitHub · sharing",
+        "url": "https://docs.github.com/en/enterprise-cloud%40latest/actions/how-tos/reuse-automations/share-with-your-enterprise"
+      }
+    ],
+    "tags": [
+      "sharing",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0138",
+    "category": "custom-actions",
+    "subcategory": "sharing",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "同じEnterpriseの公開リポジトリなら企業内向けinternalアクションを直接参照できる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "企業の所有だけでは不十分",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "公開リポジトリはinternalの共有先にならない",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "公開リポジトリはinternalの共有先にならない。",
+    "references": [
+      {
+        "title": "GitHub · sharing",
+        "url": "https://docs.github.com/en/enterprise-cloud%40latest/actions/how-tos/reuse-automations/share-with-your-enterprise"
+      }
+    ],
+    "tags": [
+      "sharing",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0139",
+    "category": "custom-actions",
+    "subcategory": "sharing",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Enterprise Cloudで組織AとBの非公開リポジトリ間でアクションを使う。両組織は同じ企業に所属する。配布範囲で必要な条件は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "同一企業内の別組織も許可",
+        "explanation": "組織をまたぐ共有が可能になる",
+        "id": "a"
+      },
+      {
+        "text": "配布元だけ許可",
+        "explanation": "別の利用先を除外する",
+        "id": "b"
+      },
+      {
+        "text": "Marketplace掲載が必須",
+        "explanation": "企業内共有で足りる",
+        "id": "c"
+      },
+      {
+        "text": "Aだけ許可",
+        "explanation": "Bは対象外",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "組織をまたぐ共有が可能になる。",
+    "references": [
+      {
+        "title": "GitHub · sharing",
+        "url": "https://docs.github.com/en/enterprise-cloud%40latest/actions/how-tos/reuse-automations/share-with-your-enterprise"
+      }
+    ],
+    "tags": [
+      "sharing",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0140",
+    "category": "custom-actions",
+    "subcategory": "Composite",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "LinuxでビルドしmacOSで別ジョブを実行する処理全体を1つの定義として再利用したい。適切なものは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "Docker単体",
+        "explanation": "macOS要件にも合わない",
+        "id": "a"
+      },
+      {
+        "text": "Composite単体",
+        "explanation": "ジョブを内包しない",
+        "id": "b"
+      },
+      {
+        "text": "再利用ワークフロー",
+        "explanation": "ジョブごとにランナーを指定できる",
+        "id": "c"
+      },
+      {
+        "text": "JavaScript単体",
+        "explanation": "複数ジョブの定義ではない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "ジョブごとにランナーを指定できる。",
+    "references": [
+      {
+        "title": "GitHub · Composite",
+        "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "Composite",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0141",
+    "category": "custom-actions",
+    "subcategory": "Composite",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "利用元ジョブの準備処理と片付けの間に共通処理を差し込み、同じワークスペースで実行を続けたい。適切な方式は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "別ワークフローを手動起動",
+        "explanation": "同じジョブではない",
+        "id": "a"
+      },
+      {
+        "text": "Compositeを1ステップで呼ぶ",
+        "explanation": "前後に同一ジョブの処理を置ける",
+        "id": "b"
+      },
+      {
+        "text": "独立ジョブを順に定義",
+        "explanation": "同じ作業領域とは限らない",
+        "id": "c"
+      },
+      {
+        "text": "ジョブで再利用先を呼びstepsも追加",
+        "explanation": "呼び出しジョブ内に通常ステップを追加できない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "前後に同一ジョブの処理を置ける。",
+    "references": [
+      {
+        "title": "GitHub · Composite",
+        "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "Composite",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0142",
+    "category": "custom-actions",
+    "subcategory": "Composite",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "共通化後も各内部ステップの実行状況を個別にログUIで確認したい。Compositeより再利用ワークフローが適する理由は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "必ずデバッグログが有効",
+        "explanation": "別途設定が必要",
+        "id": "a"
+      },
+      {
+        "text": "失敗ログを公開しない",
+        "explanation": "分離表示とは違う",
+        "id": "b"
+      },
+      {
+        "text": "ログ保持が無期限",
+        "explanation": "保持設定は別",
+        "id": "c"
+      },
+      {
+        "text": "ジョブとステップを個別記録する",
+        "explanation": "処理の位置を追いやすい",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "処理の位置を追いやすい。",
+    "references": [
+      {
+        "title": "GitHub · Composite",
+        "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "Composite",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0143",
+    "category": "custom-actions",
+    "subcategory": "Composite",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "Compositeを直列に深くネストして共通処理を組む。公式比較表で示される深さの上限は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "20",
+        "explanation": "上限超過",
+        "id": "a"
+      },
+      {
+        "text": "4",
+        "explanation": "現在の表より少ない",
+        "id": "b"
+      },
+      {
+        "text": "10",
+        "explanation": "入れ子のCompositeは10まで",
+        "id": "c"
+      },
+      {
+        "text": "同じリポジトリなら無制限",
+        "explanation": "配置で制約は消えない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "入れ子のCompositeは10まで。",
+    "references": [
+      {
+        "title": "GitHub · Composite",
+        "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "Composite",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0144",
+    "category": "custom-actions",
+    "subcategory": "Composite",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "再利用ワークフローのYAMLをそのままアクションとしてMarketplaceへ公開できる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "掲載できる形式に差がある",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "Compositeは対象だが再利用ワークフロー自体は対象外",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "Compositeは対象だが再利用ワークフロー自体は対象外。",
+    "references": [
+      {
+        "title": "GitHub · Composite",
+        "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "Composite",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0145",
+    "category": "custom-actions",
+    "subcategory": "Composite",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "Composite内部で直接 secrets.KEY を参照したら解決できない。呼び出し側の値を必要な場合だけ渡すには？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "inheritをステップに追加",
+        "explanation": "再利用ワークフローの構文",
+        "id": "a"
+      },
+      {
+        "text": "呼び出し元から明示的な入力で渡す",
+        "explanation": "Compositeにはsecretsコンテキストがない",
+        "id": "b"
+      },
+      {
+        "text": "action.ymlにsecrets宣言",
+        "explanation": "ワークフローの受け口とは異なる",
+        "id": "c"
+      },
+      {
+        "text": "github.secretsを参照",
+        "explanation": "その配下ではない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "Compositeにはsecretsコンテキストがない。",
+    "references": [
+      {
+        "title": "GitHub · Composite",
+        "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/reusing-workflow-configurations"
+      },
+      {
+        "title": "GitHub · Composite",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      }
+    ],
+    "tags": [
+      "Composite",
+      "custom-actions",
+      "s."
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0146",
+    "category": "custom-actions",
+    "subcategory": "action-ref",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "公開リポジトリ acme/tools の lint ディレクトリにあるアクションの v2 を参照する記法は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "acme/tools/lint/action.yml@v2",
+        "explanation": "ファイルでなくディレクトリを指す",
+        "id": "a"
+      },
+      {
+        "text": "acme/tools@v2/lint",
+        "explanation": "ディレクトリの位置が不正",
+        "id": "b"
+      },
+      {
+        "text": "acme/lint@v2",
+        "explanation": "リポジトリが違う",
+        "id": "c"
+      },
+      {
+        "text": "acme/tools/lint@v2",
+        "explanation": "ディレクトリ指定の末尾に版を付ける",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "ディレクトリ指定の末尾に版を付ける。",
+    "references": [
+      {
+        "title": "GitHub · action-ref",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "action-ref",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0147",
+    "category": "custom-actions",
+    "subcategory": "action-ref",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Docker Hubに公開済みのイメージ acme/lint の stable タグをLinuxのステップから直接実行する。usesの値は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "./acme/lint",
+        "explanation": "作業領域内の参照",
+        "id": "a"
+      },
+      {
+        "text": "docker://acme/lint:stable",
+        "explanation": "イメージ参照とタグの組",
+        "id": "b"
+      },
+      {
+        "text": "acme/lint@stable",
+        "explanation": "GitHubリポジトリ参照",
+        "id": "c"
+      },
+      {
+        "text": "docker://acme/lint@stable",
+        "explanation": "タグの区切りが異なる",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "イメージ参照とタグの組。",
+    "references": [
+      {
+        "title": "GitHub · action-ref",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "action-ref",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0148",
+    "category": "custom-actions",
+    "subcategory": "action-ref",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "次のusesが参照する配布先は？",
+    "code": "steps:\n  - uses: docker://ghcr.io/acme/check:1",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "text": "Docker Hub",
+        "explanation": "ホストを明示している",
+        "id": "a"
+      },
+      {
+        "text": "GitHub Container Registry",
+        "explanation": "ホストがghcr.io",
+        "id": "b"
+      },
+      {
+        "text": "GitHub Pages",
+        "explanation": "静的配信用",
+        "id": "c"
+      },
+      {
+        "text": "Gitリポジトリの1ブランチ",
+        "explanation": "イメージ参照形式",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "ホストがghcr.io。",
+    "references": [
+      {
+        "title": "GitHub · action-ref",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "action-ref",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0149",
+    "category": "custom-actions",
+    "subcategory": "action-ref",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "GitHub.com上で同じリポジトリの actions/build をcheckoutなしに実行中のコミットから参照するには？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "actions/build@main",
+        "explanation": "別リポジトリのブランチ指定",
+        "id": "a"
+      },
+      {
+        "text": "$/actions/build@main",
+        "explanation": "refを併記できない",
+        "id": "b"
+      },
+      {
+        "text": "./actions/build",
+        "explanation": "ワークスペースへの展開が必要",
+        "id": "c"
+      },
+      {
+        "text": "$/actions/build",
+        "explanation": "自己参照は実行中の版に解決",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "自己参照は実行中の版に解決。",
+    "references": [
+      {
+        "title": "GitHub · action-ref",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "action-ref",
+      "custom-actions",
+      "b."
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0150",
+    "category": "custom-actions",
+    "subcategory": "action-ref",
+    "difficulty": "advanced",
+    "type": "boolean",
+    "question": "GitHub.com専用構成からGitHub Enterprise Serverへ移植するときも、$/tools/build をそのまま利用できる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "自己参照の提供範囲に注意",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "公式構文リファレンスではGHESは対象外",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "公式構文リファレンスではGHESは対象外。",
+    "references": [
+      {
+        "title": "GitHub · action-ref",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "action-ref",
+      "custom-actions",
+      "b."
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0151",
+    "category": "custom-actions",
+    "subcategory": "action-ref",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "GitHub.comでAがBのCompositeを呼び、ワークスペースにはAだけをcheckoutした。Bの記述と解決先の正しい組を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "$/helper は B側",
+        "explanation": "定義ファイルの所属元を参照",
+        "id": "a"
+      },
+      {
+        "text": "./helper は B側",
+        "explanation": "配布元を自動参照しない",
+        "id": "b"
+      },
+      {
+        "text": "./helper は A側",
+        "explanation": "展開された作業領域で解決",
+        "id": "c"
+      },
+      {
+        "text": "$/helper は A側",
+        "explanation": "呼び出し元へは切り替わらない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "c"
+    ],
+    "explanation": "定義ファイルの所属元を参照。展開された作業領域で解決。",
+    "references": [
+      {
+        "title": "GitHub · action-ref",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "action-ref",
+      "custom-actions",
+      "b."
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0152",
+    "category": "custom-actions",
+    "subcategory": "action-ref",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "checkoutでリポジトリをワークスペース配下の src に展開済み。展開後に修正した tools/check を使って動作確認したい。正しいusesは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "$/tools/check",
+        "explanation": "変更前の実行コミットが対象",
+        "id": "a"
+      },
+      {
+        "text": "./tools/check",
+        "explanation": "srcが不足",
+        "id": "b"
+      },
+      {
+        "text": "./src/tools/check",
+        "explanation": "既定作業場所から変更済みフォルダーを参照",
+        "id": "c"
+      },
+      {
+        "text": "./src/tools/check@main",
+        "explanation": "ローカルパスとrefの混同",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "既定作業場所から変更済みフォルダーを参照。",
+    "references": [
+      {
+        "title": "GitHub · action-ref",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "action-ref",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0153",
+    "category": "custom-actions",
+    "subcategory": "contexts",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Composite内で呼び出し元とは別に、実行されているアクションを配布した owner/repo をenvに設定したい。適切な参照は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "github.actor",
+        "explanation": "起動したユーザー",
+        "id": "a"
+      },
+      {
+        "text": "github.action_repository",
+        "explanation": "アクション側の所有者と名前",
+        "id": "b"
+      },
+      {
+        "text": "github.repository",
+        "explanation": "実行元リポジトリ",
+        "id": "c"
+      },
+      {
+        "text": "github.action_ref",
+        "explanation": "参照版",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "アクション側の所有者と名前。",
+    "references": [
+      {
+        "title": "GitHub · contexts",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      }
+    ],
+    "tags": [
+      "contexts",
+      "custom-actions",
+      "ow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0154",
+    "category": "custom-actions",
+    "subcategory": "contexts",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "acme/build@v3 を呼ぶCompositeで、指定された v3 を内側からenvに転記する参照は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "github.action_ref",
+        "explanation": "実行中のアクションのref",
+        "id": "a"
+      },
+      {
+        "text": "github.sha",
+        "explanation": "イベントに関連するSHA",
+        "id": "b"
+      },
+      {
+        "text": "github.action_status",
+        "explanation": "現時点の結果",
+        "id": "c"
+      },
+      {
+        "text": "github.ref",
+        "explanation": "イベントに対応するref",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "実行中のアクションのref。",
+    "references": [
+      {
+        "title": "GitHub · contexts",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      }
+    ],
+    "tags": [
+      "contexts",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0155",
+    "category": "custom-actions",
+    "subcategory": "contexts",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "Compositeの現在の実行結果を表す専用プロパティは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "github.action",
+        "explanation": "実行名またはステップID",
+        "id": "a"
+      },
+      {
+        "text": "github.action_status",
+        "explanation": "複合アクションの状態を表す",
+        "id": "b"
+      },
+      {
+        "text": "github.workflow",
+        "explanation": "ワークフロー名",
+        "id": "c"
+      },
+      {
+        "text": "github.action_path",
+        "explanation": "配置先",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "複合アクションの状態を表す。",
+    "references": [
+      {
+        "title": "GitHub · contexts",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      }
+    ],
+    "tags": [
+      "contexts",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0156",
+    "category": "custom-actions",
+    "subcategory": "contexts",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "IDなしのrunだけが同じジョブに2つ並ぶ。2つ目の github.action の値は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "__run_1",
+        "explanation": "番号は2番目を示さない",
+        "id": "a"
+      },
+      {
+        "text": "__run_2",
+        "explanation": "連番接尾辞で同一ジョブ内を区別",
+        "id": "b"
+      },
+      {
+        "text": "__run",
+        "explanation": "最初の値",
+        "id": "c"
+      },
+      {
+        "text": "run",
+        "explanation": "自動生成名の接頭辞がない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "連番接尾辞で同一ジョブ内を区別。",
+    "references": [
+      {
+        "title": "GitHub · contexts",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      }
+    ],
+    "tags": [
+      "contexts",
+      "custom-actions",
+      "b."
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  }
+,
+  {
+    "id": "GH200-CA-0157",
+    "category": "custom-actions",
+    "subcategory": "配置",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "社外にも公開するアクションを本体アプリの版から独立して管理したい。推奨の保管方法は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "アプリのsrcに混在",
+        "explanation": "同じ版管理に依存",
+        "id": "a"
+      },
+      {
+        "text": "Wikiだけで管理",
+        "explanation": "メタデータの配布先にならない",
+        "id": "b"
+      },
+      {
+        "text": "専用リポジトリに分離",
+        "explanation": "独立した変更追跡とリリースが容易",
+        "id": "c"
+      },
+      {
+        "text": "アプリのリリース資産だけに添付",
+        "explanation": "通常のアクション参照が難しい",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "独立した変更追跡とリリースが容易。",
+    "references": [
+      {
+        "title": "GitHub · 配置",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/manage-custom-actions"
+      }
+    ],
+    "tags": [
+      "配置",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0158",
+    "category": "custom-actions",
+    "subcategory": "配置",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "プロジェクト内だけのアクションをワークフローや本体と同居させる。公式の推奨例に合う配置は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": ".git/actions/",
+        "explanation": "通常の追跡対象外",
+        "id": "a"
+      },
+      {
+        "text": ".github/workflows/build.yml",
+        "explanation": "ワークフロー定義の場所",
+        "id": "b"
+      },
+      {
+        "text": ".github/actions/build/",
+        "explanation": "機能ごとのディレクトリに整理",
+        "id": "c"
+      },
+      {
+        "text": ".github/ISSUE_TEMPLATE/",
+        "explanation": "Issueテンプレート用",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "機能ごとのディレクトリに整理。",
+    "references": [
+      {
+        "title": "GitHub · 配置",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/manage-custom-actions"
+      }
+    ],
+    "tags": [
+      "配置",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0159",
+    "category": "custom-actions",
+    "subcategory": "移植性",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "GHESとGitHub.comの両方でRESTとGraphQLを直接利用する。ベースURLの取得先を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "GITHUB_API_URL",
+        "explanation": "REST用の接続先",
+        "id": "a"
+      },
+      {
+        "text": "GITHUB_REPOSITORY",
+        "explanation": "所有者とリポジトリの識別子",
+        "id": "b"
+      },
+      {
+        "text": "GITHUB_GRAPHQL_URL",
+        "explanation": "GraphQLの接続先",
+        "id": "c"
+      },
+      {
+        "text": "GITHUB_WORKSPACE",
+        "explanation": "作業ディレクトリ",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "c"
+    ],
+    "explanation": "REST用の接続先。GraphQLの接続先。",
+    "references": [
+      {
+        "title": "GitHub · 移植性",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/manage-custom-actions"
+      }
+    ],
+    "tags": [
+      "移植性",
+      "custom-actions",
+      "b."
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0160",
+    "category": "custom-actions",
+    "subcategory": "documentation",
+    "difficulty": "beginner",
+    "type": "multiple",
+    "question": "配布時のREADMEに明記すべき利用前提を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "参照する環境変数",
+        "explanation": "実行時設定を理解できる",
+        "id": "a"
+      },
+      {
+        "text": "必要なSecretの名称と用途",
+        "explanation": "安全に準備できる",
+        "id": "b"
+      },
+      {
+        "text": "開発者個人の認証情報",
+        "explanation": "利用者の設定には不要で危険",
+        "id": "c"
+      },
+      {
+        "text": "本番Secretそのもの",
+        "explanation": "機密値を公開してしまう",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "実行時設定を理解できる。安全に準備できる。",
+    "references": [
+      {
+        "title": "GitHub · documentation",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/manage-custom-actions"
+      }
+    ],
+    "tags": [
+      "documentation",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0161",
+    "category": "custom-actions",
+    "subcategory": "versioning",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "アクションの既存必須入力を互換対応なしで改名する。v1.8.2から推奨される次版は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "v1.8.3",
+        "explanation": "修正版向け",
+        "id": "a"
+      },
+      {
+        "text": "v1.9.0",
+        "explanation": "後方互換の追加向け",
+        "id": "b"
+      },
+      {
+        "text": "v2.0.0",
+        "explanation": "既存呼び出しを壊すためメジャー更新",
+        "id": "c"
+      },
+      {
+        "text": "v1.8.2",
+        "explanation": "異なる版を区別できない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "既存呼び出しを壊すためメジャー更新。",
+    "references": [
+      {
+        "title": "GitHub · versioning",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/manage-custom-actions"
+      }
+    ],
+    "tags": [
+      "versioning",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0162",
+    "category": "custom-actions",
+    "subcategory": "versioning",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "既存の使い方を維持し任意の出力機能を追加する。v2.3.1からセマンティック版をどう進める？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "v2.4.0",
+        "explanation": "互換性のある機能追加はマイナー更新",
+        "id": "a"
+      },
+      {
+        "text": "v3.0.0",
+        "explanation": "互換性を壊す変更向け",
+        "id": "b"
+      },
+      {
+        "text": "v2.3.2",
+        "explanation": "不具合修正向け",
+        "id": "c"
+      },
+      {
+        "text": "v2.3.1",
+        "explanation": "更新を識別できない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "互換性のある機能追加はマイナー更新。",
+    "references": [
+      {
+        "title": "GitHub · versioning",
+        "url": "https://docs.github.com/en/enterprise-cloud%40latest/actions/how-tos/create-and-publish-actions/using-immutable-releases-and-tags-to-manage-your-actions-releases"
+      }
+    ],
+    "tags": [
+      "versioning",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0163",
+    "category": "custom-actions",
+    "subcategory": "versioning",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "不変リリースが有効なリポジトリで、後から移動可能な互換版の参照 v3 を用意したい。適切な作成方法は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "リリースに関連付けないGitタグ",
+        "explanation": "後から参照先を更新できる",
+        "id": "a"
+      },
+      {
+        "text": "v3を不変リリースとして公開",
+        "explanation": "タグが固定される",
+        "id": "b"
+      },
+      {
+        "text": "コミットSHAをv3と再定義",
+        "explanation": "SHAは計算値",
+        "id": "c"
+      },
+      {
+        "text": "公開した固定版のタイトルをv3に変更",
+        "explanation": "タグ参照は変わらない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "後から参照先を更新できる。",
+    "references": [
+      {
+        "title": "GitHub · versioning",
+        "url": "https://docs.github.com/en/enterprise-cloud%40latest/actions/how-tos/create-and-publish-actions/using-immutable-releases-and-tags-to-manage-your-actions-releases"
+      }
+    ],
+    "tags": [
+      "versioning",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0164",
+    "category": "custom-actions",
+    "subcategory": "versioning",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "v1.2.6、v1.3.4、v2.0.1が各系列の最新安定版。互換性を守る可動タグの参照先を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "v1 は v2.0.1",
+        "explanation": "メジャーを越えてしまう",
+        "id": "a"
+      },
+      {
+        "text": "v1.2 は v1.2.6",
+        "explanation": "同一マイナー内の最新修正版",
+        "id": "b"
+      },
+      {
+        "text": "v1 は v1.3.4",
+        "explanation": "メジャー1の最新互換版",
+        "id": "c"
+      },
+      {
+        "text": "v1.2 は v1.3.4",
+        "explanation": "マイナーの限定に反する",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "c"
+    ],
+    "explanation": "同一マイナー内の最新修正版。メジャー1の最新互換版。",
+    "references": [
+      {
+        "title": "GitHub · versioning",
+        "url": "https://docs.github.com/en/enterprise-cloud%40latest/actions/how-tos/create-and-publish-actions/using-immutable-releases-and-tags-to-manage-your-actions-releases"
+      }
+    ],
+    "tags": [
+      "versioning",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0165",
+    "category": "custom-actions",
+    "subcategory": "versioning",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "公開アクションのコミットを完全長SHAで指定すると、後から配布されたセキュリティ修正も参照変更なしで自動適用される。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "固定されたコミットは変化しない",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "修正済みコミットへの参照更新が必要",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "修正済みコミットへの参照更新が必要。",
+    "references": [
+      {
+        "title": "GitHub · versioning",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/manage-custom-actions"
+      }
+    ],
+    "tags": [
+      "versioning",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0166",
+    "category": "custom-actions",
+    "subcategory": "versioning",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "安定版タグを維持しつつ、評価者だけ release/v4-beta ブランチの開発内容を追いたい。指定は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "acme/tool@main",
+        "explanation": "開発版の指定と違う",
+        "id": "a"
+      },
+      {
+        "text": "acme/tool@v4",
+        "explanation": "安定版側を指す",
+        "id": "b"
+      },
+      {
+        "text": "acme/tool/release@v4-beta",
+        "explanation": "releaseがディレクトリになる",
+        "id": "c"
+      },
+      {
+        "text": "acme/tool@release/v4-beta",
+        "explanation": "ブランチをrefとして指定",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "ブランチをrefとして指定。",
+    "references": [
+      {
+        "title": "GitHub · versioning",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/manage-custom-actions"
+      }
+    ],
+    "tags": [
+      "versioning",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0167",
+    "category": "custom-actions",
+    "subcategory": "versioning",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "利用者が既定ブランチ追従で破壊的変更の影響を受けた。開発者が互換タグを管理し組織のSHA強制もない場合、互換範囲の自動追従に適する提案は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "引き続き既定ブランチ",
+        "explanation": "次の非互換変更も取り込む",
+        "id": "a"
+      },
+      {
+        "text": "開発中の次期メジャーを指定",
+        "explanation": "現在の互換性を保てない",
+        "id": "b"
+      },
+      {
+        "text": "対象メジャーのタグを指定",
+        "explanation": "保守者が互換更新に追従させる想定",
+        "id": "c"
+      },
+      {
+        "text": "古いコミットを固定",
+        "explanation": "自動更新されない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "保守者が互換更新に追従させる想定。",
+    "references": [
+      {
+        "title": "GitHub · versioning",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/manage-custom-actions"
+      }
+    ],
+    "tags": [
+      "versioning",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0168",
+    "category": "custom-actions",
+    "subcategory": "variables",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "ローカル単体テストとGitHub Actions上の実行を区別する、Actions専用の既定フラグは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "CI",
+        "explanation": "他社CIでも利用される",
+        "id": "a"
+      },
+      {
+        "text": "GITHUB_ACTION",
+        "explanation": "実行中の名前",
+        "id": "b"
+      },
+      {
+        "text": "RUNNER_OS",
+        "explanation": "OSの種類",
+        "id": "c"
+      },
+      {
+        "text": "GITHUB_ACTIONS",
+        "explanation": "実行中はtrue",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "実行中はtrue。",
+    "references": [
+      {
+        "title": "GitHub · variables",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/variables"
+      }
+    ],
+    "tags": [
+      "variables",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0169",
+    "category": "custom-actions",
+    "subcategory": "variables",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "Toolkitを使わないシェル実装で完全なWebhook本文のJSONファイルを開く。ファイル位置は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "GITHUB_REF",
+        "explanation": "参照名",
+        "id": "a"
+      },
+      {
+        "text": "GITHUB_EVENT_PATH",
+        "explanation": "イベント本体を格納した場所",
+        "id": "b"
+      },
+      {
+        "text": "GITHUB_OUTPUT",
+        "explanation": "出力先",
+        "id": "c"
+      },
+      {
+        "text": "GITHUB_EVENT_NAME",
+        "explanation": "イベントの種類",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "イベント本体を格納した場所。",
+    "references": [
+      {
+        "title": "GitHub · variables",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/variables"
+      }
+    ],
+    "tags": [
+      "variables",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0170",
+    "category": "custom-actions",
+    "subcategory": "variables",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "ツールのOS別・CPU別バイナリを選択するため直接調べるべき変数を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "RUNNER_NAME",
+        "explanation": "機器名の命名規則に依存",
+        "id": "a"
+      },
+      {
+        "text": "GITHUB_WORKFLOW",
+        "explanation": "実行定義の名前",
+        "id": "b"
+      },
+      {
+        "text": "RUNNER_ARCH",
+        "explanation": "プロセッサの構成",
+        "id": "c"
+      },
+      {
+        "text": "RUNNER_OS",
+        "explanation": "実行機のOS",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c",
+      "d"
+    ],
+    "explanation": "プロセッサの構成。実行機のOS。",
+    "references": [
+      {
+        "title": "GitHub · variables",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/variables"
+      }
+    ],
+    "tags": [
+      "variables",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0171",
+    "category": "custom-actions",
+    "subcategory": "variables",
+    "difficulty": "beginner",
+    "type": "boolean",
+    "question": "シェルアクションでCPU判定するときRUNNER_ARCHはARM64機でも常にX64になる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "アーキテクチャにより異なる",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "ARM64は既定値の候補に含まれる",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "ARM64は既定値の候補に含まれる。",
+    "references": [
+      {
+        "title": "GitHub · variables",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/variables"
+      }
+    ],
+    "tags": [
+      "variables",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0172",
+    "category": "custom-actions",
+    "subcategory": "variables",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "RUNNER_TEMPへ作成した一時ファイルが自己ホスト機でジョブ終了後にも残った。仕様上あり得る理由は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "ランナー実行者に削除権限なし",
+        "explanation": "清掃は権限の制約を受ける",
+        "id": "a"
+      },
+      {
+        "text": "常に永続キャッシュ扱い",
+        "explanation": "一時領域である",
+        "id": "b"
+      },
+      {
+        "text": "毎月だけ清掃",
+        "explanation": "通常はジョブ開始と終了時",
+        "id": "c"
+      },
+      {
+        "text": "ファイル名がJSON",
+        "explanation": "形式で除外されるわけではない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "清掃は権限の制約を受ける。",
+    "references": [
+      {
+        "title": "GitHub · variables",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/variables"
+      }
+    ],
+    "tags": [
+      "variables",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0173",
+    "category": "custom-actions",
+    "subcategory": "variables",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "GitHubホスト型ランナーにあらかじめ配置された開発ツールの保管ディレクトリはどれで取得する？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "GITHUB_ACTION_PATH",
+        "explanation": "Composite配置先",
+        "id": "a"
+      },
+      {
+        "text": "RUNNER_TEMP",
+        "explanation": "ジョブ一時領域",
+        "id": "b"
+      },
+      {
+        "text": "GITHUB_PATH",
+        "explanation": "PATH追加命令用ファイル",
+        "id": "c"
+      },
+      {
+        "text": "RUNNER_TOOL_CACHE",
+        "explanation": "導入済みツールの場所",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "導入済みツールの場所。",
+    "references": [
+      {
+        "title": "GitHub · variables",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/variables"
+      }
+    ],
+    "tags": [
+      "variables",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0174",
+    "category": "custom-actions",
+    "subcategory": "variables",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "1番目のアクションで取得した GITHUB_OUTPUT のファイル名をジョブ内で固定し、全ステップの出力先として再利用できる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "ファイルは共通ではない",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "ステップごとに固有のパスへ切り替わる",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "ステップごとに固有のパスへ切り替わる。",
+    "references": [
+      {
+        "title": "GitHub · variables",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/variables"
+      }
+    ],
+    "tags": [
+      "variables",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0175",
+    "category": "custom-actions",
+    "subcategory": "Docker",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "次のワークフロー側のコンテナ呼び出しで構文上の問題は？",
+    "code": "steps:\n  - uses: docker://alpine:3.20\n    with:\n      args: [echo, hello]",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "text": "withの使用",
+        "explanation": "Docker呼び出しでも入力指定に使う",
+        "id": "a"
+      },
+      {
+        "text": "タグに小数点",
+        "explanation": "イメージタグで使用可能",
+        "id": "b"
+      },
+      {
+        "text": "docker://の使用",
+        "explanation": "イメージ参照に必要",
+        "id": "c"
+      },
+      {
+        "text": "with.args が配列",
+        "explanation": "ステップ側は文字列で指定する",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "ステップ側は文字列で指定する。",
+    "references": [
+      {
+        "title": "GitHub · Docker",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      },
+      {
+        "title": "GitHub · Docker",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "Docker",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0176",
+    "category": "custom-actions",
+    "subcategory": "Docker",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "Dockerイメージへ New York を1つの引数として渡したい。with.args 内の推奨する扱いは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "entrypointの名前に含める",
+        "explanation": "実行ファイルの指定と混同",
+        "id": "a"
+      },
+      {
+        "text": "文字列配列にする",
+        "explanation": "ステップ側では未対応",
+        "id": "b"
+      },
+      {
+        "text": "文字列内で該当部分を二重引用符で囲む",
+        "explanation": "空白を含む単一引数として表す",
+        "id": "c"
+      },
+      {
+        "text": "無引用で空白を入れる",
+        "explanation": "複数引数になり得る",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "空白を含む単一引数として表す。",
+    "references": [
+      {
+        "title": "GitHub · Docker",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "Docker",
+      "custom-actions",
+      "ew",
+      "h."
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0177",
+    "category": "custom-actions",
+    "subcategory": "JavaScript",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "JavaScriptアクションに with.entrypoint を渡した。実際の起動スクリプトへの影響は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "preとして追加",
+        "explanation": "前処理定義とは別",
+        "id": "a"
+      },
+      {
+        "text": "通常の入力として扱う",
+        "explanation": "JavaScriptのmainを変更しない",
+        "id": "b"
+      },
+      {
+        "text": "Node.jsランタイムを変更",
+        "explanation": "usingは変わらない",
+        "id": "c"
+      },
+      {
+        "text": "mainを置き換える",
+        "explanation": "Docker用の効果と混同",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "JavaScriptのmainを変更しない。",
+    "references": [
+      {
+        "title": "GitHub · JavaScript",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "JavaScript",
+      "custom-actions",
+      "h."
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0178",
+    "category": "custom-actions",
+    "subcategory": "Docker",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "配布元のDockerfileは変更せず、このステップだけコンテナ内の別プログラムを起動したい。指定は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "working-directory",
+        "explanation": "開始場所だけの変更",
+        "id": "a"
+      },
+      {
+        "text": "shell",
+        "explanation": "runの解釈用",
+        "id": "b"
+      },
+      {
+        "text": "with.entrypoint",
+        "explanation": "呼び出し側で実行ファイルを上書き",
+        "id": "c"
+      },
+      {
+        "text": "with.path",
+        "explanation": "パス入力だけでは上書き不可",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "呼び出し側で実行ファイルを上書き。",
+    "references": [
+      {
+        "title": "GitHub · Docker",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "Docker",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0179",
+    "category": "custom-actions",
+    "subcategory": "Docker",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "Ubuntuでイメージの /bin/echo を起動し hello を渡す。ステップのwithに置く項目を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "entrypoint に /bin/echo",
+        "explanation": "実行プログラムを指定",
+        "id": "a"
+      },
+      {
+        "text": "main に /bin/echo",
+        "explanation": "JavaScriptメタデータと混同",
+        "id": "b"
+      },
+      {
+        "text": "args に hello",
+        "explanation": "引数を明示",
+        "id": "c"
+      },
+      {
+        "text": "command に hello",
+        "explanation": "標準の引数指定ではない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "c"
+    ],
+    "explanation": "実行プログラムを指定。引数を明示。",
+    "references": [
+      {
+        "title": "GitHub · Docker",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "Docker",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0180",
+    "category": "custom-actions",
+    "subcategory": "documentation",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "アクションの説明はあるが組み込み方が分からないとの問い合わせが多い。READMEへ追加する実用例は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "掲載バッジだけ",
+        "explanation": "呼び出し手順が不足",
+        "id": "a"
+      },
+      {
+        "text": "パッケージのサイズだけ",
+        "explanation": "入力方法は不明",
+        "id": "b"
+      },
+      {
+        "text": "入力を含むワークフローの使用例",
+        "explanation": "実際の呼び出し方が伝わる",
+        "id": "c"
+      },
+      {
+        "text": "メンテナーの名簿だけ",
+        "explanation": "使用構文が分からない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "実際の呼び出し方が伝わる。",
+    "references": [
+      {
+        "title": "GitHub · documentation",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/manage-custom-actions"
+      }
+    ],
+    "tags": [
+      "documentation",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  }
+]

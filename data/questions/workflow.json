@@ -1,0 +1,2339 @@
+[
+  {
+    "id": "GH200-WF-0001",
+    "category": "workflow",
+    "subcategory": "branches",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "main への PR だけを対象とする。branches が検査するのは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "作業元",
+        "explanation": "head_ref で調べる"
+      },
+      {
+        "id": "b",
+        "text": "両方",
+        "explanation": "head は含まない"
+      },
+      {
+        "id": "c",
+        "text": "既定ブランチ固定",
+        "explanation": "別のベースも指定可能"
+      },
+      {
+        "id": "d",
+        "text": "マージ先",
+        "explanation": "PR のベースブランチに照合する"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "マージ先。PR のベースブランチに照合する。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "branches",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0002",
+    "category": "workflow",
+    "subcategory": "paths",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "次の push 条件で起動する変更を選ぶ。各 push は既存ブランチで変更は1ファイル。",
+    "code": "on:\n  push:\n    branches: [main]\n    paths: ['src/**']",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "id": "a",
+        "text": "main の src/a.js",
+        "explanation": "両条件を満たす"
+      },
+      {
+        "id": "b",
+        "text": "dev の src/a.js",
+        "explanation": "ブランチが違う"
+      },
+      {
+        "id": "c",
+        "text": "main の README.md",
+        "explanation": "パスが違う"
+      },
+      {
+        "id": "d",
+        "text": "dev の README.md",
+        "explanation": "どちらも不一致"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "main の src/a.js。両条件を満たす。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "paths",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0003",
+    "category": "workflow",
+    "subcategory": "tags",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "v1 タグを新規 push。変更が docs 内だけの場合、この設定の動作は？",
+    "code": "on:\n  push:\n    tags: ['v*']\n    paths: ['app/**']",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "id": "a",
+        "text": "承認待ち",
+        "explanation": "承認の設定はない"
+      },
+      {
+        "id": "b",
+        "text": "起動する",
+        "explanation": "タグ push ではパスを評価しない"
+      },
+      {
+        "id": "c",
+        "text": "パス不一致で停止",
+        "explanation": "パス判定は行われない"
+      },
+      {
+        "id": "d",
+        "text": "構文エラー",
+        "explanation": "併記できる"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "起動する。タグ push ではパスを評価しない。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "tags",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0004",
+    "category": "workflow",
+    "subcategory": "filters",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "release 配下から beta 系を除外したい。構文上の誤りは？",
+    "code": "on:\n  push:\n    branches: ['release/**']\n    branches-ignore: ['release/beta/**']",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "id": "a",
+        "text": "配列を使用",
+        "explanation": "複数のパターンを指定可能"
+      },
+      {
+        "id": "b",
+        "text": "一重引用符を使用",
+        "explanation": "文字列の引用は有効"
+      },
+      {
+        "id": "c",
+        "text": "同じイベントで両キーを併用",
+        "explanation": "branches 内の否定パターンに統合する"
+      },
+      {
+        "id": "d",
+        "text": "スラッシュを使用",
+        "explanation": "階層名は有効"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "同じイベントで両キーを併用。branches 内の否定パターンに統合する。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "filters",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0005",
+    "category": "workflow",
+    "subcategory": "workflow_dispatch",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "Actions 画面から担当者が入力付きで起動するイベントは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "schedule",
+        "explanation": "時刻で起動"
+      },
+      {
+        "id": "b",
+        "text": "workflow_run",
+        "explanation": "別の実行に反応"
+      },
+      {
+        "id": "c",
+        "text": "push",
+        "explanation": "参照の更新に反応"
+      },
+      {
+        "id": "d",
+        "text": "workflow_dispatch",
+        "explanation": "手動実行と入力を定義できる"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "workflow_dispatch。手動実行と入力を定義できる。",
+    "references": [
+      {
+        "title": "Events that trigger workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"
+      }
+    ],
+    "tags": [
+      "workflow_dispatch",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0006",
+    "category": "workflow",
+    "subcategory": "repository_dispatch",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "外部の受注システムが送る repository_dispatch で、event_type が paid の場合だけ起動する。空欄は？",
+    "code": "on:\n  repository_dispatch:\n    ___: [paid]",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "id": "a",
+        "text": "types",
+        "explanation": "イベント種別を限定する"
+      },
+      {
+        "id": "b",
+        "text": "branches",
+        "explanation": "ブランチの条件"
+      },
+      {
+        "id": "c",
+        "text": "paths",
+        "explanation": "ファイル変更の条件"
+      },
+      {
+        "id": "d",
+        "text": "inputs",
+        "explanation": "入力仕様を宣言するキー"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "types。イベント種別を限定する。",
+    "references": [
+      {
+        "title": "Events that trigger workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"
+      }
+    ],
+    "tags": [
+      "repository_dispatch",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0007",
+    "category": "workflow",
+    "subcategory": "workflow_run",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "CI の終了後、成功時だけ公開したい。completed を購読した後、公開ジョブが検査すべき値は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "github.actor",
+        "explanation": "実行者を表す"
+      },
+      {
+        "id": "b",
+        "text": "github.event.workflow_run.conclusion",
+        "explanation": "先行実行の最終結果を持つ"
+      },
+      {
+        "id": "c",
+        "text": "github.event.action",
+        "explanation": "completed は失敗も含む"
+      },
+      {
+        "id": "d",
+        "text": "job.status",
+        "explanation": "現在のジョブの状態"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "github.event.workflow_run.conclusion。先行実行の最終結果を持つ。",
+    "references": [
+      {
+        "title": "Events that trigger workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"
+      }
+    ],
+    "tags": [
+      "workflow_run",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0008",
+    "category": "workflow",
+    "subcategory": "schedule",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "タイムゾーン未指定の cron。予定される起動時刻は？",
+    "code": "on:\n  schedule:\n    - cron: '30 9 * * 1-5'",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "id": "a",
+        "text": "毎日 UTC 09時30分",
+        "explanation": "曜日指定がある"
+      },
+      {
+        "id": "b",
+        "text": "毎月1〜5日 UTC 09時30分",
+        "explanation": "日欄はワイルドカード"
+      },
+      {
+        "id": "c",
+        "text": "平日 UTC 09時30分",
+        "explanation": "分・時・日・月・曜日の順で既定は UTC"
+      },
+      {
+        "id": "d",
+        "text": "平日 JST 09時30分",
+        "explanation": "閲覧者の地域は使わない"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "平日 UTC 09時30分。分・時・日・月・曜日の順で既定は UTC。",
+    "references": [
+      {
+        "title": "Events that trigger workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"
+      }
+    ],
+    "tags": [
+      "schedule",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0009",
+    "category": "workflow",
+    "subcategory": "pull_request_target",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "外部 PR にラベルを付ける pull_request_target。通常の実行コンテキストはどちらに基づくか？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "PR のマージ結果",
+        "explanation": "通常の pull_request との混同"
+      },
+      {
+        "id": "b",
+        "text": "フォークの先端",
+        "explanation": "自動で head を実行しない"
+      },
+      {
+        "id": "c",
+        "text": "最新リリースタグ",
+        "explanation": "リリースとは独立"
+      },
+      {
+        "id": "d",
+        "text": "ベース側",
+        "explanation": "信頼された側の定義を使うため、未信頼コードの実行は避ける"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "ベース側。信頼された側の定義を使うため、未信頼コードの実行は避ける。",
+    "references": [
+      {
+        "title": "Events that trigger workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"
+      }
+    ],
+    "tags": [
+      "pull_request_target",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0010",
+    "category": "workflow",
+    "subcategory": "needs",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "test と lint の両方の成功後にだけ package を開始する。既定の成功条件を使う場合は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "needs: [test, lint]",
+        "explanation": "依存先を列挙できる"
+      },
+      {
+        "id": "b",
+        "text": "needs: test",
+        "explanation": "lint を待たない"
+      },
+      {
+        "id": "c",
+        "text": "needs: lint",
+        "explanation": "test を待たない"
+      },
+      {
+        "id": "d",
+        "text": "needs: []",
+        "explanation": "依存先がない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "needs: [test, lint]。依存先を列挙できる。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "needs",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0011",
+    "category": "workflow",
+    "subcategory": "matrix",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "4 OS × 3 バージョンから特定の1組だけを除くキーは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "fail-fast",
+        "explanation": "失敗時の制御"
+      },
+      {
+        "id": "b",
+        "text": "matrix.exclude",
+        "explanation": "指定に一致する組を取り除く"
+      },
+      {
+        "id": "c",
+        "text": "matrix.include",
+        "explanation": "組や属性を追加する"
+      },
+      {
+        "id": "d",
+        "text": "max-parallel",
+        "explanation": "並列度を制御する"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "matrix.exclude。指定に一致する組を取り除く。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "matrix",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0012",
+    "category": "workflow",
+    "subcategory": "include",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "生成されるジョブ数は？",
+    "code": "strategy:\n  matrix:\n    os: [linux, windows]\n    include:\n      - os: macos",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "id": "a",
+        "text": "4",
+        "explanation": "各 OS に macos を掛けない"
+      },
+      {
+        "id": "b",
+        "text": "1",
+        "explanation": "元の組も残る"
+      },
+      {
+        "id": "c",
+        "text": "3",
+        "explanation": "元の軸を上書きする macos は別の組になる"
+      },
+      {
+        "id": "d",
+        "text": "2",
+        "explanation": "元の OS は置換されない"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "3。元の軸を上書きする macos は別の組になる。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "include",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0013",
+    "category": "workflow",
+    "subcategory": "parallel",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Matrix が12通り。ライセンス枠に合わせ同時実行を3以内にする設定は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "strategy.fail-fast",
+        "explanation": "失敗時のキャンセル制御"
+      },
+      {
+        "id": "b",
+        "text": "timeout-minutes",
+        "explanation": "時間制限"
+      },
+      {
+        "id": "c",
+        "text": "strategy.matrix.exclude",
+        "explanation": "実行対象を減らす"
+      },
+      {
+        "id": "d",
+        "text": "strategy.max-parallel",
+        "explanation": "同一マトリックスの並列数に上限を設ける"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "strategy.max-parallel。同一マトリックスの並列数に上限を設ける。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "parallel",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0014",
+    "category": "workflow",
+    "subcategory": "fail-fast",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "実験版の失敗だけ許容し、安定版が失敗したら残りをキャンセルしたい。experimental は真偽値。必要な設定を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "fail-fast を true",
+        "explanation": "許容外の失敗で他の組を中止"
+      },
+      {
+        "id": "b",
+        "text": "ジョブの continue-on-error に matrix.experimental",
+        "explanation": "実験版だけ失敗を許容"
+      },
+      {
+        "id": "c",
+        "text": "fail-fast を false",
+        "explanation": "安定版の失敗でも続行"
+      },
+      {
+        "id": "d",
+        "text": "全組で continue-on-error を true",
+        "explanation": "安定版まで許容"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "fail-fast を true。許容外の失敗で他の組を中止。ジョブの continue-on-error に matrix.experimental。実験版だけ失敗を許容。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "fail-fast",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0015",
+    "category": "workflow",
+    "subcategory": "concurrency",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "同じブランチの古い実行を新しい push で中断したい。group はワークフロー名と ref の組。追加するキーは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "continue-on-error",
+        "explanation": "失敗の許容を指定"
+      },
+      {
+        "id": "b",
+        "text": "cancel-in-progress",
+        "explanation": "実行中の同一グループを中断できる"
+      },
+      {
+        "id": "c",
+        "text": "fail-fast",
+        "explanation": "同一 Matrix 内の失敗時に作用"
+      },
+      {
+        "id": "d",
+        "text": "max-parallel",
+        "explanation": "別実行は制御しない"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "cancel-in-progress。実行中の同一グループを中断できる。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "concurrency",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0016",
+    "category": "workflow",
+    "subcategory": "timeout",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "ジョブ全体の暴走を15分で打ち切りたい。指定先は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "jobs.build.strategy.max-parallel",
+        "explanation": "並列数の指定"
+      },
+      {
+        "id": "b",
+        "text": "jobs.build.env.TIMEOUT",
+        "explanation": "設定しただけでは環境変数"
+      },
+      {
+        "id": "c",
+        "text": "jobs.build.timeout-minutes",
+        "explanation": "ジョブ全体の上限"
+      },
+      {
+        "id": "d",
+        "text": "先頭 step の timeout-minutes",
+        "explanation": "その手順だけに作用"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "jobs.build.timeout-minutes。ジョブ全体の上限。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "timeout",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0017",
+    "category": "workflow",
+    "subcategory": "GITHUB_ENV",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "以前に COLOR は未設定。bash の次のステップで COLOR はどうなるか？",
+    "code": "run: |\n  echo \"COLOR=blue\" >> \"$GITHUB_ENV\"",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "id": "a",
+        "text": "red",
+        "explanation": "red を設定する処理はない"
+      },
+      {
+        "id": "b",
+        "text": "blue",
+        "explanation": "環境ファイルへの追記は後続ステップに反映"
+      },
+      {
+        "id": "c",
+        "text": "未設定のまま",
+        "explanation": "同一ジョブの後続には渡る"
+      },
+      {
+        "id": "d",
+        "text": "ファイルのパス",
+        "explanation": "パスは GITHUB_ENV の値"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "blue。環境ファイルへの追記は後続ステップに反映。",
+    "references": [
+      {
+        "title": "Workflow commands for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "GITHUB_ENV",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0018",
+    "category": "workflow",
+    "subcategory": "GITHUB_OUTPUT",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "id が build の手順で後続から steps.build.outputs.rev として読む値を作る。rev=123 の追記先は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "GITHUB_OUTPUT",
+        "explanation": "手順の名前付き出力を登録"
+      },
+      {
+        "id": "b",
+        "text": "GITHUB_ENV",
+        "explanation": "環境変数を登録"
+      },
+      {
+        "id": "c",
+        "text": "GITHUB_PATH",
+        "explanation": "コマンドの探索先を追加"
+      },
+      {
+        "id": "d",
+        "text": "GITHUB_STEP_SUMMARY",
+        "explanation": "実行概要に表示"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "GITHUB_OUTPUT。手順の名前付き出力を登録。",
+    "references": [
+      {
+        "title": "Workflow commands for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "GITHUB_OUTPUT",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0019",
+    "category": "workflow",
+    "subcategory": "GITHUB_PATH",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "独自ツールを /opt/team/bin に配置した。同じジョブの後続で名前だけで呼ぶため GITHUB_PATH に書く内容は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "export PATH=/opt/team/bin",
+        "explanation": "シェルスクリプトは評価されない"
+      },
+      {
+        "id": "b",
+        "text": "/opt/team/bin",
+        "explanation": "ディレクトリを探索先の先頭に追加"
+      },
+      {
+        "id": "c",
+        "text": "/opt/team/bin/tool",
+        "explanation": "実行ファイル自体ではない"
+      },
+      {
+        "id": "d",
+        "text": "PATH=/opt/team/bin",
+        "explanation": "変数代入の形式ではない"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "/opt/team/bin。ディレクトリを探索先の先頭に追加。",
+    "references": [
+      {
+        "title": "Workflow commands for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "GITHUB_PATH",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0020",
+    "category": "workflow",
+    "subcategory": "GITHUB_STEP_SUMMARY",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "実行概要に Markdown のテスト結果表を掲載したい。どこへ追記するか？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "GITHUB_ENV",
+        "explanation": "環境変数用"
+      },
+      {
+        "id": "b",
+        "text": "GITHUB_PATH",
+        "explanation": "実行ファイル探索用"
+      },
+      {
+        "id": "c",
+        "text": "GITHUB_STEP_SUMMARY",
+        "explanation": "手順ごとの内容がジョブ単位で集約される"
+      },
+      {
+        "id": "d",
+        "text": "GITHUB_OUTPUT",
+        "explanation": "後続処理用の値"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "GITHUB_STEP_SUMMARY。手順ごとの内容がジョブ単位で集約される。",
+    "references": [
+      {
+        "title": "Workflow commands for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "GITHUB_STEP_SUMMARY",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0021",
+    "category": "workflow",
+    "subcategory": "workflow_call",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "再利用ワークフローの必須入力 dry を真偽値として宣言する。type の値は？",
+    "code": "on:\n  workflow_call:\n    inputs:\n      dry:\n        required: true\n        type: ___",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "id": "a",
+        "text": "choice",
+        "explanation": "手動入力の選択肢用"
+      },
+      {
+        "id": "b",
+        "text": "string",
+        "explanation": "文字列になる"
+      },
+      {
+        "id": "c",
+        "text": "number",
+        "explanation": "数値になる"
+      },
+      {
+        "id": "d",
+        "text": "boolean",
+        "explanation": "真偽値の型"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "boolean。真偽値の型。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "workflow_call",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0022",
+    "category": "workflow",
+    "subcategory": "reuse",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "同一リポジトリの再利用ワークフローを同じコミットから呼ぶ記法は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "jobs.test.uses に ./.github/workflows/test.yml",
+        "explanation": "ローカルの相対参照は呼び出し元と同じコミット"
+      },
+      {
+        "id": "b",
+        "text": "steps の uses に同じパス",
+        "explanation": "ジョブ単位で呼ぶ"
+      },
+      {
+        "id": "c",
+        "text": "jobs.test.run に同じパス",
+        "explanation": "run は手順用"
+      },
+      {
+        "id": "d",
+        "text": "相対パス末尾に @main",
+        "explanation": "ローカル構文では ref を付けない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "jobs.test.uses に ./.github/workflows/test.yml。ローカルの相対参照は呼び出し元と同じコミット。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "reuse",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0023",
+    "category": "workflow",
+    "subcategory": "services",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "コンテナ内でテストを動かす Linux ジョブ。services.db に PostgreSQL を定義した。標準ポートで接続する構成を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ホストへのポート公開が必須",
+        "explanation": "コンテナ同士の通信には不要"
+      },
+      {
+        "id": "b",
+        "text": "ホスト名 db",
+        "explanation": "サービス ID がネットワーク名になる"
+      },
+      {
+        "id": "c",
+        "text": "ポート 5432 を直接使用",
+        "explanation": "同じネットワーク上でホストへの公開は不要"
+      },
+      {
+        "id": "d",
+        "text": "ホスト名 localhost",
+        "explanation": "ジョブコンテナ自身になる"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "c"
+    ],
+    "explanation": "ホスト名 db。サービス ID がネットワーク名になる。ポート 5432 を直接使用。同じネットワーク上でホストへの公開は不要。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "services",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0024",
+    "category": "workflow",
+    "subcategory": "permissions",
+    "difficulty": "advanced",
+    "type": "boolean",
+    "question": "ほかに権限を指定せず、次のジョブで issues への書き込みは可能か。通常の GITHUB_TOKEN を使う。",
+    "code": "permissions:\n  contents: read",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "id": "a",
+        "text": "不可",
+        "explanation": "明示リストで省いた issues は none"
+      },
+      {
+        "id": "b",
+        "text": "可能",
+        "explanation": "contents の読み取りは issues への書き込みを含まない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "不可。明示リストで省いた issues は none。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "permissions",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0025",
+    "category": "workflow",
+    "subcategory": "inputs",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "手動実行で deploy を未指定時は無効、チェック時だけ有効にしたい。入力定義の組は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "choice と required true",
+        "explanation": "選択肢一覧も必要"
+      },
+      {
+        "id": "b",
+        "text": "string と default 'false'",
+        "explanation": "文字列として渡る"
+      },
+      {
+        "id": "c",
+        "text": "environment と default false",
+        "explanation": "環境名選択用"
+      },
+      {
+        "id": "d",
+        "text": "boolean と default false",
+        "explanation": "真偽値を既定オフにできる"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "boolean と default false。真偽値を既定オフにできる。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "inputs",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0026",
+    "category": "workflow",
+    "subcategory": "contexts",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "手動起動の boolean 入力 approve を型を保って if に渡す式は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "inputs.approve",
+        "explanation": "真偽値を保持する"
+      },
+      {
+        "id": "b",
+        "text": "github.event.inputs.approve",
+        "explanation": "文字列化される"
+      },
+      {
+        "id": "c",
+        "text": "env.approve",
+        "explanation": "自動で環境変数にはならない"
+      },
+      {
+        "id": "d",
+        "text": "vars.approve",
+        "explanation": "構成変数を参照する"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "inputs.approve。真偽値を保持する。",
+    "references": [
+      {
+        "title": "Contexts reference - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      }
+    ],
+    "tags": [
+      "contexts",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0027",
+    "category": "workflow",
+    "subcategory": "secrets",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "呼び出し元の TOKEN を再利用側で宣言済みの deploy_key に改名して渡す。呼び出しジョブのどこに対応を書く？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "permissions.deploy_key",
+        "explanation": "トークンの権限用"
+      },
+      {
+        "id": "b",
+        "text": "secrets.deploy_key",
+        "explanation": "呼び出し先の名前と秘密値を対応付ける"
+      },
+      {
+        "id": "c",
+        "text": "with.deploy_key",
+        "explanation": "通常の入力用"
+      },
+      {
+        "id": "d",
+        "text": "outputs.deploy_key",
+        "explanation": "結果の公開用"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "secrets.deploy_key。呼び出し先の名前と秘密値を対応付ける。",
+    "references": [
+      {
+        "title": "Reuse workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows"
+      }
+    ],
+    "tags": [
+      "secrets",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0028",
+    "category": "workflow",
+    "subcategory": "nested",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "同一組織内で A → B → C と呼ぶ。A が B に secrets を inherit で渡した。C でその一部だけ必要な場合は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "A の env を C が参照",
+        "explanation": "呼び出し境界を越えない"
+      },
+      {
+        "id": "b",
+        "text": "C の permissions を変更",
+        "explanation": "秘密値を渡す指定ではない"
+      },
+      {
+        "id": "c",
+        "text": "B が C に必要分を明示転送",
+        "explanation": "継承は直接の呼び出し先まで"
+      },
+      {
+        "id": "d",
+        "text": "C でそのまま参照",
+        "explanation": "自動的には再転送されない"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "B が C に必要分を明示転送。継承は直接の呼び出し先まで。",
+    "references": [
+      {
+        "title": "Reuse workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows"
+      }
+    ],
+    "tags": [
+      "nested",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0029",
+    "category": "workflow",
+    "subcategory": "outputs",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "再利用側で step 出力をジョブの outputs.rev に公開済み。呼び出し元で使うまでに必要な操作を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "後続で needs 経由で参照",
+        "explanation": "呼び出しジョブに依存させて結果を受け取る"
+      },
+      {
+        "id": "b",
+        "text": "呼び出し元で steps を直接参照",
+        "explanation": "別ジョブ内は見えない"
+      },
+      {
+        "id": "c",
+        "text": "再利用側で GITHUB_ENV に書く",
+        "explanation": "別ジョブへ引き継げない"
+      },
+      {
+        "id": "d",
+        "text": "workflow_call.outputs で jobs 経由の値を公開",
+        "explanation": "外部向け出力を定義する"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "d"
+    ],
+    "explanation": "workflow_call.outputs で jobs 経由の値を公開。外部向け出力を定義する。後続で needs 経由で参照。呼び出しジョブに依存させて結果を受け取る。",
+    "references": [
+      {
+        "title": "Reuse workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows"
+      }
+    ],
+    "tags": [
+      "outputs",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0030",
+    "category": "workflow",
+    "subcategory": "anchors",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "同じファイル内の複数ジョブで env マップ全体を再利用する。定義と参照の順で正しい組は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "&shared と *shared",
+        "explanation": "アンカーを宣言しエイリアスで再利用"
+      },
+      {
+        "id": "b",
+        "text": "*shared と &shared",
+        "explanation": "順序が逆"
+      },
+      {
+        "id": "c",
+        "text": "&shared と &shared",
+        "explanation": "参照を作らない"
+      },
+      {
+        "id": "d",
+        "text": "*shared と *shared",
+        "explanation": "宣言がない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "&shared と *shared。アンカーを宣言しエイリアスで再利用。",
+    "references": [
+      {
+        "title": "Reusing workflow configurations - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "anchors",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0031",
+    "category": "workflow",
+    "subcategory": "health",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "PostgreSQL の起動直後にテストが接続失敗する。コンテナ自身に pg_isready を定期実行させたい。指定先は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "services.db.image",
+        "explanation": "イメージ選択用"
+      },
+      {
+        "id": "b",
+        "text": "services.db.options の --health-cmd",
+        "explanation": "Docker の健全性チェックを構成できる"
+      },
+      {
+        "id": "c",
+        "text": "services.db.ports",
+        "explanation": "ポートの公開用"
+      },
+      {
+        "id": "d",
+        "text": "services.db.env.POSTGRES_PASSWORD",
+        "explanation": "認証の初期設定"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "services.db.options の --health-cmd。Docker の健全性チェックを構成できる。",
+    "references": [
+      {
+        "title": "Creating PostgreSQL service containers - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/use-cases-and-examples/using-containerized-services/creating-postgresql-service-containers"
+      }
+    ],
+    "tags": [
+      "health",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0032",
+    "category": "workflow",
+    "subcategory": "ports",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "Ubuntu ランナー上で直接動くジョブが DB に接続する。下記の接続先は？",
+    "code": "services:\n  db:\n    image: postgres\n    ports: ['15432:5432']",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "id": "a",
+        "text": "db の 5432",
+        "explanation": "同一コンテナネットワーク内向け"
+      },
+      {
+        "id": "b",
+        "text": "db の 15432",
+        "explanation": "サービス名とホストポートを混同"
+      },
+      {
+        "id": "c",
+        "text": "localhost の 15432",
+        "explanation": "左側がホスト側のポート"
+      },
+      {
+        "id": "d",
+        "text": "localhost の 5432",
+        "explanation": "右側はコンテナ内"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "localhost の 15432。左側がホスト側のポート。",
+    "references": [
+      {
+        "title": "Creating PostgreSQL service containers - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/use-cases-and-examples/using-containerized-services/creating-postgresql-service-containers"
+      }
+    ],
+    "tags": [
+      "ports",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0033",
+    "category": "workflow",
+    "subcategory": "vars",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "組織の構成変数 REGION を式から参照する。環境変数への転記はしていない。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "secrets.REGION",
+        "explanation": "秘密値用"
+      },
+      {
+        "id": "b",
+        "text": "env.REGION",
+        "explanation": "ワークフロー内の環境変数用"
+      },
+      {
+        "id": "c",
+        "text": "inputs.REGION",
+        "explanation": "起動時の入力用"
+      },
+      {
+        "id": "d",
+        "text": "vars.REGION",
+        "explanation": "設定済みの構成変数を参照"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "vars.REGION。設定済みの構成変数を参照。",
+    "references": [
+      {
+        "title": "Contexts reference - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      }
+    ],
+    "tags": [
+      "vars",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0034",
+    "category": "workflow",
+    "subcategory": "metadata",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "PR の作業元ブランチ名を使いテストの有無を決めたい。pull_request で参照するのは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "github.head_ref",
+        "explanation": "変更元のブランチ名"
+      },
+      {
+        "id": "b",
+        "text": "github.base_ref",
+        "explanation": "変更先の名前"
+      },
+      {
+        "id": "c",
+        "text": "github.sha",
+        "explanation": "コミット識別子"
+      },
+      {
+        "id": "d",
+        "text": "github.actor",
+        "explanation": "起動者名"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "github.head_ref。変更元のブランチ名。",
+    "references": [
+      {
+        "title": "Contexts reference - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      }
+    ],
+    "tags": [
+      "metadata",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0035",
+    "category": "workflow",
+    "subcategory": "workspace",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "チェックアウト先の既定ディレクトリを絶対パスで取得したい。どの変数を使う？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "GITHUB_ACTION_PATH",
+        "explanation": "アクション側の場所"
+      },
+      {
+        "id": "b",
+        "text": "GITHUB_WORKSPACE",
+        "explanation": "既定の作業ディレクトリ"
+      },
+      {
+        "id": "c",
+        "text": "GITHUB_REPOSITORY",
+        "explanation": "所有者とリポジトリ名"
+      },
+      {
+        "id": "d",
+        "text": "GITHUB_EVENT_PATH",
+        "explanation": "イベント JSON の場所"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "GITHUB_WORKSPACE。既定の作業ディレクトリ。",
+    "references": [
+      {
+        "title": "Variables reference - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/variables"
+      }
+    ],
+    "tags": [
+      "workspace",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0036",
+    "category": "workflow",
+    "subcategory": "attempts",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "同じ run の再試行ごとに固有の名前を組み立てる。GITHUB_RUN_ID と組み合わせる値は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "GITHUB_SHA",
+        "explanation": "同じコミットを使う"
+      },
+      {
+        "id": "b",
+        "text": "GITHUB_WORKFLOW",
+        "explanation": "ワークフロー名は同じ"
+      },
+      {
+        "id": "c",
+        "text": "GITHUB_RUN_ATTEMPT",
+        "explanation": "再実行ごとに増える"
+      },
+      {
+        "id": "d",
+        "text": "GITHUB_RUN_NUMBER",
+        "explanation": "再実行で変わらない"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "GITHUB_RUN_ATTEMPT。再実行ごとに増える。",
+    "references": [
+      {
+        "title": "Variables reference - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/variables"
+      }
+    ],
+    "tags": [
+      "attempts",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0037",
+    "category": "workflow",
+    "subcategory": "defaults",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "既定の GITHUB_REF を GITHUB_ENV で任意のブランチ名に上書きできる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "正しい",
+        "explanation": "独自変数と同じ扱いではない"
+      },
+      {
+        "id": "b",
+        "text": "誤り",
+        "explanation": "GITHUB_ で始まる既定変数は上書きできない"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "誤り。GITHUB_ で始まる既定変数は上書きできない。",
+    "references": [
+      {
+        "title": "Variables reference - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/variables"
+      }
+    ],
+    "tags": [
+      "defaults",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0038",
+    "category": "workflow",
+    "subcategory": "dispatch-time",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "ジョブを割り当てる前に ref で jobs.build.if を判定する。適した参照は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "github.ref",
+        "explanation": "GitHub 側で評価可能"
+      },
+      {
+        "id": "b",
+        "text": "runner.os",
+        "explanation": "まだマシンが割り当てられていない"
+      },
+      {
+        "id": "c",
+        "text": "steps.check.outputs.ref",
+        "explanation": "手順は実行前"
+      },
+      {
+        "id": "d",
+        "text": "$GITHUB_REF",
+        "explanation": "シェル展開は行われない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "github.ref。GitHub 側で評価可能。",
+    "references": [
+      {
+        "title": "Contexts reference - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      }
+    ],
+    "tags": [
+      "dispatch-time",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0039",
+    "category": "workflow",
+    "subcategory": "editor",
+    "difficulty": "beginner",
+    "type": "multiple",
+    "question": "VS Code でワークフローを保存する前に入力ミスを減らしたい。GitHub Actions 拡張で利用できる機能を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "全ランナーでの実行保証",
+        "explanation": "静的検証で環境依存の成功までは保証できない"
+      },
+      {
+        "id": "b",
+        "text": "式の補完",
+        "explanation": "関数やイベントデータを補完できる"
+      },
+      {
+        "id": "c",
+        "text": "YAML スキーマ検証",
+        "explanation": "構造上の誤りを指摘する"
+      },
+      {
+        "id": "d",
+        "text": "本番 Secret の値の補完",
+        "explanation": "秘密値そのものは取得しない"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "c"
+    ],
+    "explanation": "式の補完。関数やイベントデータを補完できる。YAML スキーマ検証。構造上の誤りを指摘する。",
+    "references": [
+      {
+        "title": "GitHub - github/vscode-github-actions: GitHub Actions extension for VS Code · GitHub",
+        "url": "https://github.com/github/vscode-github-actions"
+      }
+    ],
+    "tags": [
+      "editor",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0040",
+    "category": "workflow",
+    "subcategory": "artifacts",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Linux でビルドした ZIP を別ジョブの Windows でそのまま検査する。適切な受け渡しは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "needs だけ指定",
+        "explanation": "ファイルは転送されない"
+      },
+      {
+        "id": "b",
+        "text": "GITHUB_ENV にディレクトリ名を保存",
+        "explanation": "同じマシンは保証されない"
+      },
+      {
+        "id": "c",
+        "text": "成果物としてアップロード後にダウンロード",
+        "explanation": "ジョブ境界を越えてファイルを共有する"
+      },
+      {
+        "id": "d",
+        "text": "GITHUB_PATH に ZIP のパスを登録",
+        "explanation": "探索先だけを変更"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "成果物としてアップロード後にダウンロード。ジョブ境界を越えてファイルを共有する。",
+    "references": [
+      {
+        "title": "Store and share data with workflow artifacts - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/writing-workflows/choosing-what-your-workflow-does/storing-and-sharing-data-from-a-workflow"
+      }
+    ],
+    "tags": [
+      "artifacts",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0041",
+    "category": "workflow",
+    "subcategory": "retention",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "テストレポートだけを7日保存したい。上位ポリシーでは許可済み。upload-artifact の with に渡すのは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "timeout-minutes",
+        "explanation": "実行の時間制限"
+      },
+      {
+        "id": "b",
+        "text": "compression-level",
+        "explanation": "圧縮の設定"
+      },
+      {
+        "id": "c",
+        "text": "if-no-files-found",
+        "explanation": "対象不在時の制御"
+      },
+      {
+        "id": "d",
+        "text": "retention-days",
+        "explanation": "成果物単位で日数を設定する"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "retention-days。成果物単位で日数を設定する。",
+    "references": [
+      {
+        "title": "Store and share data with workflow artifacts - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/writing-workflows/choosing-what-your-workflow-does/storing-and-sharing-data-from-a-workflow"
+      }
+    ],
+    "tags": [
+      "retention",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0042",
+    "category": "workflow",
+    "subcategory": "badge",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "README の CI バッジを release ブランチの push に限る。URL のクエリに指定する2項目は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "branch",
+        "explanation": "対象ブランチを指定"
+      },
+      {
+        "id": "b",
+        "text": "event",
+        "explanation": "起動イベントで絞る"
+      },
+      {
+        "id": "c",
+        "text": "job",
+        "explanation": "個別ジョブ用のバッジではない"
+      },
+      {
+        "id": "d",
+        "text": "actor",
+        "explanation": "起動者では絞れない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "branch。対象ブランチを指定。",
+    "references": [
+      {
+        "title": "Adding a workflow status badge - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge"
+      }
+    ],
+    "tags": [
+      "badge",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0043",
+    "category": "workflow",
+    "subcategory": "stop-commands",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "ログにコマンド例をそのまま出すため stop-commands に一意な乱数を渡した。解釈を再開するには何を出力するか？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "新しい乱数を二重コロンで囲む",
+        "explanation": "停止時の値と一致しない"
+      },
+      {
+        "id": "b",
+        "text": "停止時と同じ乱数を二重コロンで囲む",
+        "explanation": "停止時のトークンをコマンド名として出すと再開する"
+      },
+      {
+        "id": "c",
+        "text": "endgroup コマンド",
+        "explanation": "表示グループの終了用"
+      },
+      {
+        "id": "d",
+        "text": "stop-commands に空文字を渡す",
+        "explanation": "再開に必要な値がない"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "停止時のトークンを T とすると ::T:: で処理を再開する。誤って再開しないようトークンは実行ごとにランダムに生成する。",
+    "references": [
+      {
+        "title": "Workflow commands for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "stop-commands",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0044",
+    "category": "workflow",
+    "subcategory": "group",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "長いビルドログの一部を UI 上で折りたたむ開始と終了の組は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "stop-commands と再開トークン",
+        "explanation": "コマンド解釈を制御"
+      },
+      {
+        "id": "b",
+        "text": "warning と error",
+        "explanation": "注釈を追加"
+      },
+      {
+        "id": "c",
+        "text": "group と endgroup",
+        "explanation": "折りたたみ区間を定義"
+      },
+      {
+        "id": "d",
+        "text": "debug と notice",
+        "explanation": "表示の種類を変更"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "group と endgroup。折りたたみ区間を定義。",
+    "references": [
+      {
+        "title": "Workflow commands for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "group",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0045",
+    "category": "workflow",
+    "subcategory": "contains",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "ラベル名の配列に urgent が含まれるかを式で判定する。空欄に入る関数は？",
+    "code": "if: ___(github.event.issue.labels.*.name, 'urgent')",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "id": "a",
+        "text": "join",
+        "explanation": "配列を連結する"
+      },
+      {
+        "id": "b",
+        "text": "startsWith",
+        "explanation": "文字列の先頭を調べる"
+      },
+      {
+        "id": "c",
+        "text": "format",
+        "explanation": "書式に従って文字列化"
+      },
+      {
+        "id": "d",
+        "text": "contains",
+        "explanation": "配列内の値を検索する"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "contains。配列内の値を検索する。",
+    "references": [
+      {
+        "title": "Evaluate expressions in workflows and actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/expressions"
+      }
+    ],
+    "tags": [
+      "contains",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0046",
+    "category": "workflow",
+    "subcategory": "hashFiles",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "依存関係の変更に合わせてキーを変える。ワークスペース内の lock ファイルの内容を反映する関数は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "hashFiles",
+        "explanation": "一致ファイルのハッシュを計算"
+      },
+      {
+        "id": "b",
+        "text": "toJSON",
+        "explanation": "式の値を JSON にする"
+      },
+      {
+        "id": "c",
+        "text": "endsWith",
+        "explanation": "末尾を判定"
+      },
+      {
+        "id": "d",
+        "text": "fromJSON",
+        "explanation": "JSON を解析"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "hashFiles。一致ファイルのハッシュを計算。",
+    "references": [
+      {
+        "title": "Evaluate expressions in workflows and actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/expressions"
+      }
+    ],
+    "tags": [
+      "hashFiles",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0047",
+    "category": "workflow",
+    "subcategory": "matrix-size",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "次の Matrix を実行する。実際に生成される組を2つ選ぶ。",
+    "code": "strategy:\n  matrix:\n    os: [ubuntu, windows]\n    node: [20]\n    exclude: [{os: windows}]\n    include: [{os: windows, node: 22}]",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "id": "a",
+        "text": "ubuntu と 22",
+        "explanation": "22 は windows にのみ追加"
+      },
+      {
+        "id": "b",
+        "text": "ubuntu と 20",
+        "explanation": "除外条件に合わない"
+      },
+      {
+        "id": "c",
+        "text": "windows と 22",
+        "explanation": "除外後に include で追加"
+      },
+      {
+        "id": "d",
+        "text": "windows と 20",
+        "explanation": "除外対象"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "c"
+    ],
+    "explanation": "ubuntu と 20。除外条件に合わない。windows と 22。除外後に include で追加。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "matrix-size",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0048",
+    "category": "workflow",
+    "subcategory": "shell",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "複数の run で共通の作業場所を指定したい。ワークフロー全体の既定として設定するキーは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "env.PWD",
+        "explanation": "実際のディレクトリ移動を保証しない"
+      },
+      {
+        "id": "b",
+        "text": "jobs.build.name",
+        "explanation": "表示名の指定"
+      },
+      {
+        "id": "c",
+        "text": "defaults.run.working-directory",
+        "explanation": "run 手順に共通のディレクトリを設定"
+      },
+      {
+        "id": "d",
+        "text": "defaults.run.shell",
+        "explanation": "実行シェルの指定"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "defaults.run.working-directory。run 手順に共通のディレクトリを設定。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "shell",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  }
+]

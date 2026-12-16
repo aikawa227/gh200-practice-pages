@@ -1,0 +1,2362 @@
+[
+  {
+    "id": "GH200-TS-0085",
+    "category": "troubleshooting",
+    "subcategory": "skip",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "pushしたコミットに [skip ci] が含まれ、CIが作成されない。定義を変えずに次のpushで動かすには？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ログを削除",
+        "explanation": "起動条件は変わらない。"
+      },
+      {
+        "id": "b",
+        "text": "ランナーを追加",
+        "explanation": "実行作成前に判定される。"
+      },
+      {
+        "id": "c",
+        "text": "ワークフローを有効化し直す",
+        "explanation": "無効化されていない。"
+      },
+      {
+        "id": "d",
+        "text": "指示のない新しいコミットを送る",
+        "explanation": "スキップは対象コミットに限られる。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "指示のない新しいコミットを送る。スキップは対象コミットに限られる。",
+    "references": [
+      {
+        "title": "skip-workflow-runs",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs"
+      }
+    ],
+    "tags": [
+      "skip",
+      "skip-workflow-runs"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0086",
+    "category": "troubleshooting",
+    "subcategory": "必須チェック",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "必須CIをコミットメッセージでスキップしたところ、マージできない。チェックの扱いは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "自動成功",
+        "explanation": "ジョブの条件スキップと異なる。"
+      },
+      {
+        "id": "b",
+        "text": "Pendingのまま残り得る",
+        "explanation": "ワークフロー自体が起動せず必須結果を報告できない。"
+      },
+      {
+        "id": "c",
+        "text": "即時失敗",
+        "explanation": "テストは実行されていない。"
+      },
+      {
+        "id": "d",
+        "text": "必須指定が外れる",
+        "explanation": "保護設定はそのまま。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "Pendingのまま残り得る。ワークフロー自体が起動せず必須結果を報告できない。",
+    "references": [
+      {
+        "title": "skip-workflow-runs",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs"
+      }
+    ],
+    "tags": [
+      "必須チェック",
+      "skip-workflow-runs"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0087",
+    "category": "troubleshooting",
+    "subcategory": "コミット整形",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "意図した空行がコミット時にまとめられ、スキップ用トレーラーが期待通り残らない。git commit の対処は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "--amend",
+        "explanation": "直前コミットの修正用。"
+      },
+      {
+        "id": "b",
+        "text": "--cleanup=verbatim",
+        "explanation": "入力した改行をそのまま保持する。"
+      },
+      {
+        "id": "c",
+        "text": "--signoff",
+        "explanation": "署名行を付ける。"
+      },
+      {
+        "id": "d",
+        "text": "--no-verify",
+        "explanation": "フックの省略であり整形制御ではない。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "--cleanup=verbatim。入力した改行をそのまま保持する。",
+    "references": [
+      {
+        "title": "skip-workflow-runs",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs"
+      }
+    ],
+    "tags": [
+      "コミット整形",
+      "skip-workflow-runs"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0088",
+    "category": "troubleshooting",
+    "subcategory": "削除条件",
+    "difficulty": "beginner",
+    "type": "multiple",
+    "question": "実行履歴を削除できる書込権限がある。GitHubの削除条件を満たすものを2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "開始から5分の実行中run",
+        "explanation": "未完了で期間も短い。"
+      },
+      {
+        "id": "b",
+        "text": "昨日完了したrun",
+        "explanation": "完了済みなら対象。"
+      },
+      {
+        "id": "c",
+        "text": "昨日作られた待機中run",
+        "explanation": "どちらの条件にも該当しない。"
+      },
+      {
+        "id": "d",
+        "text": "開始から3週間たったrun",
+        "explanation": "2週間を超えた実行も対象。"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "d"
+    ],
+    "explanation": "昨日完了したrun。完了済みなら対象。開始から3週間たったrun。2週間を超えた実行も対象。",
+    "references": [
+      {
+        "title": "delete-a-workflow-run",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/delete-a-workflow-run"
+      }
+    ],
+    "tags": [
+      "削除条件",
+      "delete-a-workflow-run"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0089",
+    "category": "troubleshooting",
+    "subcategory": "共有",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "不具合の報告で、ログの特定行を指すリンクを共有したい。ブラウザで何を選ぶ？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "該当行の行番号",
+        "explanation": "選択後のアドレスをコピーできる。"
+      },
+      {
+        "id": "b",
+        "text": "実行番号",
+        "explanation": "実行全体を指す。"
+      },
+      {
+        "id": "c",
+        "text": "ジョブの所要時間",
+        "explanation": "行番号を特定できない。"
+      },
+      {
+        "id": "d",
+        "text": "ブランチ名",
+        "explanation": "ソースの参照先。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "該当行の行番号。選択後のアドレスをコピーできる。",
+    "references": [
+      {
+        "title": "use-workflow-run-logs",
+        "url": "https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs"
+      }
+    ],
+    "tags": [
+      "共有",
+      "use-workflow-run-logs"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0090",
+    "category": "troubleshooting",
+    "subcategory": "失敗解析",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "ジョブのログ画面で失敗箇所と遅い処理を調べる。標準で可能なことを2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "全コマンドのCPU負荷を読む",
+        "explanation": "通常ログには自動計測されない。"
+      },
+      {
+        "id": "b",
+        "text": "ステップ単位の所要時間を見る",
+        "explanation": "ジョブ内のボトルネックを比較できる。"
+      },
+      {
+        "id": "c",
+        "text": "失敗ステップの自動展開を確認",
+        "explanation": "失敗時に結果が開かれる。"
+      },
+      {
+        "id": "d",
+        "text": "全行に対応するソース差分を見る",
+        "explanation": "行と変更の対応は自動生成されない。"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "c"
+    ],
+    "explanation": "失敗ステップの自動展開を確認。失敗時に結果が開かれる。ステップ単位の所要時間を見る。ジョブ内のボトルネックを比較できる。",
+    "references": [
+      {
+        "title": "use-workflow-run-logs",
+        "url": "https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs"
+      }
+    ],
+    "tags": [
+      "失敗解析",
+      "use-workflow-run-logs"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0091",
+    "category": "troubleshooting",
+    "subcategory": "ログ権限",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "非公開リポジトリでログ検索はできるが削除できない。削除に必要な最低権限は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Triage",
+        "explanation": "書き込み権限には届かない。"
+      },
+      {
+        "id": "b",
+        "text": "Admin",
+        "explanation": "削除可能だが最小ではない。"
+      },
+      {
+        "id": "c",
+        "text": "Read",
+        "explanation": "閲覧と検索が可能。"
+      },
+      {
+        "id": "d",
+        "text": "Write",
+        "explanation": "ログ削除には書き込みが必要。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "Write。ログ削除には書き込みが必要。",
+    "references": [
+      {
+        "title": "use-workflow-run-logs",
+        "url": "https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs"
+      }
+    ],
+    "tags": [
+      "ログ権限",
+      "use-workflow-run-logs"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0092",
+    "category": "troubleshooting",
+    "subcategory": "状態表示",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "自前ランナーの状態が Active なのに追加のジョブが始まらない。Active の意味は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "現在ジョブを処理中",
+        "explanation": "空きがあるという意味ではない。"
+      },
+      {
+        "id": "b",
+        "text": "更新待ち専用状態",
+        "explanation": "更新の有無を表さない。"
+      },
+      {
+        "id": "c",
+        "text": "登録済みで未接続",
+        "explanation": "Offlineの可能性。"
+      },
+      {
+        "id": "d",
+        "text": "接続済みで待機",
+        "explanation": "Idleの意味。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "現在ジョブを処理中。空きがあるという意味ではない。",
+    "references": [
+      {
+        "title": "monitor-and-troubleshoot",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot"
+      }
+    ],
+    "tags": [
+      "状態表示",
+      "monitor-and-troubleshoot"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0093",
+    "category": "troubleshooting",
+    "subcategory": "接続断",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "自前サーバーは起動済みだがGitHubでOffline。優先して切り分ける2項目は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ランナーアプリの稼働",
+        "explanation": "ホストが生きていてもアプリが停止し得る。"
+      },
+      {
+        "id": "b",
+        "text": "キャッシュキー",
+        "explanation": "復元時の指定。"
+      },
+      {
+        "id": "c",
+        "text": "GitHubへの通信経路",
+        "explanation": "ネットワーク断で接続を維持できない。"
+      },
+      {
+        "id": "d",
+        "text": "ワークフロー内のif",
+        "explanation": "ジョブ条件は接続を制御しない。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "c"
+    ],
+    "explanation": "ランナーアプリの稼働。ホストが生きていてもアプリが停止し得る。GitHubへの通信経路。ネットワーク断で接続を維持できない。",
+    "references": [
+      {
+        "title": "monitor-and-troubleshoot",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot"
+      }
+    ],
+    "tags": [
+      "接続断",
+      "monitor-and-troubleshoot"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0094",
+    "category": "troubleshooting",
+    "subcategory": "サービス名",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "長い組織名を含むランナーでLinuxのサービス名を推測したが見つからない。実際の登録名の確認先は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ワークフローのname",
+        "explanation": "表示上の名前。"
+      },
+      {
+        "id": "b",
+        "text": "リポジトリのCODEOWNERS",
+        "explanation": "レビュー担当の指定。"
+      },
+      {
+        "id": "c",
+        "text": "ジョブのruns-on",
+        "explanation": "割り当て条件。"
+      },
+      {
+        "id": "d",
+        "text": "インストール先の.service",
+        "explanation": "実際のサービス名を取得できる。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "インストール先の.service。実際のサービス名を取得できる。",
+    "references": [
+      {
+        "title": "monitor-and-troubleshoot",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot"
+      }
+    ],
+    "tags": [
+      "サービス名",
+      "monitor-and-troubleshoot"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0095",
+    "category": "troubleshooting",
+    "subcategory": "Windows診断",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Windowsで .service から得たランナーサービス名を使って稼働状態を確認するPowerShellコマンドは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Get-Process",
+        "explanation": "プロセス名の照会でありサービス名とは異なる。"
+      },
+      {
+        "id": "b",
+        "text": "Get-Service",
+        "explanation": "サービス名と状態を確認できる。"
+      },
+      {
+        "id": "c",
+        "text": "Get-Module",
+        "explanation": "モジュール情報の確認。"
+      },
+      {
+        "id": "d",
+        "text": "Get-Job",
+        "explanation": "PowerShellのジョブを列挙。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "Get-Service。サービス名と状態を確認できる。",
+    "references": [
+      {
+        "title": "monitor-and-troubleshoot",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot"
+      }
+    ],
+    "tags": [
+      "Windows診断",
+      "monitor-and-troubleshoot"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0096",
+    "category": "troubleshooting",
+    "subcategory": "Docker検出",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Linuxのランナーで File not found: 'docker' がジョブ開始時に出た。最初の調査対象は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "イメージのタグ",
+        "explanation": "イメージ参照前の障害。"
+      },
+      {
+        "id": "b",
+        "text": "Dockerの導入と実行ユーザーのPATH",
+        "explanation": "実行ファイル自体を発見できていない。"
+      },
+      {
+        "id": "c",
+        "text": "コンテナの公開ポート",
+        "explanation": "起動後の接続設定。"
+      },
+      {
+        "id": "d",
+        "text": "レジストリの認証",
+        "explanation": "CLI検出後の処理。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "Dockerの導入と実行ユーザーのPATH。実行ファイル自体を発見できていない。",
+    "references": [
+      {
+        "title": "monitor-and-troubleshoot",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot"
+      }
+    ],
+    "tags": [
+      "Docker検出",
+      "monitor-and-troubleshoot"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0097",
+    "category": "troubleshooting",
+    "subcategory": "コンテナ起動",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "Linuxのセルフホスト環境でDockerは導入済み。デーモンが停止中かをsystemdで直接判定するコマンドは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "systemctl is-enabled docker",
+        "explanation": "起動設定と現在の稼働は異なる。"
+      },
+      {
+        "id": "b",
+        "text": "which docker",
+        "explanation": "実行ファイルの場所しか分からない。"
+      },
+      {
+        "id": "c",
+        "text": "docker --version",
+        "explanation": "クライアントだけでも成功する。"
+      },
+      {
+        "id": "d",
+        "text": "systemctl is-active docker.service",
+        "explanation": "サービスが現在動作中か確認する。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "systemctl is-active docker.service。サービスが現在動作中か確認する。",
+    "references": [
+      {
+        "title": "monitor-and-troubleshoot",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot"
+      }
+    ],
+    "tags": [
+      "コンテナ起動",
+      "monitor-and-troubleshoot"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0098",
+    "category": "troubleshooting",
+    "subcategory": "テンプレート公開範囲",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "組織のinternalな .github にテンプレートを置いた。読取権限を持つ人が利用できる対象リポジトリを2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "同じ組織のpublic",
+        "explanation": "公開側には提供されない。"
+      },
+      {
+        "id": "b",
+        "text": "同じ組織のprivate",
+        "explanation": "非公開でも利用可能。"
+      },
+      {
+        "id": "c",
+        "text": "同じ組織のinternal",
+        "explanation": "内部公開範囲に含まれる。"
+      },
+      {
+        "id": "d",
+        "text": "個人所有のpublic",
+        "explanation": "組織内の対象外。"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "c"
+    ],
+    "explanation": "同じ組織のinternal。内部公開範囲に含まれる。同じ組織のprivate。非公開でも利用可能。",
+    "references": [
+      {
+        "title": "reusing-workflow-configurations",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "テンプレート公開範囲",
+      "reusing-workflow-configurations"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0099",
+    "category": "troubleshooting",
+    "subcategory": "利用権限",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "privateな .github のテンプレートを同じ組織のprivateリポジトリで使う。対象チームに不足し得る最小の権限は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": ".githubのWrite",
+        "explanation": "テンプレートを変更しないなら過大。"
+      },
+      {
+        "id": "b",
+        "text": ".githubのRead",
+        "explanation": "非公開テンプレートの読み取りが必要。"
+      },
+      {
+        "id": "c",
+        "text": ".githubのAdmin",
+        "explanation": "管理者まで不要。"
+      },
+      {
+        "id": "d",
+        "text": "組織のOwner",
+        "explanation": "組織管理権限は過大。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": ".githubのRead。非公開テンプレートの読み取りが必要。",
+    "references": [
+      {
+        "title": "reusing-workflow-configurations",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "利用権限",
+      "reusing-workflow-configurations"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0100",
+    "category": "troubleshooting",
+    "subcategory": "アイコン",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "workflow-templates に flask.svg を配置したがアイコンが出ない。properties.json の iconName に入れる値は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "flask",
+        "explanation": "独自SVGは拡張子を除いたファイル名で参照。"
+      },
+      {
+        "id": "b",
+        "text": "octicon flask",
+        "explanation": "組み込みアイコンの構文。"
+      },
+      {
+        "id": "c",
+        "text": "./workflow-templates/flask.svg",
+        "explanation": "パス全体を指定しない。"
+      },
+      {
+        "id": "d",
+        "text": "flask.svg",
+        "explanation": "拡張子が余分。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "flask。独自SVGは拡張子を除いたファイル名で参照。",
+    "references": [
+      {
+        "title": "reusing-workflow-configurations",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "アイコン",
+      "reusing-workflow-configurations"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0101",
+    "category": "troubleshooting",
+    "subcategory": "ファイル検出",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "テンプレートの filePatterns に ^package[.]json$ を指定したが、apps/ui/package.json だけのリポジトリで期待通りにならない。理由は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ルート直下のファイル名が照合対象",
+        "explanation": "サブディレクトリだけでは一致しない。"
+      },
+      {
+        "id": "b",
+        "text": "正規表現は使えない",
+        "explanation": "正規表現を指定できる。"
+      },
+      {
+        "id": "c",
+        "text": "ディレクトリ名だけが対象",
+        "explanation": "ファイルの検出に使う。"
+      },
+      {
+        "id": "d",
+        "text": "拡張子は除外される",
+        "explanation": "ファイル名で判定する。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "ルート直下のファイル名が照合対象。サブディレクトリだけでは一致しない。",
+    "references": [
+      {
+        "title": "reusing-workflow-configurations",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "ファイル検出",
+      "reusing-workflow-configurations"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0102",
+    "category": "troubleshooting",
+    "subcategory": "起動時刻",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "自前ランナーが再起動を繰り返す。Runner_ ファイル群の時刻と日本時間がずれる理由は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "アプリ起動時刻をUTCで記録する",
+        "explanation": "起動ごとに新しいファイルができる。"
+      },
+      {
+        "id": "b",
+        "text": "最後のpush時刻を使う",
+        "explanation": "コミットの記録ではない。"
+      },
+      {
+        "id": "c",
+        "text": "停止した時刻を使う",
+        "explanation": "起動時点で命名される。"
+      },
+      {
+        "id": "d",
+        "text": "最初のジョブ開始を現地時刻で記録",
+        "explanation": "ジョブを待たずに作成される。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "アプリ起動時刻をUTCで記録する。起動ごとに新しいファイルができる。",
+    "references": [
+      {
+        "title": "monitor-and-troubleshoot",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot"
+      }
+    ],
+    "tags": [
+      "起動時刻",
+      "monitor-and-troubleshoot"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0103",
+    "category": "troubleshooting",
+    "subcategory": "TLS",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "社内管理の自己ホスト環境でGitHubへのTLS検証エラーを恒久的に解消したい。公式の推奨策は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "正当な証明書を確認しOSの証明書ストアを整備",
+        "explanation": "通信の検証を維持できる。"
+      },
+      {
+        "id": "b",
+        "text": "ランナーラベルを変える",
+        "explanation": "接続先の信頼と無関係。"
+      },
+      {
+        "id": "c",
+        "text": "TLS検証を恒久的に切る",
+        "explanation": "通信の保護が弱くなる。"
+      },
+      {
+        "id": "d",
+        "text": "PATを再発行する",
+        "explanation": "証明書の信頼は変わらない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "正当な証明書を確認しOSの証明書ストアを整備。通信の検証を維持できる。",
+    "references": [
+      {
+        "title": "monitor-and-troubleshoot",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot"
+      }
+    ],
+    "tags": [
+      "TLS",
+      "monitor-and-troubleshoot"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0104",
+    "category": "troubleshooting",
+    "subcategory": "macOS診断",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "macOSのセルフホストランナーでサービスのPIDとlaunchd上の名前を確認するツールは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "systemctl",
+        "explanation": "Linuxのsystemd向け。"
+      },
+      {
+        "id": "b",
+        "text": "Get-Service",
+        "explanation": "Windows向け。"
+      },
+      {
+        "id": "c",
+        "text": "launchctl",
+        "explanation": "launchdサービスを照会できる。"
+      },
+      {
+        "id": "d",
+        "text": "journalctl",
+        "explanation": "systemdジャーナル向け。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "launchctl。launchdサービスを照会できる。",
+    "references": [
+      {
+        "title": "monitor-and-troubleshoot",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot"
+      }
+    ],
+    "tags": [
+      "macOS診断",
+      "monitor-and-troubleshoot"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0105",
+    "category": "troubleshooting",
+    "subcategory": "ホスト切分",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "macOSでユーザー用ランナーサービスの自動起動設定を確認したい。公式の標準構成でplistを探す場所は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "_work",
+        "explanation": "ジョブの作業領域。"
+      },
+      {
+        "id": "b",
+        "text": "~/Library/LaunchAgents",
+        "explanation": "ユーザーのlaunchd設定の場所。"
+      },
+      {
+        "id": "c",
+        "text": "/Library/LaunchDaemons",
+        "explanation": "システム側のデーモン用。"
+      },
+      {
+        "id": "d",
+        "text": "_diag",
+        "explanation": "診断ログ用。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "~/Library/LaunchAgents。ユーザーのlaunchd設定の場所。",
+    "references": [
+      {
+        "title": "monitor-and-troubleshoot",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot"
+      }
+    ],
+    "tags": [
+      "ホスト切分",
+      "monitor-and-troubleshoot"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0106",
+    "category": "troubleshooting",
+    "subcategory": "カテゴリ",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "組織のテンプレートを一覧で意図した分類に表示したい。メタデータのどの項目を調べる？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "filePatterns",
+        "explanation": "ファイル名による照合。"
+      },
+      {
+        "id": "b",
+        "text": "categories",
+        "explanation": "テンプレートを表示する分類を指定。"
+      },
+      {
+        "id": "c",
+        "text": "iconName",
+        "explanation": "表示アイコンの指定。"
+      },
+      {
+        "id": "d",
+        "text": "description",
+        "explanation": "説明用テキスト。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "categories。テンプレートを表示する分類を指定。",
+    "references": [
+      {
+        "title": "reusing-workflow-configurations",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "カテゴリ",
+      "reusing-workflow-configurations"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0107",
+    "category": "troubleshooting",
+    "subcategory": "Octicons",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "SVGを配布せず、組み込みのsmileyをテンプレートに表示したい。iconNameの正しい文字列は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "smiley",
+        "explanation": "独自SVG向けの名前になる。"
+      },
+      {
+        "id": "b",
+        "text": "smiley.svg",
+        "explanation": "組み込みの参照形式ではない。"
+      },
+      {
+        "id": "c",
+        "text": "octicon smiley",
+        "explanation": "種別と名前を空白で区切る。"
+      },
+      {
+        "id": "d",
+        "text": "octicon-smiley",
+        "explanation": "指定形式の区切りが異なる。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "octicon smiley。種別と名前を空白で区切る。",
+    "references": [
+      {
+        "title": "reusing-workflow-configurations",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "Octicons",
+      "reusing-workflow-configurations"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0108",
+    "category": "troubleshooting",
+    "subcategory": "テンプレート導入",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Actionsでテンプレートを選択した後もリポジトリ内に定義がない。導入を完了するために必要な操作は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "テンプレートの説明文だけ更新",
+        "explanation": "配布側の情報変更。"
+      },
+      {
+        "id": "b",
+        "text": "生成されたYAMLをコミットする",
+        "explanation": "設定画面から保存先を選んで変更を記録する。"
+      },
+      {
+        "id": "c",
+        "text": "テンプレート元にスターを付ける",
+        "explanation": "対象にファイルは生成されない。"
+      },
+      {
+        "id": "d",
+        "text": "既存runを再実行する",
+        "explanation": "新しいファイルは作られない。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "生成されたYAMLをコミットする。設定画面から保存先を選んで変更を記録する。",
+    "references": [
+      {
+        "title": "use-workflow-templates",
+        "url": "https://docs.github.com/en/actions/how-tos/write-workflows/use-workflow-templates"
+      }
+    ],
+    "tags": [
+      "テンプレート導入",
+      "use-workflow-templates"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0109",
+    "category": "troubleshooting",
+    "subcategory": "キャンセル判定",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "キャンセル要求を受けたサーバーが実行中ジョブに対して最初に行う判定は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "全ステップを直ちに強制終了",
+        "explanation": "先に継続条件を判定する。"
+      },
+      {
+        "id": "b",
+        "text": "トリガーのpathsを再評価",
+        "explanation": "実行作成時の条件。"
+      },
+      {
+        "id": "c",
+        "text": "各ジョブのifを再評価",
+        "explanation": "真を維持するジョブは継続し得る。"
+      },
+      {
+        "id": "d",
+        "text": "すべてのneedsを成功に変更",
+        "explanation": "結果の書き換えはしない。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "各ジョブのifを再評価。真を維持するジョブは継続し得る。",
+    "references": [
+      {
+        "title": "workflow-cancellation",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-cancellation"
+      }
+    ],
+    "tags": [
+      "キャンセル判定",
+      "workflow-cancellation"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0110",
+    "category": "troubleshooting",
+    "subcategory": "継続条件",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "通常キャンセル後も継続対象になったジョブがある。その内部の未完了ステップを選別する挙動を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "cancelled()で中止時だけの処理を判定可能",
+        "explanation": "キャンセル状態を評価できる。"
+      },
+      {
+        "id": "b",
+        "text": "完了した処理も再実行",
+        "explanation": "既に済んだ処理は対象外。"
+      },
+      {
+        "id": "c",
+        "text": "評価は最初のジョブ開始時だけ",
+        "explanation": "キャンセル時にも再評価される。"
+      },
+      {
+        "id": "d",
+        "text": "未完了のステップ条件を再評価",
+        "explanation": "ジョブが残っても各処理に判定がある。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "d"
+    ],
+    "explanation": "未完了のステップ条件を再評価。ジョブが残っても各処理に判定がある。cancelled()で中止時だけの処理を判定可能。キャンセル状態を評価できる。",
+    "references": [
+      {
+        "title": "workflow-cancellation",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-cancellation"
+      }
+    ],
+    "tags": [
+      "継続条件",
+      "workflow-cancellation"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0111",
+    "category": "troubleshooting",
+    "subcategory": "シグナル",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "通常のキャンセルでLinuxランナーが停止対象の実行プロセスへ最初に送るものは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "SIGTERM",
+        "explanation": "最初の待機後も残れば送る。"
+      },
+      {
+        "id": "b",
+        "text": "SIGHUP",
+        "explanation": "公式の中止手順にはない。"
+      },
+      {
+        "id": "c",
+        "text": "SIGKILL",
+        "explanation": "最初から強制終了しない。"
+      },
+      {
+        "id": "d",
+        "text": "SIGINT",
+        "explanation": "まず中断を求める。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "SIGINT。まず中断を求める。",
+    "references": [
+      {
+        "title": "workflow-cancellation",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-cancellation"
+      }
+    ],
+    "tags": [
+      "シグナル",
+      "workflow-cancellation"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0112",
+    "category": "troubleshooting",
+    "subcategory": "終了猶予",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "Linuxの実行プロセスが中断を無視する。通常キャンセルでプロセスツリーの終了に至るまでのランナー側の待機は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "2.5秒と7.5秒",
+        "explanation": "最初の待機が長い。"
+      },
+      {
+        "id": "b",
+        "text": "10秒ずつ2回",
+        "explanation": "合計待機を各段階に二重計上。"
+      },
+      {
+        "id": "c",
+        "text": "5分ずつ2回",
+        "explanation": "サーバー側期限と混同。"
+      },
+      {
+        "id": "d",
+        "text": "7.5秒と2.5秒",
+        "explanation": "中断後に7.5秒、終了要求後に2.5秒待つ。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "7.5秒と2.5秒。中断後に7.5秒、終了要求後に2.5秒待つ。",
+    "references": [
+      {
+        "title": "workflow-cancellation",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-cancellation"
+      }
+    ],
+    "tags": [
+      "終了猶予",
+      "workflow-cancellation"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0113",
+    "category": "troubleshooting",
+    "subcategory": "強制終了期限",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "停止対象としてマークされた処理がキャンセル後も残り続ける。サーバー側の強制終了タイムアウトは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "10秒",
+        "explanation": "ランナー側の段階的な待ち時間の合計。"
+      },
+      {
+        "id": "b",
+        "text": "5分",
+        "explanation": "キャンセル対象の残存処理に適用。"
+      },
+      {
+        "id": "c",
+        "text": "24時間",
+        "explanation": "ランナーへの割り当て待ちとは別。"
+      },
+      {
+        "id": "d",
+        "text": "ジョブの既定6時間",
+        "explanation": "通常実行の制限と別。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "5分。キャンセル対象の残存処理に適用。",
+    "references": [
+      {
+        "title": "workflow-cancellation",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-cancellation"
+      }
+    ],
+    "tags": [
+      "強制終了期限",
+      "workflow-cancellation"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0114",
+    "category": "troubleshooting",
+    "subcategory": "入口プロセス",
+    "difficulty": "advanced",
+    "type": "multiple",
+    "question": "ランナーが中止を伝える入口プロセスの対応で正しいものを2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "コンテナアクションではdocker",
+        "explanation": "コンテナ起動を担うプロセスが対象。"
+      },
+      {
+        "id": "b",
+        "text": "JavaScriptアクションではnode",
+        "explanation": "JSを実行するプロセスを対象にする。"
+      },
+      {
+        "id": "c",
+        "text": "bashのrunでは必ずnode",
+        "explanation": "シェルが入口になる。"
+      },
+      {
+        "id": "d",
+        "text": "コンテナでは常にホスト側のbash",
+        "explanation": "コンテナ用の実行経路を使う。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "JavaScriptアクションではnode。JSを実行するプロセスを対象にする。コンテナアクションではdocker。コンテナ起動を担うプロセスが対象。",
+    "references": [
+      {
+        "title": "workflow-cancellation",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-cancellation"
+      }
+    ],
+    "tags": [
+      "入口プロセス",
+      "workflow-cancellation"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0115",
+    "category": "troubleshooting",
+    "subcategory": "停滞",
+    "difficulty": "exam",
+    "type": "single",
+    "question": "強制キャンセル後も状態が同期せず、同じconcurrencyグループの後続まで滞留した。公式の推奨対応は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "成果物保持を短縮",
+        "explanation": "記録の寿命と排他制御は別。"
+      },
+      {
+        "id": "b",
+        "text": "ログを削除する",
+        "explanation": "実行状態は修復されない。"
+      },
+      {
+        "id": "c",
+        "text": "GitHub Supportに解消を依頼",
+        "explanation": "通常手段で消せない実行状態が残る場合がある。"
+      },
+      {
+        "id": "d",
+        "text": "同一グループに大量の実行を追加",
+        "explanation": "先行の詰まりを解消しない。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "GitHub Supportに解消を依頼。通常手段で消せない実行状態が残る場合がある。",
+    "references": [
+      {
+        "title": "troubleshoot-workflows",
+        "url": "https://docs.github.com/en/actions/how-tos/troubleshoot-workflows"
+      }
+    ],
+    "tags": [
+      "停滞",
+      "troubleshoot-workflows"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0116",
+    "category": "troubleshooting",
+    "subcategory": "条件調査",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "ジョブが予想外にスキップされた。ジョブのログアーカイブから条件評価を探すファイルは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "action.yml",
+        "explanation": "アクション定義用。"
+      },
+      {
+        "id": "b",
+        "text": "package-lock.json",
+        "explanation": "依存バージョン固定用。"
+      },
+      {
+        "id": "c",
+        "text": "GITHUB_ENV",
+        "explanation": "環境変数の受け渡し用。"
+      },
+      {
+        "id": "d",
+        "text": "JOB-NAME/system.txt",
+        "explanation": "ジョブ条件の評価記録が入る。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "JOB-NAME/system.txt。ジョブ条件の評価記録が入る。",
+    "references": [
+      {
+        "title": "troubleshoot-workflows",
+        "url": "https://docs.github.com/en/actions/how-tos/troubleshoot-workflows"
+      }
+    ],
+    "tags": [
+      "条件調査",
+      "troubleshoot-workflows"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0117",
+    "category": "troubleshooting",
+    "subcategory": "条件ログ",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "評価式と実際に代入された値が一致しているかを確認したい。ジョブ条件のログで具体値への展開を見る行は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Expanded",
+        "explanation": "実行時に置換された値が示される。"
+      },
+      {
+        "id": "b",
+        "text": "Set up job",
+        "explanation": "準備処理のステップ名。"
+      },
+      {
+        "id": "c",
+        "text": "Evaluating",
+        "explanation": "評価対象の式を示す。"
+      },
+      {
+        "id": "d",
+        "text": "Result",
+        "explanation": "最終的な判定を示す。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "Expanded。実行時に置換された値が示される。",
+    "references": [
+      {
+        "title": "troubleshoot-workflows",
+        "url": "https://docs.github.com/en/actions/how-tos/troubleshoot-workflows"
+      }
+    ],
+    "tags": [
+      "条件ログ",
+      "troubleshoot-workflows"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0118",
+    "category": "troubleshooting",
+    "subcategory": "定期実行停止",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "定期実行担当者のアカウントが削除された直後から、手動実行は通るがcronだけ止まった。原因と対処を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "手動実行の成功で定期実行も必ず復旧",
+        "explanation": "起動経路は別。"
+      },
+      {
+        "id": "b",
+        "text": "書込可能な現役利用者がcronの変更をコミット",
+        "explanation": "スケジュールの担当が更新される。"
+      },
+      {
+        "id": "c",
+        "text": "関連actorの無効化を確認",
+        "explanation": "削除されたアカウントに関連するスケジュールが停止し得る。"
+      },
+      {
+        "id": "d",
+        "text": "再実行だけでactorを上書き",
+        "explanation": "スケジュールの変更ではない。"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "c"
+    ],
+    "explanation": "関連actorの無効化を確認。削除されたアカウントに関連するスケジュールが停止し得る。書込可能な現役利用者がcronの変更をコミット。スケジュールの担当が更新される。",
+    "references": [
+      {
+        "title": "troubleshoot-workflows",
+        "url": "https://docs.github.com/en/actions/how-tos/troubleshoot-workflows"
+      }
+    ],
+    "tags": [
+      "定期実行停止",
+      "troubleshoot-workflows"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0119",
+    "category": "troubleshooting",
+    "subcategory": "ラベル衝突",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "独自の大型ランナーにホスト型の予約済みラベルと同名のラベルを付けた。経路の混乱を避ける対策は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ジョブ表示名を変える",
+        "explanation": "割り当て条件はそのまま。"
+      },
+      {
+        "id": "b",
+        "text": "独自の一意なラベルに変える",
+        "explanation": "既存のプリセット名との競合を防ぐ。"
+      },
+      {
+        "id": "c",
+        "text": "ステップIDを一意にする",
+        "explanation": "実行先の指定ではない。"
+      },
+      {
+        "id": "d",
+        "text": "実行履歴を削除",
+        "explanation": "ラベル設定は残る。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "独自の一意なラベルに変える。既存のプリセット名との競合を防ぐ。",
+    "references": [
+      {
+        "title": "troubleshoot-workflows",
+        "url": "https://docs.github.com/en/actions/how-tos/troubleshoot-workflows"
+      }
+    ],
+    "tags": [
+      "ラベル衝突",
+      "troubleshoot-workflows"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0120",
+    "category": "troubleshooting",
+    "subcategory": "Azure認証",
+    "difficulty": "exam",
+    "type": "single",
+    "question": "複数クラウドを利用するホスト型ランナーで azure/login は成功。SDKの既定認証がメタデータ取得で失敗し、既存CLIセッションを使いたい。どれを選ぶ？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ManagedIdentityCredentialを固定",
+        "explanation": "失敗したメタデータ経路を選んでしまう。"
+      },
+      {
+        "id": "b",
+        "text": "AzureCLICredentialを明示",
+        "explanation": "ログイン済みCLIを直接利用する。"
+      },
+      {
+        "id": "c",
+        "text": "同じ既定チェーンを繰り返す",
+        "explanation": "競合を解決しない。"
+      },
+      {
+        "id": "d",
+        "text": "GitHubのcontents権限を増やす",
+        "explanation": "SDKの経路は変わらない。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "AzureCLICredentialを明示。ログイン済みCLIを直接利用する。",
+    "references": [
+      {
+        "title": "troubleshoot-workflows",
+        "url": "https://docs.github.com/en/actions/how-tos/troubleshoot-workflows"
+      }
+    ],
+    "tags": [
+      "Azure認証",
+      "troubleshoot-workflows"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0121",
+    "category": "troubleshooting",
+    "subcategory": "ネットワーク",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "ホスト型ランナーの利用先を複数クラウドのプールへ変更後、一部の実行だけ外部サービスに拒否される。許可範囲はAzureのみ。原因として有力なのは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "APIページ数の上限",
+        "explanation": "接続拒否を説明できない。"
+      },
+      {
+        "id": "b",
+        "text": "Azure以外の送信元も使われる",
+        "explanation": "許可したIP範囲で全経路を網羅できない。"
+      },
+      {
+        "id": "c",
+        "text": "Azureの範囲なら全経路を含む",
+        "explanation": "異なる基盤の送信元がある。"
+      },
+      {
+        "id": "d",
+        "text": "ジョブ名で送信元が認証される",
+        "explanation": "IPベースの制御とは異なる。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "Azure以外の送信元も使われる。許可したIP範囲で全経路を網羅できない。",
+    "references": [
+      {
+        "title": "troubleshoot-workflows",
+        "url": "https://docs.github.com/en/actions/how-tos/troubleshoot-workflows"
+      }
+    ],
+    "tags": [
+      "ネットワーク",
+      "troubleshoot-workflows"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0122",
+    "category": "troubleshooting",
+    "subcategory": "経路調査",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "コンテナ用ネットワークを追加してから、一部の社内アドレスにだけ到達できない。クラウド側とDocker側で最初に比較するものは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "イメージの作成日時",
+        "explanation": "経路設定は確認できない。"
+      },
+      {
+        "id": "b",
+        "text": "ブランチ保護条件",
+        "explanation": "マージ要件とは独立。"
+      },
+      {
+        "id": "c",
+        "text": "サブネットの重複",
+        "explanation": "同じ範囲が別の経路に向き得る。"
+      },
+      {
+        "id": "d",
+        "text": "Actionsの保持日数",
+        "explanation": "ログの保存期間である。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "サブネットの重複。同じ範囲が別の経路に向き得る。",
+    "references": [
+      {
+        "title": "troubleshoot-workflows",
+        "url": "https://docs.github.com/en/actions/how-tos/troubleshoot-workflows"
+      }
+    ],
+    "tags": [
+      "経路調査",
+      "troubleshoot-workflows"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0123",
+    "category": "troubleshooting",
+    "subcategory": "承認待ち",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "run 72 が環境保護で止まっているかRESTで調べたい。GET .../actions/runs/72/ の末尾は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "artifacts",
+        "explanation": "成果物の一覧。"
+      },
+      {
+        "id": "b",
+        "text": "jobs",
+        "explanation": "ジョブ一覧で承認待ち環境の専用情報はない。"
+      },
+      {
+        "id": "c",
+        "text": "pending_deployments",
+        "explanation": "保護条件待ちの環境を返す。"
+      },
+      {
+        "id": "d",
+        "text": "logs",
+        "explanation": "ログの取得。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "pending_deployments。保護条件待ちの環境を返す。",
+    "references": [
+      {
+        "title": "workflow-runs",
+        "url": "https://docs.github.com/en/rest/actions/workflow-runs"
+      }
+    ],
+    "tags": [
+      "承認待ち",
+      "workflow-runs"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0124",
+    "category": "troubleshooting",
+    "subcategory": "承認可否",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "待機中の環境を取得した。現在のAPI利用者自身が承認できるかを表す真偽値は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "wait_timer",
+        "explanation": "待機時間の設定。"
+      },
+      {
+        "id": "b",
+        "text": "current_user_can_approve",
+        "explanation": "照会した利用者の承認可否を直接示す。"
+      },
+      {
+        "id": "c",
+        "text": "wait_timer_started_at",
+        "explanation": "待機開始日時。"
+      },
+      {
+        "id": "d",
+        "text": "reviewers",
+        "explanation": "候補者のリスト。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "current_user_can_approve。照会した利用者の承認可否を直接示す。",
+    "references": [
+      {
+        "title": "workflow-runs",
+        "url": "https://docs.github.com/en/rest/actions/workflow-runs"
+      }
+    ],
+    "tags": [
+      "承認可否",
+      "workflow-runs"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0125",
+    "category": "troubleshooting",
+    "subcategory": "レビュー権限",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "指定レビュアーがfine-grained PATで保護環境の承認待ち一覧を読めるが、承認のPOSTだけ権限不足。書込対象として必要な権限は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Actions",
+        "explanation": "一覧取得の読み取りと異なる。"
+      },
+      {
+        "id": "b",
+        "text": "Checks",
+        "explanation": "チェック結果の投稿ではない。"
+      },
+      {
+        "id": "c",
+        "text": "Deployments",
+        "explanation": "承認操作にはデプロイへの書き込みが必要。"
+      },
+      {
+        "id": "d",
+        "text": "Contents",
+        "explanation": "リポジトリ内容の変更ではない。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "Deployments。承認操作にはデプロイへの書き込みが必要。",
+    "references": [
+      {
+        "title": "workflow-runs",
+        "url": "https://docs.github.com/en/rest/actions/workflow-runs"
+      }
+    ],
+    "tags": [
+      "レビュー権限",
+      "workflow-runs"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0126",
+    "category": "troubleshooting",
+    "subcategory": "レビュー対象",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "複数環境が承認待ちのrunで、1つの環境だけ承認したい。environment_ids に入れる値は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ジョブIDの配列",
+        "explanation": "承認対象は環境。"
+      },
+      {
+        "id": "b",
+        "text": "対象環境の整数IDを含む配列",
+        "explanation": "環境を複数指定できる形式。"
+      },
+      {
+        "id": "c",
+        "text": "環境名の文字列",
+        "explanation": "環境のIDで指定する。"
+      },
+      {
+        "id": "d",
+        "text": "run IDの配列",
+        "explanation": "実行はURL側で指定済み。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "対象環境の整数IDを含む配列。環境を複数指定できる形式。",
+    "references": [
+      {
+        "title": "workflow-runs",
+        "url": "https://docs.github.com/en/rest/actions/workflow-runs"
+      }
+    ],
+    "tags": [
+      "レビュー対象",
+      "workflow-runs"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0127",
+    "category": "troubleshooting",
+    "subcategory": "承認エラー",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "承認APIへ environment_ids と state: approved を正しく送ったが必須本文の不足で失敗した。追加する項目は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "run_id",
+        "explanation": "パス側の指定。"
+      },
+      {
+        "id": "b",
+        "text": "comment",
+        "explanation": "レビューに付けるコメントは必須。"
+      },
+      {
+        "id": "c",
+        "text": "ref",
+        "explanation": "起動用の指定。"
+      },
+      {
+        "id": "d",
+        "text": "reviewers",
+        "explanation": "環境設定側のレビュアー情報。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "comment。レビューに付けるコメントは必須。",
+    "references": [
+      {
+        "title": "workflow-runs",
+        "url": "https://docs.github.com/en/rest/actions/workflow-runs"
+      }
+    ],
+    "tags": [
+      "承認エラー",
+      "workflow-runs"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0128",
+    "category": "troubleshooting",
+    "subcategory": "差し戻し",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "RESTでレビュー待ちのデプロイを却下する。state に指定できる値は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "cancelled",
+        "explanation": "実行の中止状態。"
+      },
+      {
+        "id": "b",
+        "text": "failure",
+        "explanation": "実行結果の表現。"
+      },
+      {
+        "id": "c",
+        "text": "rejected",
+        "explanation": "承認拒否を表す列挙値。"
+      },
+      {
+        "id": "d",
+        "text": "changes_requested",
+        "explanation": "PRレビューの状態と混同。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "rejected。承認拒否を表す列挙値。",
+    "references": [
+      {
+        "title": "workflow-runs",
+        "url": "https://docs.github.com/en/rest/actions/workflow-runs"
+      }
+    ],
+    "tags": [
+      "差し戻し",
+      "workflow-runs"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0129",
+    "category": "troubleshooting",
+    "subcategory": "キャッシュ削除",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "終了したPR 18のキャッシュだけをCLIで一括削除したい。gh cache delete で併用する指定を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "--ref refs/pull/18/merge",
+        "explanation": "PRのマージ参照に限定。"
+      },
+      {
+        "id": "b",
+        "text": "--all",
+        "explanation": "対象範囲を一括処理する。"
+      },
+      {
+        "id": "c",
+        "text": "--ref refs/heads/main",
+        "explanation": "既定側を対象にしてしまう。"
+      },
+      {
+        "id": "d",
+        "text": "--repo 18",
+        "explanation": "リポジトリ指定はPR番号ではない。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "--all。対象範囲を一括処理する。--ref refs/pull/18/merge。PRのマージ参照に限定。",
+    "references": [
+      {
+        "title": "gh cache delete",
+        "url": "https://cli.github.com/manual/gh_cache_delete"
+      }
+    ],
+    "tags": [
+      "キャッシュ削除",
+      "gh_cache_delete"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0130",
+    "category": "troubleshooting",
+    "subcategory": "清掃処理",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "gh cache delete --all を定期実行する。対象ゼロだけは成功扱いにし、他のエラーは検出したい。追加するのは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "--succeed-on-no-caches",
+        "explanation": "該当なしで終了コード0を返す。"
+      },
+      {
+        "id": "b",
+        "text": "continue-on-errorを全体に設定",
+        "explanation": "他の失敗まで許容してしまう。"
+      },
+      {
+        "id": "c",
+        "text": "--refを外す",
+        "explanation": "削除対象が広がるだけ。"
+      },
+      {
+        "id": "d",
+        "text": "--limit 1",
+        "explanation": "削除の成功判定を変更しない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "--succeed-on-no-caches。該当なしで終了コード0を返す。",
+    "references": [
+      {
+        "title": "gh cache delete",
+        "url": "https://cli.github.com/manual/gh_cache_delete"
+      }
+    ],
+    "tags": [
+      "清掃処理",
+      "gh_cache_delete"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0131",
+    "category": "troubleshooting",
+    "subcategory": "CLI件数",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "gh cache list に31件目以降が表示されない。並び順を変えずに最大80件を表示するには？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "--key 80",
+        "explanation": "キーの条件に変わる。"
+      },
+      {
+        "id": "b",
+        "text": "--limit 80",
+        "explanation": "既定30件の取得上限を変更する。"
+      },
+      {
+        "id": "c",
+        "text": "--ref 80",
+        "explanation": "Git参照で絞り込む。"
+      },
+      {
+        "id": "d",
+        "text": "--order asc",
+        "explanation": "並び順だけが変わる。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "--limit 80。既定30件の取得上限を変更する。",
+    "references": [
+      {
+        "title": "gh cache list",
+        "url": "https://cli.github.com/manual/gh_cache_list"
+      }
+    ],
+    "tags": [
+      "CLI件数",
+      "gh_cache_list"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0132",
+    "category": "troubleshooting",
+    "subcategory": "ID指定",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "download-artifact@v8 に name と artifact-ids を同時指定して失敗した。既知のIDで成果物を選ぶ修正は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "pathを省略",
+        "explanation": "出力場所しか変わらない。"
+      },
+      {
+        "id": "b",
+        "text": "nameを取り除く",
+        "explanation": "ID指定と名前指定は排他的。"
+      },
+      {
+        "id": "c",
+        "text": "patternを追加",
+        "explanation": "選択条件の競合は解消しない。"
+      },
+      {
+        "id": "d",
+        "text": "merge-multipleを有効化",
+        "explanation": "展開先の制御で競合は残る。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "nameを取り除く。ID指定と名前指定は排他的。",
+    "references": [
+      {
+        "title": "download-artifact",
+        "url": "https://github.com/actions/download-artifact"
+      }
+    ],
+    "tags": [
+      "ID指定",
+      "download-artifact"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  }
+]

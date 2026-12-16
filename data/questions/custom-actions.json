@@ -1,0 +1,1766 @@
+[
+  {
+    "id": "GH200-CA-0001",
+    "category": "custom-actions",
+    "subcategory": "metadata",
+    "difficulty": "beginner",
+    "type": "multiple",
+    "question": "アクションの定義ファイルとして認識される名前を2つ選んでください。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "action.yml",
+        "explanation": "推奨されるメタデータ名です。"
+      },
+      {
+        "id": "b",
+        "text": "action.yaml",
+        "explanation": "YAMLの長い拡張子も有効です。"
+      },
+      {
+        "id": "c",
+        "text": "actions.yml",
+        "explanation": "複数形は認識されません。"
+      },
+      {
+        "id": "d",
+        "text": "workflow.yml",
+        "explanation": "ワークフローには使えてもアクションの定義名にはなりません。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "推奨されるメタデータ名です。YAMLの長い拡張子も有効です。",
+    "references": [
+      {
+        "title": "GitHub Docs · metadata",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "metadata",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0002",
+    "category": "custom-actions",
+    "subcategory": "inputs",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "既定値のない入力で required: true を指定すれば、値の指定漏れはメタデータだけで必ずエラーになる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "正しい",
+        "explanation": "宣言だけでは未指定を理由に必ず停止する保証はありません。"
+      },
+      {
+        "id": "b",
+        "text": "誤り",
+        "explanation": "必須入力の欠落で処理を止めたい場合、実装側で検証してください。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "必須入力の欠落で処理を止めたい場合、実装側で検証してください。",
+    "references": [
+      {
+        "title": "GitHub Docs · inputs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "inputs",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0003",
+    "category": "custom-actions",
+    "subcategory": "inputs",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "公開する入力IDのうち、メタデータの命名規則を満たすものはどれですか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "3d-model",
+        "explanation": "数字から開始できません。"
+      },
+      {
+        "id": "b",
+        "text": "build.target",
+        "explanation": "ピリオドは許可されません。"
+      },
+      {
+        "id": "c",
+        "text": "_build-2",
+        "explanation": "先頭は英字か下線で、以降は英数字・下線・ハイフンを使えます。"
+      },
+      {
+        "id": "d",
+        "text": "build/target",
+        "explanation": "スラッシュは許可されません。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "先頭は英字か下線で、以降は英数字・下線・ハイフンを使えます。",
+    "references": [
+      {
+        "title": "GitHub Docs · inputs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "inputs",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0004",
+    "category": "custom-actions",
+    "subcategory": "composite",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "Composite化すると入力先の環境変数が空になりました。呼び出し側の with で渡された region を明示的に渡す方法はどれですか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "env で vars.region を参照",
+        "explanation": "構成変数はアクション入力とは別です。"
+      },
+      {
+        "id": "b",
+        "text": "INPUT_REGION をそのまま読む",
+        "explanation": "Compositeでは入力がこの変数へ自動設定されません。"
+      },
+      {
+        "id": "c",
+        "text": "env で github.region を参照",
+        "explanation": "イベント情報などを持つコンテキストで、入力欄ではありません。"
+      },
+      {
+        "id": "d",
+        "text": "env で inputs.region を参照",
+        "explanation": "Composite内部で入力を参照し、実行ステップの環境変数に割り当てられます。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "Composite内部で入力を参照し、実行ステップの環境変数に割り当てられます。",
+    "references": [
+      {
+        "title": "GitHub Docs · composite",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "composite",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0005",
+    "category": "custom-actions",
+    "subcategory": "composite",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "次のメタデータ断片に不足している必須指定はどれですか。",
+    "code": "runs:\n  using: composite\n  steps:\n    - run: echo ready",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "id": "a",
+        "text": "ステップの shell",
+        "explanation": "Compositeのrunには使用するシェルを明示します。"
+      },
+      {
+        "id": "b",
+        "text": "ステップの id",
+        "explanation": "出力などを参照しなければ省略できます。"
+      },
+      {
+        "id": "c",
+        "text": "runs の main",
+        "explanation": "JavaScriptの実行ファイル指定です。"
+      },
+      {
+        "id": "d",
+        "text": "ステップの uses",
+        "explanation": "runとは別のステップ形式です。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "Compositeのrunには使用するシェルを明示します。",
+    "references": [
+      {
+        "title": "GitHub Docs · composite",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "composite",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0006",
+    "category": "custom-actions",
+    "subcategory": "outputs",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "Composite内部のステップ id が pack、出力名が digest です。これを呼び出し側へ公開する空欄はどれですか。",
+    "code": "outputs:\n  hash:\n    description: checksum\n    value: ${{ ___ }}",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "id": "a",
+        "text": "inputs.digest",
+        "explanation": "呼び出し元からの入力を読みます。"
+      },
+      {
+        "id": "b",
+        "text": "steps.pack.outputs.digest",
+        "explanation": "内部ステップの出力を外部出力hashへ対応付けます。"
+      },
+      {
+        "id": "c",
+        "text": "steps.digest.outputs.pack",
+        "explanation": "ステップIDと出力名が逆です。"
+      },
+      {
+        "id": "d",
+        "text": "needs.pack.outputs.digest",
+        "explanation": "needsは依存ジョブの参照に使います。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "内部ステップの出力を外部出力hashへ対応付けます。",
+    "references": [
+      {
+        "title": "GitHub Docs · outputs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "outputs",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0007",
+    "category": "custom-actions",
+    "subcategory": "JavaScript",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "node24 で配布済みの dist/index.js を本処理として起動するには、runs 内のどのキーにファイル名を設定しますか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "using",
+        "explanation": "実行環境のnode24を指定します。"
+      },
+      {
+        "id": "b",
+        "text": "entrypoint",
+        "explanation": "Docker用の指定です。"
+      },
+      {
+        "id": "c",
+        "text": "main",
+        "explanation": "JavaScriptの本処理のパスを指定します。"
+      },
+      {
+        "id": "d",
+        "text": "post",
+        "explanation": "終了時処理用です。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "JavaScriptの本処理のパスを指定します。",
+    "references": [
+      {
+        "title": "GitHub Docs · JavaScript",
+        "url": "https://docs.github.com/en/actions/tutorials/create-actions/create-a-javascript-action"
+      }
+    ],
+    "tags": [
+      "JavaScript",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0008",
+    "category": "custom-actions",
+    "subcategory": "Toolkit",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "JavaScriptで入力取得・出力設定・失敗通知を一つのToolkitパッケージで扱いたい。何を選びますか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "@actions/core",
+        "explanation": "入出力や終了状態などの操作を提供します。"
+      },
+      {
+        "id": "b",
+        "text": "@actions/github",
+        "explanation": "GitHub APIのクライアントやコンテキストを提供します。"
+      },
+      {
+        "id": "c",
+        "text": "@actions/cache",
+        "explanation": "依存ファイルなどの保存と復元用です。"
+      },
+      {
+        "id": "d",
+        "text": "@actions/artifact",
+        "explanation": "成果物の転送用です。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "入出力や終了状態などの操作を提供します。",
+    "references": [
+      {
+        "title": "GitHub Docs · Toolkit",
+        "url": "https://docs.github.com/en/actions/tutorials/create-actions/create-a-javascript-action"
+      }
+    ],
+    "tags": [
+      "Toolkit",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0009",
+    "category": "custom-actions",
+    "subcategory": "Toolkit",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "認証付きOctokitクライアントとイベントのコンテキストを提供するToolkitのパッケージはどれですか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "@actions/exec",
+        "explanation": "外部コマンド実行用です。"
+      },
+      {
+        "id": "b",
+        "text": "@actions/io",
+        "explanation": "ファイル操作用です。"
+      },
+      {
+        "id": "c",
+        "text": "@actions/core",
+        "explanation": "ワークフローコマンドを扱います。"
+      },
+      {
+        "id": "d",
+        "text": "@actions/github",
+        "explanation": "トークンを渡してRESTクライアントを取得でき、実行コンテキストも提供します。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "トークンを渡してRESTクライアントを取得でき、実行コンテキストも提供します。",
+    "references": [
+      {
+        "title": "GitHub Docs · Toolkit",
+        "url": "https://docs.github.com/en/actions/tutorials/create-actions/create-a-javascript-action"
+      }
+    ],
+    "tags": [
+      "Toolkit",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0010",
+    "category": "custom-actions",
+    "subcategory": "JavaScript",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "リモートのJavaScriptアクションが後処理を登録済みです。後続ステップの失敗時にも走る理由として正しいものはどれですか。",
+    "code": "runs:\n  using: node24\n  main: index.js\n  post: cleanup.js",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "id": "a",
+        "text": "post-if の既定値が failure()",
+        "explanation": "成功時も実行対象です。"
+      },
+      {
+        "id": "b",
+        "text": "post-if の既定値が always()",
+        "explanation": "条件省略時はジョブ失敗でも後処理が対象になります。"
+      },
+      {
+        "id": "c",
+        "text": "main の成否だけを評価",
+        "explanation": "ステータス関数はジョブの状態を評価します。"
+      },
+      {
+        "id": "d",
+        "text": "post は条件指定不可",
+        "explanation": "post-ifで条件を指定できます。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "条件省略時はジョブ失敗でも後処理が対象になります。",
+    "references": [
+      {
+        "title": "GitHub Docs · JavaScript",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "JavaScript",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0011",
+    "category": "custom-actions",
+    "subcategory": "JavaScript",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "リモートのJavaScriptアクションをローカルパス参照に切り替えます。ローカルアクションで非対応と明記された機能はどれですか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "runs.main",
+        "explanation": "本体の起動には必要です。"
+      },
+      {
+        "id": "b",
+        "text": "inputs",
+        "explanation": "ローカルでも入力を定義できます。"
+      },
+      {
+        "id": "c",
+        "text": "runs.pre",
+        "explanation": "ローカル参照では前処理用preを利用できず、別ステップへの分離などが必要です。"
+      },
+      {
+        "id": "d",
+        "text": "description",
+        "explanation": "メタデータで説明を定義できます。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "ローカル参照では前処理用preを利用できず、別ステップへの分離などが必要です。",
+    "references": [
+      {
+        "title": "GitHub Docs · JavaScript",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "JavaScript",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0012",
+    "category": "custom-actions",
+    "subcategory": "Docker",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "actions/lint/action.yml から actions/lint/build/Dockerfile を使います。runs.image に設定する相対パスはどれですか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "build/Dockerfile",
+        "explanation": "基準はメタデータファイルのあるディレクトリです。"
+      },
+      {
+        "id": "b",
+        "text": "actions/lint/build/Dockerfile",
+        "explanation": "リポジトリルート基準になっています。"
+      },
+      {
+        "id": "c",
+        "text": "../build/Dockerfile",
+        "explanation": "lintの親を指すため一階層上です。"
+      },
+      {
+        "id": "d",
+        "text": "Dockerfile",
+        "explanation": "メタデータと同階層を指します。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "基準はメタデータファイルのあるディレクトリです。",
+    "references": [
+      {
+        "title": "GitHub Docs · Docker",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "Docker",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0013",
+    "category": "custom-actions",
+    "subcategory": "Docker",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Dockerfile に ENTRYPOINT [\"/default\"] があり、両ファイルとも実行可能です。主処理で起動されるものはどれですか。",
+    "code": "runs:\n  using: docker\n  image: Dockerfile\n  entrypoint: /lint",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "id": "a",
+        "text": "/default のみ",
+        "explanation": "メタデータの上書きを見落としています。"
+      },
+      {
+        "id": "b",
+        "text": "/lint のみ",
+        "explanation": "runs.entrypointがイメージのENTRYPOINTより優先されます。"
+      },
+      {
+        "id": "c",
+        "text": "/default の後に /lint",
+        "explanation": "前処理として自動保存されません。"
+      },
+      {
+        "id": "d",
+        "text": "/lint の後に /default",
+        "explanation": "後処理としても自動登録されません。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "runs.entrypointがイメージのENTRYPOINTより優先されます。",
+    "references": [
+      {
+        "title": "GitHub Docs · Docker",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "Docker",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0014",
+    "category": "custom-actions",
+    "subcategory": "Docker",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "Dockerアクションの pre-entrypoint で /tmp に書いたファイルを本処理から読めません。外部ストレージを使わずファイルを共有できる保存先を2つ選んでください。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "コンテナ内の /opt 独自ディレクトリ",
+        "explanation": "新しいコンテナへ独自の書き込み層は継承されません。"
+      },
+      {
+        "id": "b",
+        "text": "ワークスペース",
+        "explanation": "実行段階ごとにコンテナが異なっても共有できる場所です。"
+      },
+      {
+        "id": "c",
+        "text": "前処理プロセスの作業用メモリ",
+        "explanation": "プロセスも分かれています。"
+      },
+      {
+        "id": "d",
+        "text": "マウントされた HOME",
+        "explanation": "別コンテナの処理にファイルを渡せる共有領域です。"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "d"
+    ],
+    "explanation": "実行段階ごとにコンテナが異なっても共有できる場所です。別コンテナの処理にファイルを渡せる共有領域です。",
+    "references": [
+      {
+        "title": "GitHub Docs · Docker",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "Docker",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0015",
+    "category": "custom-actions",
+    "subcategory": "versioning",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "v1.4.2 は最新のイミュータブルリリースです。可動タグ v1 と v1.4 はリリースに直接関連付けていません。両タグの利用者にこの互換修正版を届けるにはどうしますか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "v1.4.1 を付け替える",
+        "explanation": "既存パッチの参照を変えても別タグは動きません。"
+      },
+      {
+        "id": "b",
+        "text": "v1.4.2 だけ作る",
+        "explanation": "メジャーとマイナーの参照は自動追随しません。"
+      },
+      {
+        "id": "c",
+        "text": "v1 と v1.4 も同じ修正版へ進める",
+        "explanation": "互換範囲ごとの可動タグを最新の適切なコミットへ更新します。"
+      },
+      {
+        "id": "d",
+        "text": "既定ブランチだけ更新する",
+        "explanation": "タグはブランチとは独立した参照です。"
+      },
+      {
+        "id": "e",
+        "text": "v1.4.2 タグを後から別のコミットへ移す",
+        "explanation": "イミュータブルリリースに関連付けられたタグは公開後に移動できません。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "公開済みの v1.4.2 を固定し、別管理の v1 と v1.4 をそのコミットに合わせます。利用者は指定した互換範囲内の更新を受け取れます。",
+    "references": [
+      {
+        "title": "GitHub Docs · versioning",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/release-and-maintain-actions"
+      },
+      {
+        "title": "Immutable releases",
+        "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases"
+      }
+    ],
+    "tags": [
+      "versioning",
+      "action.yml",
+      "immutable releases"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0016",
+    "category": "custom-actions",
+    "subcategory": "Marketplace",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "Marketplace掲載用の名前を決めています。既存の掲載アクションと同名でも所有者が異なれば掲載できますか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "所有者が別なら可能",
+        "explanation": "所有者名による区別では掲載名の要件を満たせません。"
+      },
+      {
+        "id": "b",
+        "text": "説明が異なれば可能",
+        "explanation": "説明の差では名前の重複を解消できません。"
+      },
+      {
+        "id": "c",
+        "text": "アイコンが異なれば可能",
+        "explanation": "branding.icon と branding.color は掲載バッジの外観を決める項目で、名前の一意性には影響しません。"
+      },
+      {
+        "id": "d",
+        "text": "固有の名前に変更が必要",
+        "explanation": "掲載済みのアクション名との一致は許可されません。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "掲載済みのアクション名との一致は許可されません。",
+    "references": [
+      {
+        "title": "GitHub Docs · Marketplace",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace"
+      },
+      {
+        "title": "Branding",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax#branding"
+      }
+    ],
+    "tags": [
+      "Marketplace",
+      "action.yml",
+      "branding"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0017",
+    "category": "custom-actions",
+    "subcategory": "Marketplace",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "公開リポジトリのルートと tools/check 配下に各1つメタデータがあります。他の掲載要件を満たしている場合、ルートから掲載する際の扱いはどれですか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ルートだけが掲載対象",
+        "explanation": "サブディレクトリに追加定義があっても自動掲載されません。"
+      },
+      {
+        "id": "b",
+        "text": "両方とも自動掲載",
+        "explanation": "再帰的に全件を掲載しません。"
+      },
+      {
+        "id": "c",
+        "text": "配下の定義だけ掲載",
+        "explanation": "ルートの定義が掲載に必要です。"
+      },
+      {
+        "id": "d",
+        "text": "配下に定義があると必ず拒否",
+        "explanation": "ルート以外に別定義を置くこと自体は認められます。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "サブディレクトリに追加定義があっても自動掲載されません。",
+    "references": [
+      {
+        "title": "GitHub Docs · Marketplace",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace"
+      }
+    ],
+    "tags": [
+      "Marketplace",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0018",
+    "category": "custom-actions",
+    "subcategory": "release",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "テスト不合格の変更を公開前に検出し、リリース後にタグ整備を自動化します。各処理の起動契機として適切な組み合わせを2つ選んでください。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "開発ブランチへのpushでテスト",
+        "explanation": "変更ごとにリリース前の検証機会を作れます。"
+      },
+      {
+        "id": "b",
+        "text": "公開完了後に初めてテスト",
+        "explanation": "公開前の検出に間に合いません。"
+      },
+      {
+        "id": "c",
+        "text": "releaseのpublishedでタグ整備",
+        "explanation": "公開を契機に互換タグなどを更新できます。"
+      },
+      {
+        "id": "d",
+        "text": "開発ブランチへのpushで即座に配布タグ更新",
+        "explanation": "検証前のコミットが利用者に届く恐れがあります。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "c"
+    ],
+    "explanation": "変更ごとにリリース前の検証機会を作れます。公開を契機に互換タグなどを更新できます。",
+    "references": [
+      {
+        "title": "GitHub Docs · release",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/release-and-maintain-actions"
+      }
+    ],
+    "tags": [
+      "release",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0019",
+    "category": "custom-actions",
+    "subcategory": "inputs",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "廃止予定の入力 old を当面受け付け、利用した人だけに新しい入力名をログで案内します。メタデータのどの指定が適切ですか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "inputs.old.default",
+        "explanation": "省略時の値を設定するだけです。"
+      },
+      {
+        "id": "b",
+        "text": "inputs.old.description",
+        "explanation": "静的な説明であり、使用時のログ出力は保証しません。"
+      },
+      {
+        "id": "c",
+        "text": "inputs.old.deprecationMessage",
+        "explanation": "対象入力が使われた際に指定文が警告として記録されます。"
+      },
+      {
+        "id": "d",
+        "text": "inputs.old.required",
+        "explanation": "必須かどうかの宣言です。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "対象入力が使われた際に指定文が警告として記録されます。",
+    "references": [
+      {
+        "title": "GitHub Docs · inputs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "inputs",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0020",
+    "category": "custom-actions",
+    "subcategory": "inputs",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "利用者が with に format を記載しなかった場合だけ json を渡したい。空欄に入れるキーはどれですか。",
+    "code": "inputs:\n  format:\n    description: output format\n    required: false\n    ___: json",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "id": "a",
+        "text": "value",
+        "explanation": "Compositeの出力値設定などに使うキーです。"
+      },
+      {
+        "id": "b",
+        "text": "default",
+        "explanation": "ワークフローが入力値を指定しない場合の値を定めます。"
+      },
+      {
+        "id": "c",
+        "text": "type",
+        "explanation": "再利用ワークフローの型指定と混同しています。"
+      },
+      {
+        "id": "d",
+        "text": "env",
+        "explanation": "環境変数の設定であり、入力の既定値になりません。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "ワークフローが入力値を指定しない場合の値を定めます。",
+    "references": [
+      {
+        "title": "GitHub Docs · inputs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "inputs",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0021",
+    "category": "custom-actions",
+    "subcategory": "inputs",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "JavaScriptアクションの入力IDは deploy-zone です。自動生成された環境変数をブラケット記法で直接参照するときの名前はどれですか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "INPUT_DEPLOY_ZONE",
+        "explanation": "ハイフンは下線に置き換わりません。"
+      },
+      {
+        "id": "b",
+        "text": "INPUT_deploy-zone",
+        "explanation": "入力名は大文字に変換されます。"
+      },
+      {
+        "id": "c",
+        "text": "DEPLOY-ZONE",
+        "explanation": "アクション入力の接頭辞がありません。"
+      },
+      {
+        "id": "d",
+        "text": "INPUT_DEPLOY-ZONE",
+        "explanation": "INPUT_ の後に大文字の入力名が続き、ハイフンは残ります。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "INPUT_ の後に大文字の入力名が続き、ハイフンは残ります。",
+    "references": [
+      {
+        "title": "GitHub Docs · inputs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "inputs",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0022",
+    "category": "custom-actions",
+    "subcategory": "outputs",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "60ジョブがそれぞれUTF-16換算で約0.95 MBの出力を公開する設計です。他の出力はありません。上限の評価として正しいものを2つ選んでください。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "各ジョブは個別上限内",
+        "explanation": "1ジョブの上限1 MBに収まります。"
+      },
+      {
+        "id": "b",
+        "text": "合計も上限内",
+        "explanation": "合計は約57 MBです。"
+      },
+      {
+        "id": "c",
+        "text": "ワークフロー全体の上限超過",
+        "explanation": "実行単位の合計上限50 MBを超えるので出力量を減らします。"
+      },
+      {
+        "id": "d",
+        "text": "圧縮後のサイズで判定",
+        "explanation": "出力はUTF-16を基準に概算します。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "c"
+    ],
+    "explanation": "1ジョブの上限1 MBに収まります。実行単位の合計上限50 MBを超えるので出力量を減らします。",
+    "references": [
+      {
+        "title": "GitHub Docs · outputs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "outputs",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0023",
+    "category": "custom-actions",
+    "subcategory": "composite",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "既存のアクションを呼び、その直後に短いBash処理を行う一連のステップを、各ジョブから一つのアクションとして使います。どの構造が有効ですか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "runs.using を composite にして runs.steps に uses と run の手順を並べる",
+        "explanation": "アクション呼び出しとシェル処理を別々のステップで構成できます。"
+      },
+      {
+        "id": "b",
+        "text": "runs.using を composite にして runs.jobs にジョブを並べる",
+        "explanation": "Compositeの実行単位はジョブではありません。"
+      },
+      {
+        "id": "c",
+        "text": "runs.using を node24 にして runs.steps に手順を並べる",
+        "explanation": "JavaScriptならmainで起動ファイルを指定します。"
+      },
+      {
+        "id": "d",
+        "text": "runs.using を docker にして runs.steps に手順を並べる",
+        "explanation": "Dockerはimageを指定して実行します。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "アクション呼び出しとシェル処理を別々のステップで構成できます。",
+    "references": [
+      {
+        "title": "GitHub Docs · composite",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "composite",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0024",
+    "category": "custom-actions",
+    "subcategory": "JavaScript",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "リモートアクションの初期化だけをLinuxで行い、mainは全OSで実行したい。runs 内の空欄はどれですか。",
+    "code": "runs:\n  using: node24\n  pre: init.js\n  ___: runner.os == 'Linux'\n  main: start.js",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "id": "a",
+        "text": "if",
+        "explanation": "runs直下の汎用条件ではありません。"
+      },
+      {
+        "id": "b",
+        "text": "pre-if",
+        "explanation": "preの実行にのみ条件を付けられます。"
+      },
+      {
+        "id": "c",
+        "text": "post-if",
+        "explanation": "終了処理用の条件です。"
+      },
+      {
+        "id": "d",
+        "text": "runs-on",
+        "explanation": "ジョブのランナー指定です。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "preの実行にのみ条件を付けられます。",
+    "references": [
+      {
+        "title": "GitHub Docs · JavaScript",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "JavaScript",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0025",
+    "category": "custom-actions",
+    "subcategory": "Toolkit",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "JavaScriptで受け取った channel を加工し、呼び出し側に送信先 dest として公開します。入力取得と出力設定の組み合わせはどれですか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "core.getInput('dest') と core.setOutput('channel', v)",
+        "explanation": "入出力名が逆です。"
+      },
+      {
+        "id": "b",
+        "text": "core.getInput('channel') と core.exportVariable('dest', v)",
+        "explanation": "環境変数の公開はステップ出力を作りません。"
+      },
+      {
+        "id": "c",
+        "text": "github.context.payload.channel と core.setOutput('dest', v)",
+        "explanation": "イベント本文にアクション入力が入るとは限りません。"
+      },
+      {
+        "id": "d",
+        "text": "core.getInput('channel') と core.setOutput('dest', v)",
+        "explanation": "入力をIDで取り出し、加工後の値vを指定名で出力します。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "入力をIDで取り出し、加工後の値vを指定名で出力します。",
+    "references": [
+      {
+        "title": "GitHub Docs · Toolkit",
+        "url": "https://docs.github.com/en/actions/tutorials/create-actions/create-a-javascript-action"
+      }
+    ],
+    "tags": [
+      "Toolkit",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0026",
+    "category": "custom-actions",
+    "subcategory": "Toolkit",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "JavaScriptアクションで例外を捕捉してログを表示しても処理成功と記録されます。メッセージと失敗終了コードをまとめて設定する呼び出しはどれですか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "core.warning(message)",
+        "explanation": "警告の通知が目的です。"
+      },
+      {
+        "id": "b",
+        "text": "core.error(message)",
+        "explanation": "エラー注釈だけでは終了コードを変えません。"
+      },
+      {
+        "id": "c",
+        "text": "core.setFailed(message)",
+        "explanation": "メッセージを記録し、終了コードも失敗にします。"
+      },
+      {
+        "id": "d",
+        "text": "core.setOutput('status', 'failure')",
+        "explanation": "出力値を作ってもプロセスの終了状態は変わりません。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "メッセージを記録し、終了コードも失敗にします。",
+    "references": [
+      {
+        "title": "GitHub Docs · Toolkit",
+        "url": "https://docs.github.com/en/actions/tutorials/create-actions/create-a-javascript-action"
+      }
+    ],
+    "tags": [
+      "Toolkit",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0027",
+    "category": "custom-actions",
+    "subcategory": "distribution",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "開発機のJavaScriptアクションは正常ですが、公開タグでは依存モジュールが見つかりません。node_modules をコミットせずに実行できる配布物へ直す作業を2つ選んでください。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Rollupなどで依存を含めてバンドル",
+        "explanation": "利用側に個別の依存インストールを求めず実行できます。"
+      },
+      {
+        "id": "b",
+        "text": "package-lock.json だけをタグに含める",
+        "explanation": "ロックファイルに依存の実装は含まれません。"
+      },
+      {
+        "id": "c",
+        "text": "テストジョブだけで npm ci を実行",
+        "explanation": "その作業領域は配布先に引き継がれません。"
+      },
+      {
+        "id": "d",
+        "text": "runs.main が指すビルド済みファイルを配布コミットに含める",
+        "explanation": "利用者が参照する版から実行ファイルにアクセスできる必要があります。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "d"
+    ],
+    "explanation": "利用側に個別の依存インストールを求めず実行できます。利用者が参照する版から実行ファイルにアクセスできる必要があります。",
+    "references": [
+      {
+        "title": "GitHub Docs · distribution",
+        "url": "https://docs.github.com/en/actions/tutorials/create-actions/create-a-javascript-action"
+      }
+    ],
+    "tags": [
+      "distribution",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0028",
+    "category": "custom-actions",
+    "subcategory": "testing",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "GitHubホスト型の新規ジョブで同じリポジトリの ./.github/actions/check をテストします。フォルダーはコミット済みですが最初の手順で定義が見つかりません。何を先に実行しますか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "リリースを作成",
+        "explanation": "ローカル参照はリリースを探しません。"
+      },
+      {
+        "id": "b",
+        "text": "actions/checkout",
+        "explanation": "対象コミットをワークスペースへ展開してからローカル参照を使います。"
+      },
+      {
+        "id": "c",
+        "text": "タグを作成",
+        "explanation": "タグ追加だけでは作業領域にファイルが現れません。"
+      },
+      {
+        "id": "d",
+        "text": "Marketplaceに掲載",
+        "explanation": "ローカルテストに掲載は不要です。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "対象コミットをワークスペースへ展開してからローカル参照を使います。",
+    "references": [
+      {
+        "title": "GitHub Docs · testing",
+        "url": "https://docs.github.com/en/actions/tutorials/create-actions/create-a-composite-action"
+      }
+    ],
+    "tags": [
+      "testing",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0029",
+    "category": "custom-actions",
+    "subcategory": "composite",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "別リポジトリのCompositeアクションに同梱した実行可能な check.sh を使います。呼び出し元の同名ファイルに影響されず、アクションの配置先を指す変数はどれですか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "GITHUB_ACTION_PATH",
+        "explanation": "Compositeアクション自身のディレクトリを指します。"
+      },
+      {
+        "id": "b",
+        "text": "GITHUB_WORKSPACE",
+        "explanation": "呼び出し元の作業領域です。"
+      },
+      {
+        "id": "c",
+        "text": "RUNNER_TEMP",
+        "explanation": "ジョブ用の一時領域です。"
+      },
+      {
+        "id": "d",
+        "text": "GITHUB_PATH",
+        "explanation": "後続の検索パス追加に使うコマンドファイルです。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "Compositeアクション自身のディレクトリを指します。",
+    "references": [
+      {
+        "title": "GitHub Docs · composite",
+        "url": "https://docs.github.com/en/actions/tutorials/create-actions/create-a-composite-action"
+      }
+    ],
+    "tags": [
+      "composite",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0030",
+    "category": "custom-actions",
+    "subcategory": "testing",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "LinuxでCompositeの同梱スクリプトを直接実行します。開発機では動くのに、Git上のモードは100644で取得後にPermission deniedです。配布元でどう修正しますか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "git add --chmod=-x check.sh",
+        "explanation": "実行属性を外す操作です。"
+      },
+      {
+        "id": "b",
+        "text": "PATH にディレクトリを追加",
+        "explanation": "探索先を増やしても実行属性は変わりません。"
+      },
+      {
+        "id": "c",
+        "text": "git add --chmod=+x check.sh の後にコミット",
+        "explanation": "Gitが保持する実行属性を有効にし、他の取得先にも反映します。"
+      },
+      {
+        "id": "d",
+        "text": "先頭にシバンだけ追加",
+        "explanation": "インタープリターの指定だけでは実行権限は付与されません。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "Gitが保持する実行属性を有効にし、他の取得先にも反映します。",
+    "references": [
+      {
+        "title": "GitHub Docs · testing",
+        "url": "https://docs.github.com/en/actions/tutorials/create-actions/create-a-composite-action"
+      }
+    ],
+    "tags": [
+      "testing",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0031",
+    "category": "custom-actions",
+    "subcategory": "Docker",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "次のDockerアクションでは ENTRYPOINT は配列形式の /tool、CMD は [\"scan\",\"all\"] です。実際に /tool へ渡る引数はどれですか。",
+    "code": "runs:\n  using: docker\n  image: Dockerfile\n  args: [scan, changed]",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "id": "a",
+        "text": "scan all",
+        "explanation": "CMDの既定値は上書きされます。"
+      },
+      {
+        "id": "b",
+        "text": "scan changed",
+        "explanation": "runs.args がCMDに代わってENTRYPOINTへ渡ります。"
+      },
+      {
+        "id": "c",
+        "text": "scan all scan changed",
+        "explanation": "既定引数への追記ではありません。"
+      },
+      {
+        "id": "d",
+        "text": "changed",
+        "explanation": "先頭のscanも引数として保持されます。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "runs.args がCMDに代わってENTRYPOINTへ渡ります。",
+    "references": [
+      {
+        "title": "GitHub Docs · Docker",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "Docker",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0032",
+    "category": "custom-actions",
+    "subcategory": "Docker",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "Dockerアクションの配列形式の実行ファイルへ args で \"$TARGET\" を渡したところ、そのままの文字列を受け取りました。アプリ側は変数を展開しません。原因はどれですか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "TARGET が大文字",
+        "explanation": "大文字は環境変数名として有効です。"
+      },
+      {
+        "id": "b",
+        "text": "args が配列",
+        "explanation": "配列指定自体は正しい構文です。"
+      },
+      {
+        "id": "c",
+        "text": "CMD がない",
+        "explanation": "args指定時はCMDがなくても引数は届きます。"
+      },
+      {
+        "id": "d",
+        "text": "シェルを介していない",
+        "explanation": "環境変数の置換にはシェルなどの展開処理が必要です。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "環境変数の置換にはシェルなどの展開処理が必要です。",
+    "references": [
+      {
+        "title": "GitHub Docs · Docker",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "Docker",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0033",
+    "category": "custom-actions",
+    "subcategory": "Docker",
+    "difficulty": "beginner",
+    "type": "boolean",
+    "question": "Dockerアクションのエントリーポイントが exit 2 で終了しました。失敗を許容する設定はありません。アクションの評価は失敗になる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "正しい",
+        "explanation": "終了コード0が成功で、2も含む非ゼロ値は失敗です。"
+      },
+      {
+        "id": "b",
+        "text": "誤り",
+        "explanation": "失敗と判定されるのは1だけではありません。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "終了コード0が成功で、2も含む非ゼロ値は失敗です。",
+    "references": [
+      {
+        "title": "GitHub Docs · Docker",
+        "url": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/set-exit-codes"
+      }
+    ],
+    "tags": [
+      "Docker",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0034",
+    "category": "custom-actions",
+    "subcategory": "Docker",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Dockerアクションでワークスペースにアクセスできません。Dockerfileに USER app を追加してから発生しました。GitHubの実行要件に合わせる修正はどれですか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "USER nobody に変更",
+        "explanation": "別の非rootユーザーでも要件を満たしません。"
+      },
+      {
+        "id": "b",
+        "text": "WORKDIR だけを変更",
+        "explanation": "ユーザー指定はそのまま残ります。"
+      },
+      {
+        "id": "c",
+        "text": "USER の指定を外して既定のrootで実行",
+        "explanation": "GitHubのDockerアクションではこの実行ユーザーが必要です。"
+      },
+      {
+        "id": "d",
+        "text": "runs.args に root を追加",
+        "explanation": "引数の追加だけでは実行ユーザーを変更できません。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "GitHubのDockerアクションではこの実行ユーザーが必要です。",
+    "references": [
+      {
+        "title": "GitHub Docs · Docker",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dockerfile-support"
+      }
+    ],
+    "tags": [
+      "Docker",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0035",
+    "category": "custom-actions",
+    "subcategory": "Docker",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "ビルド中にDockerイメージの /github/workspace へ設定ファイルを配置しました。実行時の GITHUB_WORKSPACE も同じパスですがファイルが見えません。最も適切な説明はどれですか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "コンテナは毎回空のイメージから開始",
+        "explanation": "イメージ内のすべてが消えるわけではありません。"
+      },
+      {
+        "id": "b",
+        "text": "ワークスペースのマウントで元の内容が隠れる",
+        "explanation": "同梱ファイルはマウント先とは別のパスに置きます。"
+      },
+      {
+        "id": "c",
+        "text": "WORKDIR がファイルを削除",
+        "explanation": "作業ディレクトリ指定自体に削除処理はありません。"
+      },
+      {
+        "id": "d",
+        "text": "公開タグが設定ファイルを除外",
+        "explanation": "タグはイメージ内の個別ファイルを隠しません。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "同梱ファイルはマウント先とは別のパスに置きます。",
+    "references": [
+      {
+        "title": "GitHub Docs · Docker",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dockerfile-support"
+      }
+    ],
+    "tags": [
+      "Docker",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0036",
+    "category": "custom-actions",
+    "subcategory": "branding",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "Marketplaceに表示するバッジの背景色に指定できる値はどれですか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "gray",
+        "explanation": "対応する灰色の識別子はgray-darkです。"
+      },
+      {
+        "id": "b",
+        "text": "teal",
+        "explanation": "青緑色の識別子は候補にありません。"
+      },
+      {
+        "id": "c",
+        "text": "pink",
+        "explanation": "ピンクは利用可能な色に含まれません。"
+      },
+      {
+        "id": "d",
+        "text": "purple",
+        "explanation": "branding.color に指定できる定義済みの色です。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "branding.color に指定できる定義済みの色です。",
+    "references": [
+      {
+        "title": "GitHub Docs · branding",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "branding",
+      "action.yml"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  }
+]

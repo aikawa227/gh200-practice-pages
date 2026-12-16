@@ -1,0 +1,2440 @@
+[
+  {
+    "id": "GH200-EN-0051",
+    "category": "enterprise",
+    "subcategory": "IP 許可リスト",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "GitHub ホスト型ランナーに割り当てられ得る送信元範囲を棚卸しする。GET /meta のどの配列を取得するか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "hooks",
+        "explanation": "Webhook の配信元用。"
+      },
+      {
+        "id": "b",
+        "text": "actions",
+        "explanation": "Actions の候補範囲を集める。"
+      },
+      {
+        "id": "c",
+        "text": "pages",
+        "explanation": "Pages 配信用。"
+      },
+      {
+        "id": "d",
+        "text": "git",
+        "explanation": "Git 通信用。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "Actions の候補範囲を集める。",
+    "references": [
+      {
+        "title": "GitHub-hosted runners reference",
+        "url": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
+      }
+    ],
+    "tags": [
+      "IP 許可リスト",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0052",
+    "category": "enterprise",
+    "subcategory": "ネットワーク境界",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "監査で「公開された Actions の全 IP を許可すれば自社のジョブだけが接続できる」と提案された。妥当か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "いいえ",
+        "explanation": "他のクラウド利用者も含む広い範囲で、組織の証明にならない。"
+      },
+      {
+        "id": "b",
+        "text": "はい",
+        "explanation": "範囲は自社専用ではない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "他のクラウド利用者も含む広い範囲で、組織の証明にならない。",
+    "references": [
+      {
+        "title": "GitHub-hosted runners reference",
+        "url": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
+      }
+    ],
+    "tags": [
+      "ネットワーク境界",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0053",
+    "category": "enterprise",
+    "subcategory": "IP 更新",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "標準ホスト型ランナーの IP 一覧と社内台帳を同期する。公式 API の定期更新頻度はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "年単位",
+        "explanation": "変更間隔を長く見積もりすぎている。"
+      },
+      {
+        "id": "b",
+        "text": "ジョブ単位",
+        "explanation": "割当ごとの一覧配信ではない。"
+      },
+      {
+        "id": "c",
+        "text": "週単位",
+        "explanation": "週ごとの更新を想定して差分を確認する。"
+      },
+      {
+        "id": "d",
+        "text": "月単位",
+        "explanation": "月次では途中の更新を見落とす。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "週ごとの更新を想定して差分を確認する。",
+    "references": [
+      {
+        "title": "GitHub-hosted runners reference",
+        "url": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
+      }
+    ],
+    "tags": [
+      "IP 更新",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0054",
+    "category": "enterprise",
+    "subcategory": "macOS 選定",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "macOS ホスト型の大規模ランナーで、署名用に固定 UDID が必要だ。ネットワーク部門は Azure プライベート接続を希望している。確認事項を2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Intel 版には固定 UDID がある",
+        "explanation": "Apple 開発者アカウントに登録できる。"
+      },
+      {
+        "id": "b",
+        "text": "静的 IP を macOS に付与できる",
+        "explanation": "macOS では利用できない。"
+      },
+      {
+        "id": "c",
+        "text": "arm64 は固定 UDID を持つ",
+        "explanation": "Apple の制約で提供されない。"
+      },
+      {
+        "id": "d",
+        "text": "Azure プライベート接続は使えない",
+        "explanation": "macOS の大規模ランナーには非対応。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "d"
+    ],
+    "explanation": "Apple 開発者アカウントに登録できる。macOS の大規模ランナーには非対応。",
+    "references": [
+      {
+        "title": "GitHub-hosted runners reference",
+        "url": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
+      }
+    ],
+    "tags": [
+      "macOS 選定",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0055",
+    "category": "enterprise",
+    "subcategory": "macOS 仮想化",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "GitHub ホスト型 macOS 上でさらに仮想マシンを起動する設計はサポート対象か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "対象外",
+        "explanation": "Apple の仮想化基盤にネスト制限がある。"
+      },
+      {
+        "id": "b",
+        "text": "対象内",
+        "explanation": "管理者権限だけでは基盤の制限を外せない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "Apple の仮想化基盤にネスト制限がある。",
+    "references": [
+      {
+        "title": "GitHub-hosted runners reference",
+        "url": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
+      }
+    ],
+    "tags": [
+      "macOS 仮想化",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0056",
+    "category": "enterprise",
+    "subcategory": "Linux 管理",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "標準 Ubuntu VM のジョブでシステムパッケージを追加する。昇格のために何を用意するか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "SSH の秘密鍵を登録",
+        "explanation": "同じ VM 内の昇格に不要。"
+      },
+      {
+        "id": "b",
+        "text": "管理者 PAT を発行",
+        "explanation": "GitHub API の認可とは別。"
+      },
+      {
+        "id": "c",
+        "text": "トークンに write-all",
+        "explanation": "OS 権限は変わらない。"
+      },
+      {
+        "id": "d",
+        "text": "パスワード不要の sudo を使う",
+        "explanation": "ホスト型 Linux VM で設定済み。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "ホスト型 Linux VM で設定済み。",
+    "references": [
+      {
+        "title": "GitHub-hosted runners reference",
+        "url": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
+      }
+    ],
+    "tags": [
+      "Linux 管理",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0057",
+    "category": "enterprise",
+    "subcategory": "Windows 管理",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "標準の GitHub ホスト型 Windows VM はどの権限でコマンドを実行するか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "一般ユーザーで UAC 無効",
+        "explanation": "管理者として構成されている。"
+      },
+      {
+        "id": "b",
+        "text": "管理者で UAC 有効",
+        "explanation": "既定では UAC が無効。"
+      },
+      {
+        "id": "c",
+        "text": "一般ユーザーで UAC 有効",
+        "explanation": "既定ユーザーの権限が違う。"
+      },
+      {
+        "id": "d",
+        "text": "管理者で UAC 無効",
+        "explanation": "対話的な昇格を前提にしない構成だ。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "対話的な昇格を前提にしない構成だ。",
+    "references": [
+      {
+        "title": "GitHub-hosted runners reference",
+        "url": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
+      }
+    ],
+    "tags": [
+      "Windows 管理",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0058",
+    "category": "enterprise",
+    "subcategory": "ubuntu-slim",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "軽量チェックを ubuntu-slim に移行する。ステップ間で一時ファイルを共有できる理由は何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "同じジョブのコンテナ内で動く",
+        "explanation": "ジョブが終了すると環境は破棄される。"
+      },
+      {
+        "id": "b",
+        "text": "すべてのファイルが自動で Artifact 化",
+        "explanation": "アップロードは別処理だ。"
+      },
+      {
+        "id": "c",
+        "text": "全実行が共通の永続ディスクを使う",
+        "explanation": "ジョブごとに別環境だ。"
+      },
+      {
+        "id": "d",
+        "text": "ステップごとに VM を複製",
+        "explanation": "完全な VM を作らない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "ジョブが終了すると環境は破棄される。",
+    "references": [
+      {
+        "title": "GitHub-hosted runners reference",
+        "url": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
+      }
+    ],
+    "tags": [
+      "ubuntu-slim",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0059",
+    "category": "enterprise",
+    "subcategory": "ubuntu-slim",
+    "difficulty": "advanced",
+    "type": "multiple",
+    "question": "以下の検証を ubuntu-slim に移す際、非特権コンテナの制約に当たる操作を2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Docker-in-Docker",
+        "explanation": "特権機能が必要になる。"
+      },
+      {
+        "id": "b",
+        "text": "作業領域のファイル比較",
+        "explanation": "通常の読取で実行できる。"
+      },
+      {
+        "id": "c",
+        "text": "環境変数の文字列比較",
+        "explanation": "カーネルへの特別なアクセスは不要。"
+      },
+      {
+        "id": "d",
+        "text": "ファイルシステムのマウント",
+        "explanation": "昇格を必要とする操作は対象外。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "d"
+    ],
+    "explanation": "昇格を必要とする操作は対象外。特権機能が必要になる。",
+    "references": [
+      {
+        "title": "GitHub-hosted runners reference",
+        "url": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
+      }
+    ],
+    "tags": [
+      "ubuntu-slim",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0060",
+    "category": "enterprise",
+    "subcategory": "パッケージ管理",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "標準 Ubuntu VM で apt の古い索引により取得が失敗する。インストール前に何を実行するか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "apt-cache policy",
+        "explanation": "既存情報を確認するだけだ。"
+      },
+      {
+        "id": "b",
+        "text": "sudo apt-get clean",
+        "explanation": "取得済みアーカイブを消す。"
+      },
+      {
+        "id": "c",
+        "text": "sudo apt-get autoremove",
+        "explanation": "不要な依存関係を削除する。"
+      },
+      {
+        "id": "d",
+        "text": "sudo apt-get update",
+        "explanation": "利用可能なパッケージ情報を再取得する。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "利用可能なパッケージ情報を再取得する。",
+    "references": [
+      {
+        "title": "Customizing GitHub-hosted runners",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/github-hosted-runners/customize-runners"
+      }
+    ],
+    "tags": [
+      "パッケージ管理",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0061",
+    "category": "enterprise",
+    "subcategory": "Homebrew",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "macOS ホスト型で Homebrew の Cask として配布された GUI アプリを導入する。適切なコマンドはどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "brew tap",
+        "explanation": "配布元を追加する。"
+      },
+      {
+        "id": "b",
+        "text": "brew update",
+        "explanation": "定義を更新する。"
+      },
+      {
+        "id": "c",
+        "text": "brew install --cask",
+        "explanation": "Cask の導入を指定する。"
+      },
+      {
+        "id": "d",
+        "text": "brew list",
+        "explanation": "導入済み一覧を出す。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "Cask の導入を指定する。",
+    "references": [
+      {
+        "title": "Customizing GitHub-hosted runners",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/github-hosted-runners/customize-runners"
+      }
+    ],
+    "tags": [
+      "Homebrew",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0062",
+    "category": "enterprise",
+    "subcategory": "Chocolatey",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "Windows のホスト型で Chocolatey から gh を導入する記述はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "choco search gh",
+        "explanation": "候補を検索する。"
+      },
+      {
+        "id": "b",
+        "text": "choco install gh",
+        "explanation": "パッケージをインストールする。"
+      },
+      {
+        "id": "c",
+        "text": "Install-Module gh",
+        "explanation": "PowerShell モジュール用だ。"
+      },
+      {
+        "id": "d",
+        "text": "gh extension install",
+        "explanation": "CLI 自体が先に必要だ。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "パッケージをインストールする。",
+    "references": [
+      {
+        "title": "Customizing GitHub-hosted runners",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/github-hosted-runners/customize-runners"
+      }
+    ],
+    "tags": [
+      "Chocolatey",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0063",
+    "category": "enterprise",
+    "subcategory": "イメージ移行",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "同じ ubuntu-latest 指定で一部の実行だけ新しい OS になった。移行中の差を避けて旧版を使う方法は何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "checkout の ref を固定する",
+        "explanation": "ソースの参照だけを決める。"
+      },
+      {
+        "id": "b",
+        "text": "再実行に固定する",
+        "explanation": "同じマシンを保証できない。"
+      },
+      {
+        "id": "c",
+        "text": "concurrency を直列化する",
+        "explanation": "世代の選択には影響しない。"
+      },
+      {
+        "id": "d",
+        "text": "サポート中の OS 世代を明示する",
+        "explanation": "latest は段階的に切り替わる。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "latest は段階的に切り替わる。",
+    "references": [
+      {
+        "title": "GitHub Actions runner images",
+        "url": "https://github.com/actions/runner-images"
+      }
+    ],
+    "tags": [
+      "イメージ移行",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0064",
+    "category": "enterprise",
+    "subcategory": "イメージ履歴",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "過去の特定ジョブで使ったホスト型イメージと搭載ソフトの版を特定したい。最も直接的な手掛かりはどこか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ワークフローの名前",
+        "explanation": "イメージの実版は記録しない。"
+      },
+      {
+        "id": "b",
+        "text": "ジョブの課金明細",
+        "explanation": "搭載ソフトの内訳ではない。"
+      },
+      {
+        "id": "c",
+        "text": "Set up job のログ",
+        "explanation": "実行時のイメージ情報を確認できる。"
+      },
+      {
+        "id": "d",
+        "text": "現在の main の一覧",
+        "explanation": "更新後は過去と異なり得る。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "実行時のイメージ情報を確認できる。",
+    "references": [
+      {
+        "title": "GitHub Actions runner images",
+        "url": "https://github.com/actions/runner-images"
+      }
+    ],
+    "tags": [
+      "イメージ履歴",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0065",
+    "category": "enterprise",
+    "subcategory": "リリース管理",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "イメージ更新の告知と runner-images の main のソフト一覧が一時的に異なる。どの運用で説明できるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "告知と同時に全 VM が置換される",
+        "explanation": "展開には時間がかかる。"
+      },
+      {
+        "id": "b",
+        "text": "一覧は年末だけ更新される",
+        "explanation": "各展開に伴い更新される。"
+      },
+      {
+        "id": "c",
+        "text": "main が利用者ごとに変わる",
+        "explanation": "共通リポジトリだ。"
+      },
+      {
+        "id": "d",
+        "text": "展開完了後に main の一覧が更新される",
+        "explanation": "配布処理中は情報に差があり得る。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "配布処理中は情報に差があり得る。",
+    "references": [
+      {
+        "title": "GitHub Actions runner images",
+        "url": "https://github.com/actions/runner-images"
+      }
+    ],
+    "tags": [
+      "リリース管理",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0066",
+    "category": "enterprise",
+    "subcategory": "OS ラベル",
+    "difficulty": "beginner",
+    "type": "boolean",
+    "question": "ホスト型の -latest は OS ベンダーが公開した最新ベータを常に指す。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "正しい",
+        "explanation": "ベンダーの公開時期と GitHub への展開は異なる。"
+      },
+      {
+        "id": "b",
+        "text": "誤り",
+        "explanation": "通常は GitHub が一般提供する安定版イメージを指す。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "通常は GitHub が一般提供する安定版イメージを指す。",
+    "references": [
+      {
+        "title": "GitHub Actions runner images",
+        "url": "https://github.com/actions/runner-images"
+      }
+    ],
+    "tags": [
+      "OS ラベル",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0067",
+    "category": "enterprise",
+    "subcategory": "ツール保守",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "明示的に OS 世代を選んだ。プリインストールされたコンパイラのパッチ版まで以後不変と考えてよいか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "はい",
+        "explanation": "OS ラベルはイメージの個々のリリースを固定しない。"
+      },
+      {
+        "id": "b",
+        "text": "いいえ",
+        "explanation": "同じ OS 世代のイメージも搭載ツールを更新する。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "同じ OS 世代のイメージも搭載ツールを更新する。",
+    "references": [
+      {
+        "title": "GitHub Actions runner images",
+        "url": "https://github.com/actions/runner-images"
+      }
+    ],
+    "tags": [
+      "ツール保守",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0068",
+    "category": "enterprise",
+    "subcategory": "状態監視",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "GitHub のランナー画面で、接続済みで次のジョブを受け取れる状態を示す表示は何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Idle",
+        "explanation": "待機中で仕事を受け取れる。"
+      },
+      {
+        "id": "b",
+        "text": "Queued",
+        "explanation": "待っているジョブ側の状態だ。"
+      },
+      {
+        "id": "c",
+        "text": "Active",
+        "explanation": "処理中だ。"
+      },
+      {
+        "id": "d",
+        "text": "Offline",
+        "explanation": "未接続だ。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "待機中で仕事を受け取れる。",
+    "references": [
+      {
+        "title": "Monitoring and troubleshooting self-hosted runners",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot"
+      }
+    ],
+    "tags": [
+      "状態監視",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0069",
+    "category": "enterprise",
+    "subcategory": "疎通診断",
+    "difficulty": "advanced",
+    "type": "multiple",
+    "question": "Linux 自己ホスト型で GitHub 必須サービス別に PASS と FAIL を出したい。config.sh --check と併用する引数を2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "--url",
+        "explanation": "診断する対象の URL を渡す。"
+      },
+      {
+        "id": "b",
+        "text": "--runnergroup",
+        "explanation": "所属設定であり認証用ではない。"
+      },
+      {
+        "id": "c",
+        "text": "--labels",
+        "explanation": "実行先の分類用だ。"
+      },
+      {
+        "id": "d",
+        "text": "--pat",
+        "explanation": "チェックに必要な認証情報を渡す。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "d"
+    ],
+    "explanation": "診断する対象の URL を渡す。チェックに必要な認証情報を渡す。",
+    "references": [
+      {
+        "title": "Monitoring and troubleshooting self-hosted runners",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot"
+      }
+    ],
+    "tags": [
+      "疎通診断",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0070",
+    "category": "enterprise",
+    "subcategory": "診断ログ",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "リポジトリのログだけでは不十分だ。自己ホスト型で個々のジョブ処理の詳細を調べるファイルはどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "_diag/Worker_*",
+        "explanation": "処理したジョブ単位で記録される。"
+      },
+      {
+        "id": "b",
+        "text": ".runner",
+        "explanation": "ランナーの登録設定用だ。"
+      },
+      {
+        "id": "c",
+        "text": ".service",
+        "explanation": "サービス名の確認用だ。"
+      },
+      {
+        "id": "d",
+        "text": "_diag/SelfUpdate*",
+        "explanation": "更新の調査用だ。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "処理したジョブ単位で記録される。",
+    "references": [
+      {
+        "title": "Monitoring and troubleshooting self-hosted runners",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot"
+      }
+    ],
+    "tags": [
+      "診断ログ",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0071",
+    "category": "enterprise",
+    "subcategory": "systemd",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Linux のランナーサービスを再起動せず、リアルタイムにログを追う。サービス名を UNIT とした場合どれを使うか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "systemctl is-active UNIT",
+        "explanation": "現在の状態だけ返す。"
+      },
+      {
+        "id": "b",
+        "text": "systemctl show UNIT",
+        "explanation": "サービスの属性を表示する。"
+      },
+      {
+        "id": "c",
+        "text": "systemctl list-units",
+        "explanation": "ユニットを一覧する。"
+      },
+      {
+        "id": "d",
+        "text": "journalctl -u UNIT -f",
+        "explanation": "サービスを指定して追跡する。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "サービスを指定して追跡する。",
+    "references": [
+      {
+        "title": "Monitoring and troubleshooting self-hosted runners",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot"
+      }
+    ],
+    "tags": [
+      "systemd",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0072",
+    "category": "enterprise",
+    "subcategory": "自動更新調査",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "自己ホスト型でランナーの自動更新に失敗した。_diag 内で更新に関する記録を探す対象を2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "GITHUB_STEP_SUMMARY",
+        "explanation": "ステップ作成の要約だ。"
+      },
+      {
+        "id": "b",
+        "text": "Runner_ で始まるログ",
+        "explanation": "ランナー側の更新活動が記録される。"
+      },
+      {
+        "id": "c",
+        "text": "workflow.yml",
+        "explanation": "処理の定義ファイルだ。"
+      },
+      {
+        "id": "d",
+        "text": "SelfUpdate のログ",
+        "explanation": "更新処理の詳細が残る。"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "d"
+    ],
+    "explanation": "ランナー側の更新活動が記録される。更新処理の詳細が残る。",
+    "references": [
+      {
+        "title": "Monitoring and troubleshooting self-hosted runners",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot"
+      }
+    ],
+    "tags": [
+      "自動更新調査",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0073",
+    "category": "enterprise",
+    "subcategory": "Docker 診断",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "Ubuntu の自己ホスト型でシェルジョブは成功するが Docker ソケットへのアクセスが拒否される。systemd 構成で優先して切り分ける対象を2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "docker.service の稼働状態",
+        "explanation": "実行基盤自体が動いているか確認する。"
+      },
+      {
+        "id": "b",
+        "text": "ランナーサービスの実行ユーザーと権限",
+        "explanation": "対話ユーザーと異なる可能性がある。"
+      },
+      {
+        "id": "c",
+        "text": "Actions の保持日数",
+        "explanation": "ローカルソケットの認可には無関係。"
+      },
+      {
+        "id": "d",
+        "text": "ジョブ名の大文字小文字",
+        "explanation": "ローカルの実行主体は変わらない。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "実行基盤自体が動いているか確認する。対話ユーザーと異なる可能性がある。",
+    "references": [
+      {
+        "title": "Monitoring and troubleshooting self-hosted runners",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot"
+      }
+    ],
+    "tags": [
+      "Docker 診断",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0074",
+    "category": "enterprise",
+    "subcategory": "接続期限",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "ジョブ未割当のまま2日間オフラインになった短命型と通常型の自己ホスト型がある。未接続期間による自動登録解除の対象はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "通常型だけ",
+        "explanation": "2日は通常型の期限内だ。"
+      },
+      {
+        "id": "b",
+        "text": "どちらも対象外",
+        "explanation": "短命型は期限超過だ。"
+      },
+      {
+        "id": "c",
+        "text": "両方",
+        "explanation": "通常型の期限を超えていない。"
+      },
+      {
+        "id": "d",
+        "text": "短命型だけ",
+        "explanation": "短命型は1日超、通常型は14日超で対象になる。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "短命型は1日超、通常型は14日超で対象になる。",
+    "references": [
+      {
+        "title": "Removing self-hosted runners",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/remove-runners"
+      }
+    ],
+    "tags": [
+      "接続期限",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0075",
+    "category": "enterprise",
+    "subcategory": "再登録",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "管理権限がある自社マシンで、旧組織の管理画面にはアクセスできない。既存バイナリを使って新規登録できるようにするため、公式手順で取り除く登録ファイルは何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "config.sh",
+        "explanation": "再登録時に使うスクリプトだ。"
+      },
+      {
+        "id": "b",
+        "text": ".env",
+        "explanation": "環境変数用だ。"
+      },
+      {
+        "id": "c",
+        "text": ".service",
+        "explanation": "サービス名に関係する。"
+      },
+      {
+        "id": "d",
+        "text": ".runner",
+        "explanation": "ローカルの登録設定を外す。旧組織上の即時削除とは別だ。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "ローカルの登録設定を外す。旧組織上の即時削除とは別だ。",
+    "references": [
+      {
+        "title": "Removing self-hosted runners",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/remove-runners"
+      }
+    ],
+    "tags": [
+      "再登録",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0076",
+    "category": "enterprise",
+    "subcategory": "登録解除",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "通常のサービスとして動く自己ホスト型を、画面の指示どおりマシン側で削除した。GitHub 上の登録以外に削除されるものを2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "リポジトリのログ履歴",
+        "explanation": "実行履歴の削除操作ではない。"
+      },
+      {
+        "id": "b",
+        "text": "ランナー設定ファイル",
+        "explanation": "次の設定に以前の登録を残さない。"
+      },
+      {
+        "id": "c",
+        "text": "設定したランナーサービス",
+        "explanation": "非対話構成ではサービスも削除する。"
+      },
+      {
+        "id": "d",
+        "text": "組織のシークレット",
+        "explanation": "ランナーの構成とは別管理だ。"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "c"
+    ],
+    "explanation": "次の設定に以前の登録を残さない。非対話構成ではサービスも削除する。",
+    "references": [
+      {
+        "title": "Removing self-hosted runners",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/remove-runners"
+      }
+    ],
+    "tags": [
+      "登録解除",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0077",
+    "category": "enterprise",
+    "subcategory": "プロキシ",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Linux 自己ホスト型のサービスに https_proxy を追加したが、起動中のランナーが古い経路を使い続ける。何を行うか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ジョブを再実行",
+        "explanation": "親プロセスの環境は変わらない。"
+      },
+      {
+        "id": "b",
+        "text": "ラベルを更新",
+        "explanation": "通信経路には影響しない。"
+      },
+      {
+        "id": "c",
+        "text": "新しい環境でランナーを再起動",
+        "explanation": "起動時にプロキシ設定を読む。"
+      },
+      {
+        "id": "d",
+        "text": "キャッシュを削除",
+        "explanation": "プロキシ設定の読込とは別だ。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "起動時にプロキシ設定を読む。",
+    "references": [
+      {
+        "title": "Using proxy servers with a runner",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/use-proxy-servers"
+      }
+    ],
+    "tags": [
+      "プロキシ",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0078",
+    "category": "enterprise",
+    "subcategory": "プロキシ優先順位",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "Linux 自己ホスト型の起動時に次の値を同時に設定した。HTTPS 接続に使うのはどれか。",
+    "code": "https_proxy: http://east.example\nHTTPS_PROXY: http://west.example",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "id": "a",
+        "text": "west.example",
+        "explanation": "大文字は小文字に優先しない。"
+      },
+      {
+        "id": "b",
+        "text": "設定エラーで必ず停止",
+        "explanation": "優先規則がある。"
+      },
+      {
+        "id": "c",
+        "text": "両方を順に試す",
+        "explanation": "フェイルオーバー設定ではない。"
+      },
+      {
+        "id": "d",
+        "text": "east.example",
+        "explanation": "Linux のランナーは小文字を優先する。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "Linux のランナーは小文字を優先する。",
+    "references": [
+      {
+        "title": "Using proxy servers with a runner",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/use-proxy-servers"
+      }
+    ],
+    "tags": [
+      "プロキシ優先順位",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0079",
+    "category": "enterprise",
+    "subcategory": "プロキシ除外",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "自己ホスト型の no_proxy に CIDR を書いて社内ホストを一括除外する方法はサポートされるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "される",
+        "explanation": "一般クライアントとランナーの対応範囲は異なる。"
+      },
+      {
+        "id": "b",
+        "text": "されない",
+        "explanation": "自己ホスト型ではホスト名による除外を使う。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "自己ホスト型ではホスト名による除外を使う。",
+    "references": [
+      {
+        "title": "Using proxy servers with a runner",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/use-proxy-servers"
+      }
+    ],
+    "tags": [
+      "プロキシ除外",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0080",
+    "category": "enterprise",
+    "subcategory": "ランナー環境",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "マシン全体の環境変数を変えずに自己ホスト型のプロキシを設定する。公式手順で .env を配置する場所はどこか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "checkout 後のリポジトリ直下",
+        "explanation": "起動時には取得されていない。"
+      },
+      {
+        "id": "b",
+        "text": "_diag 配下",
+        "explanation": "診断ログ用だ。"
+      },
+      {
+        "id": "c",
+        "text": ".github/workflows 配下",
+        "explanation": "ワークフロー定義の格納先だ。"
+      },
+      {
+        "id": "d",
+        "text": "ランナーアプリのディレクトリ",
+        "explanation": "アプリが設定を読み込める位置だ。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "アプリが設定を読み込める位置だ。",
+    "references": [
+      {
+        "title": "Using proxy servers with a runner",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/use-proxy-servers"
+      }
+    ],
+    "tags": [
+      "ランナー環境",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0081",
+    "category": "enterprise",
+    "subcategory": "プロキシ分離",
+    "difficulty": "exam",
+    "type": "single",
+    "question": "自己ホスト型はプロキシ経由で GitHub と接続でき、シェルの HTTPS 取得も成功する。サービスコンテナのイメージ取得だけが外部向け通信でタイムアウトする。次に調べる設定はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "組織の許可アクション名",
+        "explanation": "コンテナ取得の通信経路を変えない。"
+      },
+      {
+        "id": "b",
+        "text": "ランナーの既定ラベル",
+        "explanation": "すでに選択されている。"
+      },
+      {
+        "id": "c",
+        "text": "Docker 側のプロキシ",
+        "explanation": "ランナーとは別に設定が必要な場合がある。"
+      },
+      {
+        "id": "d",
+        "text": "ジョブの環境承認",
+        "explanation": "承認後の通信タイムアウトを説明しない。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "ランナーとは別に設定が必要な場合がある。",
+    "references": [
+      {
+        "title": "Using proxy servers with a runner",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/use-proxy-servers"
+      }
+    ],
+    "tags": [
+      "プロキシ分離",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0082",
+    "category": "enterprise",
+    "subcategory": "ジョブフック",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "自己ホスト型でジョブ割当直後の処理を全ワークフローに共通化する。フックを指定する環境変数はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "GITHUB_ENV",
+        "explanation": "後続ステップ向け変数を渡すファイルだ。"
+      },
+      {
+        "id": "b",
+        "text": "GITHUB_ACTION_PATH",
+        "explanation": "アクション配置先を表す。"
+      },
+      {
+        "id": "c",
+        "text": "ACTIONS_RUNNER_HOOK_JOB_STARTED",
+        "explanation": "通常ステップより先にスクリプトが動く。"
+      },
+      {
+        "id": "d",
+        "text": "ACTIONS_RUNNER_HOOK_JOB_COMPLETED",
+        "explanation": "終了側の指定だ。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "通常ステップより先にスクリプトが動く。",
+    "references": [
+      {
+        "title": "Running scripts before or after a job",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/run-scripts"
+      }
+    ],
+    "tags": [
+      "ジョブフック",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0083",
+    "category": "enterprise",
+    "subcategory": "フック設定",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Linux のジョブ開始フックを設定する。ファイルが実在し実行可能ならどの値が公式のパス要件を満たすか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "/opt/check",
+        "explanation": "言語の拡張子がない。"
+      },
+      {
+        "id": "b",
+        "text": "bash /opt/check.sh",
+        "explanation": "パスの代わりにコマンドを渡している。"
+      },
+      {
+        "id": "c",
+        "text": "./check.sh",
+        "explanation": "相対パスだ。"
+      },
+      {
+        "id": "d",
+        "text": "/opt/check.sh",
+        "explanation": "絶対パスかつ言語に合った拡張子だ。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "絶対パスかつ言語に合った拡張子だ。",
+    "references": [
+      {
+        "title": "Running scripts before or after a job",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/run-scripts"
+      }
+    ],
+    "tags": [
+      "フック設定",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0084",
+    "category": "enterprise",
+    "subcategory": "事前検査",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "自己ホスト型のジョブ開始フックが終了コード2を返した。通常のジョブはどうなるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "通常どおり実行",
+        "explanation": "成功時だけ処理を継続する。"
+      },
+      {
+        "id": "b",
+        "text": "別ランナーへ再割当",
+        "explanation": "受領済みのフック失敗は割当失敗とは異なる。"
+      },
+      {
+        "id": "c",
+        "text": "成功としてスキップ",
+        "explanation": "非ゼロは成功を意味しない。"
+      },
+      {
+        "id": "d",
+        "text": "開始せず失敗扱い",
+        "explanation": "開始前の検査で非ゼロを返すと失敗する。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "開始前の検査で非ゼロを返すと失敗する。",
+    "references": [
+      {
+        "title": "Running scripts before or after a job",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/run-scripts"
+      }
+    ],
+    "tags": [
+      "事前検査",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0085",
+    "category": "enterprise",
+    "subcategory": "フック時間管理",
+    "difficulty": "advanced",
+    "type": "multiple",
+    "question": "開始フックの社内 API 待ちでジョブ本体が始まらない。設計に反映すべき事実を2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "専用の timeout-minutes をフックに設定する",
+        "explanation": "ステップの制限とは別の仕組みだ。"
+      },
+      {
+        "id": "b",
+        "text": "フックは同期実行される",
+        "explanation": "処理中はジョブを止める。"
+      },
+      {
+        "id": "c",
+        "text": "フックは並列で走る",
+        "explanation": "本体の開始を待たせる。"
+      },
+      {
+        "id": "d",
+        "text": "スクリプト側に期限を実装する",
+        "explanation": "専用のタイムアウト設定は用意されていない。"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "d"
+    ],
+    "explanation": "処理中はジョブを止める。専用のタイムアウト設定は用意されていない。",
+    "references": [
+      {
+        "title": "Running scripts before or after a job",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/run-scripts"
+      }
+    ],
+    "tags": [
+      "フック時間管理",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0086",
+    "category": "enterprise",
+    "subcategory": "終了処理",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "最後のステップが終わると自己ホスト型 VM を直ちに破棄したい。JOB_COMPLETED フックで自分の VM を消す設計の問題は何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ジョブ完了処理を中断し得る",
+        "explanation": "このフックは最終確定の前に動く。"
+      },
+      {
+        "id": "b",
+        "text": "フックは別の VM に送られる",
+        "explanation": "同じランナーで実行する。"
+      },
+      {
+        "id": "c",
+        "text": "全組織の実行終了まで待つ",
+        "explanation": "個々のジョブに対するフックだ。"
+      },
+      {
+        "id": "d",
+        "text": "ステップより前にしか動かない",
+        "explanation": "終了側はステップ後に動く。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "このフックは最終確定の前に動く。",
+    "references": [
+      {
+        "title": "Running scripts before or after a job",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/run-scripts"
+      }
+    ],
+    "tags": [
+      "終了処理",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0087",
+    "category": "enterprise",
+    "subcategory": "フックの入力",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "ランナー管理者が共通スクリプトでイベントの完全なペイロードをファイルから読む。パスを示す変数はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "GITHUB_EVENT_PATH",
+        "explanation": "イベントデータの JSON ファイルを示す。"
+      },
+      {
+        "id": "b",
+        "text": "GITHUB_PATH",
+        "explanation": "実行ファイル検索パス用だ。"
+      },
+      {
+        "id": "c",
+        "text": "GITHUB_EVENT_NAME",
+        "explanation": "種類しか分からない。"
+      },
+      {
+        "id": "d",
+        "text": "GITHUB_OUTPUT",
+        "explanation": "ステップ出力用だ。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "イベントデータの JSON ファイルを示す。",
+    "references": [
+      {
+        "title": "Running scripts before or after a job",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/run-scripts"
+      }
+    ],
+    "tags": [
+      "フックの入力",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0088",
+    "category": "enterprise",
+    "subcategory": "ラベル照合",
+    "difficulty": "beginner",
+    "type": "boolean",
+    "question": "組織が LinuxGPU と linuxgpu を別々の実行先としてラベルの大文字小文字だけで区別できる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "正しい",
+        "explanation": "区別するには別の文字列が必要だ。"
+      },
+      {
+        "id": "b",
+        "text": "誤り",
+        "explanation": "自己ホスト型のラベル照合では大文字小文字を区別しない。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "自己ホスト型のラベル照合では大文字小文字を区別しない。",
+    "references": [
+      {
+        "title": "Using labels with self-hosted runners",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/apply-labels"
+      }
+    ],
+    "tags": [
+      "ラベル照合",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0089",
+    "category": "enterprise",
+    "subcategory": "ラベル API",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "登録済みの自己ホスト型に停止や再登録をせず、自社管理ツールからラベルを追加する方法はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "REST API を使う",
+        "explanation": "既存ランナー向けの変更操作がある。"
+      },
+      {
+        "id": "b",
+        "text": "サービスの名前を変更",
+        "explanation": "分類は更新されない。"
+      },
+      {
+        "id": "c",
+        "text": "runs-on に新ラベルを書く",
+        "explanation": "検索条件が増えるだけだ。"
+      },
+      {
+        "id": "d",
+        "text": "初期設定用 config を再実行",
+        "explanation": "既存への追加には使えない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "既存ランナー向けの変更操作がある。",
+    "references": [
+      {
+        "title": "Using labels with self-hosted runners",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/apply-labels"
+      }
+    ],
+    "tags": [
+      "ラベル API",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0090",
+    "category": "enterprise",
+    "subcategory": "ラベル検証",
+    "difficulty": "advanced",
+    "type": "boolean",
+    "question": "初期構成スクリプトで実機と異なる CPU ラベルを手動付与した。GitHub が自動で検査して拒否するか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "する",
+        "explanation": "管理者自身が機器との整合性を保つ必要がある。"
+      },
+      {
+        "id": "b",
+        "text": "しない",
+        "explanation": "明示された OS やアーキテクチャのラベルはそのまま受け付ける。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "明示された OS やアーキテクチャのラベルはそのまま受け付ける。",
+    "references": [
+      {
+        "title": "Using labels with self-hosted runners",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/apply-labels"
+      }
+    ],
+    "tags": [
+      "ラベル検証",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0091",
+    "category": "enterprise",
+    "subcategory": "マシン交換",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "ランナーを置き換えた直後から、独自ラベルを使うジョブだけが待機する。最初に確認する移行漏れは何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "前の VM の IP の継承",
+        "explanation": "ラベルそのものではない。"
+      },
+      {
+        "id": "b",
+        "text": "チーム名の同期",
+        "explanation": "機器のラベルを復元しない。"
+      },
+      {
+        "id": "c",
+        "text": "過去ログの復元",
+        "explanation": "割当条件には使われない。"
+      },
+      {
+        "id": "d",
+        "text": "カスタムラベルの再付与",
+        "explanation": "置換後に再び割り当てる必要がある。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "置換後に再び割り当てる必要がある。",
+    "references": [
+      {
+        "title": "Using labels with self-hosted runners",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/apply-labels"
+      }
+    ],
+    "tags": [
+      "マシン交換",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0092",
+    "category": "enterprise",
+    "subcategory": "サービス化",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "systemd 環境でランナー登録を済ませた。専用ユーザー ci で標準サービスをインストールする操作はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "sudo ./svc.sh status",
+        "explanation": "状態を確認する。"
+      },
+      {
+        "id": "b",
+        "text": "./run.sh",
+        "explanation": "対話的に実行する。"
+      },
+      {
+        "id": "c",
+        "text": "sudo ./svc.sh install ci",
+        "explanation": "インストール時にサービスの利用者を指定できる。"
+      },
+      {
+        "id": "d",
+        "text": "sudo ./svc.sh start",
+        "explanation": "既存サービスの起動用だ。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "インストール時にサービスの利用者を指定できる。",
+    "references": [
+      {
+        "title": "Configuring the self-hosted runner application as a service",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/configure-the-application"
+      }
+    ],
+    "tags": [
+      "サービス化",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0093",
+    "category": "enterprise",
+    "subcategory": "サービス管理",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "会社標準の独自 systemd ユニットを使う。自己ホスト型ランナーサービスの起動先に指定すべきものはどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "run.sh",
+        "explanation": "対話実行用だ。"
+      },
+      {
+        "id": "b",
+        "text": "runsvc.sh",
+        "explanation": "独自サービスでも指定される起動入口だ。"
+      },
+      {
+        "id": "c",
+        "text": "svc.sh",
+        "explanation": "標準サービスの管理用だ。"
+      },
+      {
+        "id": "d",
+        "text": "config.sh",
+        "explanation": "登録や構成に使う。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "独自サービスでも指定される起動入口だ。",
+    "references": [
+      {
+        "title": "Configuring the self-hosted runner application as a service",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/configure-the-application"
+      }
+    ],
+    "tags": [
+      "サービス管理",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0094",
+    "category": "enterprise",
+    "subcategory": "サービス再起動",
+    "difficulty": "exam",
+    "type": "single",
+    "question": "Ubuntu でパッケージ更新中に needrestart がランナーサービスを再起動し、ジョブが中断される。限定的な対処はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ジョブの制限時間を延ばす",
+        "explanation": "プロセス停止を防げない。"
+      },
+      {
+        "id": "b",
+        "text": "Actions の同時実行数を1にする",
+        "explanation": "OS 側の再起動は残る。"
+      },
+      {
+        "id": "c",
+        "text": "ランナー更新を無効化する",
+        "explanation": "OS の needrestart とは別の更新だ。"
+      },
+      {
+        "id": "d",
+        "text": "needrestart の対象からランナーサービスを除外",
+        "explanation": "対象ユニットだけの自動再起動を制御できる。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "対象ユニットだけの自動再起動を制御できる。",
+    "references": [
+      {
+        "title": "Configuring the self-hosted runner application as a service",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/configure-the-application"
+      }
+    ],
+    "tags": [
+      "サービス再起動",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0095",
+    "category": "enterprise",
+    "subcategory": "Windows サービス",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Windows の自己ホスト型で初期設定時にサービス化を選ばなかった。公式のサービス構成へ移行するにはどうするか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "svc.sh install を実行する",
+        "explanation": "Unix 系の管理方法だ。"
+      },
+      {
+        "id": "b",
+        "text": "手動起動後にウィンドウを閉じる",
+        "explanation": "サービスとして登録されない。"
+      },
+      {
+        "id": "c",
+        "text": "ラベルに service を追加する",
+        "explanation": "サービスを作成しない。"
+      },
+      {
+        "id": "d",
+        "text": "ランナーを削除して設定し直す",
+        "explanation": "Windows では初期設定中にサービス化を選ぶ。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "Windows では初期設定中にサービス化を選ぶ。",
+    "references": [
+      {
+        "title": "Configuring the self-hosted runner application as a service",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/configure-the-application"
+      }
+    ],
+    "tags": [
+      "Windows サービス",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0096",
+    "category": "enterprise",
+    "subcategory": "コンテナ拡張",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "Linux 自己ホスト型のコンテナカスタマイズで、ジョブのサービスコンテナを起動し正常性を確認するコマンドは何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "run_container_step",
+        "explanation": "個別コンテナアクションの処理だ。"
+      },
+      {
+        "id": "b",
+        "text": "run_script_step",
+        "explanation": "非コンテナアクション向けだ。"
+      },
+      {
+        "id": "c",
+        "text": "cleanup_job",
+        "explanation": "後片付けを行う。"
+      },
+      {
+        "id": "d",
+        "text": "prepare_job",
+        "explanation": "コンテナの準備と検査を済ませて成功を返す。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "コンテナの準備と検査を済ませて成功を返す。",
+    "references": [
+      {
+        "title": "Customizing the containers used by jobs",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/customize-containers"
+      }
+    ],
+    "tags": [
+      "コンテナ拡張",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0097",
+    "category": "enterprise",
+    "subcategory": "コンテナ応答",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "コンテナ拡張の prepare_job でジョブコンテナを準備した。応答ファイルで必ず知らせる情報はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "全ジョブのログ",
+        "explanation": "応答形式の要件にない。"
+      },
+      {
+        "id": "b",
+        "text": "isAlpine の真偽値",
+        "explanation": "Alpine ベースかを示す必須情報だ。"
+      },
+      {
+        "id": "c",
+        "text": "任意のジョブコンテキスト項目すべて",
+        "explanation": "追加項目は任意だ。"
+      },
+      {
+        "id": "d",
+        "text": "全環境 Secret",
+        "explanation": "応答に機密情報を列挙する必要はない。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "Alpine ベースかを示す必須情報だ。",
+    "references": [
+      {
+        "title": "Customizing the containers used by jobs",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/customize-containers"
+      }
+    ],
+    "tags": [
+      "コンテナ応答",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0098",
+    "category": "enterprise",
+    "subcategory": "コンテナ回収",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "独自にコンテナ実行を実装した。cleanup_job で回収すべき資源を2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "組織のランナーグループ",
+        "explanation": "複数の実行が共有し得る。"
+      },
+      {
+        "id": "b",
+        "text": "元のコンテナレジストリ全体",
+        "explanation": "ジョブが作成した一時資源ではない。"
+      },
+      {
+        "id": "c",
+        "text": "ジョブ用に起動したサービスコンテナ",
+        "explanation": "停止して削除する。"
+      },
+      {
+        "id": "d",
+        "text": "専用に作成したネットワーク",
+        "explanation": "利用終了後に停止して削除する。"
+      }
+    ],
+    "correctAnswers": [
+      "c",
+      "d"
+    ],
+    "explanation": "停止して削除する。利用終了後に停止して削除する。",
+    "references": [
+      {
+        "title": "Customizing the containers used by jobs",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/customize-containers"
+      }
+    ],
+    "tags": [
+      "コンテナ回収",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0099",
+    "category": "enterprise",
+    "subcategory": "コンテナ拡張",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "コンテナアクション2ステップと run 3ステップをすべて1回ずつ実行した。run_container_step は何回呼ばれるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "2回",
+        "explanation": "コンテナアクションごとに1回だ。"
+      },
+      {
+        "id": "b",
+        "text": "3回",
+        "explanation": "通常のスクリプト数を数えている。"
+      },
+      {
+        "id": "c",
+        "text": "5回",
+        "explanation": "非コンテナステップは別処理だ。"
+      },
+      {
+        "id": "d",
+        "text": "1回",
+        "explanation": "ジョブ単位ではない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "コンテナアクションごとに1回だ。",
+    "references": [
+      {
+        "title": "Customizing the containers used by jobs",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/customize-containers"
+      }
+    ],
+    "tags": [
+      "コンテナ拡張",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0100",
+    "category": "enterprise",
+    "subcategory": "拡張ファイル",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "自己ホスト型のコンテナ拡張用コマンド定義を管理する。ファイルの構成として適切なものはどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "コマンド名ごとの JSON",
+        "explanation": "prepare_job.json のように分けて定義する。"
+      },
+      {
+        "id": "b",
+        "text": "単一 action.yml",
+        "explanation": "アクションのメタデータとは異なる。"
+      },
+      {
+        "id": "c",
+        "text": "ステップごとの XML",
+        "explanation": "要求形式は JSON だ。"
+      },
+      {
+        "id": "d",
+        "text": "Dockerfile の LABEL",
+        "explanation": "イメージの属性ではない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "prepare_job.json のように分けて定義する。",
+    "references": [
+      {
+        "title": "Customizing the containers used by jobs",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/customize-containers"
+      }
+    ],
+    "tags": [
+      "拡張ファイル",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  }
+]

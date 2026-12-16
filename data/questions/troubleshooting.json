@@ -1,0 +1,1742 @@
+[
+  {
+    "id": "GH200-TS-0001",
+    "category": "troubleshooting",
+    "subcategory": "debug",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "個々のステップの詳細なデバッグメッセージを増やす変数は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ACTIONS_RUNNER_DEBUG",
+        "explanation": "ランナーの診断用"
+      },
+      {
+        "id": "b",
+        "text": "RUNNER_DEBUG",
+        "explanation": "有効化後の判別用"
+      },
+      {
+        "id": "c",
+        "text": "GITHUB_STEP_SUMMARY",
+        "explanation": "結果の概要用"
+      },
+      {
+        "id": "d",
+        "text": "ACTIONS_STEP_DEBUG",
+        "explanation": "true にするとステップログが詳細になる"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "ACTIONS_STEP_DEBUG。true にするとステップログが詳細になる。",
+    "references": [
+      {
+        "title": "Enabling debug logging - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/monitor-workflows/enable-debug-logging"
+      }
+    ],
+    "tags": [
+      "debug",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0002",
+    "category": "troubleshooting",
+    "subcategory": "runner-debug",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "ランナーのワーカープロセスを調べたい。実行前の設定と実行後の操作を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ACTIONS_RUNNER_DEBUG を true",
+        "explanation": "ランナーの診断を有効にする"
+      },
+      {
+        "id": "b",
+        "text": "実行ログのアーカイブを取得",
+        "explanation": "診断ファイルが含まれる"
+      },
+      {
+        "id": "c",
+        "text": "ステップの標準出力だけ確認",
+        "explanation": "ワーカー診断は別ファイル"
+      },
+      {
+        "id": "d",
+        "text": "成果物の保存期間を延長",
+        "explanation": "診断ログを生成する設定ではない"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "ACTIONS_RUNNER_DEBUG を true。ランナーの診断を有効にする。実行ログのアーカイブを取得。診断ファイルが含まれる。",
+    "references": [
+      {
+        "title": "Enabling debug logging - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/monitor-workflows/enable-debug-logging"
+      }
+    ],
+    "tags": [
+      "runner-debug",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0003",
+    "category": "troubleshooting",
+    "subcategory": "precedence",
+    "difficulty": "advanced",
+    "type": "boolean",
+    "question": "同名の ACTIONS_STEP_DEBUG が Secret では false、構成変数では true。変数の true が優先する。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "正しい",
+        "explanation": "構成変数は Secret より優先されない"
+      },
+      {
+        "id": "b",
+        "text": "誤り",
+        "explanation": "Secret の値が優先する"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "誤り。Secret の値が優先する。",
+    "references": [
+      {
+        "title": "Enabling debug logging - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/monitor-workflows/enable-debug-logging"
+      }
+    ],
+    "tags": [
+      "precedence",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0004",
+    "category": "troubleshooting",
+    "subcategory": "rerun",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "全ジョブをやり直さず、失敗したジョブ群を再実行する CLI は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "gh run view 42 --log-failed",
+        "explanation": "失敗ログの表示のみ"
+      },
+      {
+        "id": "b",
+        "text": "gh workflow run 42",
+        "explanation": "新規の手動起動"
+      },
+      {
+        "id": "c",
+        "text": "gh run rerun 42 --failed",
+        "explanation": "失敗ジョブに対象を限定"
+      },
+      {
+        "id": "d",
+        "text": "gh run rerun 42",
+        "explanation": "実行全体が対象"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "gh run rerun 42 --failed。失敗ジョブに対象を限定。",
+    "references": [
+      {
+        "title": "Re-running workflows and jobs - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs"
+      }
+    ],
+    "tags": [
+      "rerun",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0005",
+    "category": "troubleshooting",
+    "subcategory": "privileges",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "管理者が一般開発者の失敗した run を再実行した。元のブランチは更新済み。維持されるものを2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "元の GITHUB_SHA",
+        "explanation": "最初のコミットが使われる"
+      },
+      {
+        "id": "b",
+        "text": "管理者の権限",
+        "explanation": "再実行者への権限昇格はない"
+      },
+      {
+        "id": "c",
+        "text": "現在の先端 SHA",
+        "explanation": "最新コードの確認には新規実行が必要"
+      },
+      {
+        "id": "d",
+        "text": "最初の起動者の権限",
+        "explanation": "再実行者の権限には切り替わらない"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "d"
+    ],
+    "explanation": "最初の起動者の権限。再実行者の権限には切り替わらない。元の GITHUB_SHA。最初のコミットが使われる。",
+    "references": [
+      {
+        "title": "Re-running workflows and jobs - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs"
+      }
+    ],
+    "tags": [
+      "privileges",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0006",
+    "category": "troubleshooting",
+    "subcategory": "limit",
+    "difficulty": "beginner",
+    "type": "boolean",
+    "question": "40日前の実行を通常の再実行機能で再現できるか。ログは保存済み。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "できない",
+        "explanation": "元の実行から30日が上限"
+      },
+      {
+        "id": "b",
+        "text": "できる",
+        "explanation": "ログの保持期間と再実行期限は別"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "できない。元の実行から30日が上限。",
+    "references": [
+      {
+        "title": "Re-running workflows and jobs - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs"
+      }
+    ],
+    "tags": [
+      "limit",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0007",
+    "category": "troubleshooting",
+    "subcategory": "disable",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "メンテナンス中に nightly.yml の起動を止め、定義は残したい。CLI での操作は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "gh workflow enable nightly.yml",
+        "explanation": "有効化する操作"
+      },
+      {
+        "id": "b",
+        "text": "gh workflow disable nightly.yml",
+        "explanation": "ワークフローを無効にする"
+      },
+      {
+        "id": "c",
+        "text": "gh run cancel 42",
+        "explanation": "特定の実行だけを中断"
+      },
+      {
+        "id": "d",
+        "text": "gh run delete 42",
+        "explanation": "実行記録を削除"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "gh workflow disable nightly.yml。ワークフローを無効にする。",
+    "references": [
+      {
+        "title": "Disabling and enabling a workflow - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows"
+      }
+    ],
+    "tags": [
+      "disable",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0008",
+    "category": "troubleshooting",
+    "subcategory": "logs",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "3ジョブ中1件だけ再実行したら、最新のログ ZIP に残り2件がない。どう補完する？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "デバッグを後から有効化",
+        "explanation": "過去の試行には遡及しない"
+      },
+      {
+        "id": "b",
+        "text": "成果物一覧を更新",
+        "explanation": "ログ ZIP とは別管理"
+      },
+      {
+        "id": "c",
+        "text": "以前の試行のログも取得",
+        "explanation": "各試行にはその試行で動いたジョブだけが入る"
+      },
+      {
+        "id": "d",
+        "text": "同じ ZIP を再取得",
+        "explanation": "収録対象は変わらない"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "以前の試行のログも取得。各試行にはその試行で動いたジョブだけが入る。",
+    "references": [
+      {
+        "title": "Using workflow run logs - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs"
+      }
+    ],
+    "tags": [
+      "logs",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0009",
+    "category": "troubleshooting",
+    "subcategory": "search",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "実行ログ画面で検索しても別の手順にあるはずの文字が見つからない。まず何を試す？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "実行名を変更",
+        "explanation": "ログの検索対象は変わらない"
+      },
+      {
+        "id": "b",
+        "text": "ジョブ名を変更",
+        "explanation": "既存ログに影響しない"
+      },
+      {
+        "id": "c",
+        "text": "成果物を展開",
+        "explanation": "ログ表示とは別の保存先"
+      },
+      {
+        "id": "d",
+        "text": "対象ステップを展開",
+        "explanation": "展開された手順が検索対象"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "対象ステップを展開。展開された手順が検索対象。",
+    "references": [
+      {
+        "title": "Using workflow run logs - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs"
+      }
+    ],
+    "tags": [
+      "search",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0010",
+    "category": "troubleshooting",
+    "subcategory": "cli",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "run 77 の失敗ステップのログだけを端末に表示するオプションは？",
+    "code": "gh run view 77 ___",
+    "codeLanguage": "bash",
+    "choices": [
+      {
+        "id": "a",
+        "text": "--log-failed",
+        "explanation": "失敗部分に限定"
+      },
+      {
+        "id": "b",
+        "text": "--log",
+        "explanation": "全ログを表示"
+      },
+      {
+        "id": "c",
+        "text": "--web",
+        "explanation": "ブラウザで開く"
+      },
+      {
+        "id": "d",
+        "text": "--verbose",
+        "explanation": "手順の一覧を詳しく表示"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "--log-failed。失敗部分に限定。",
+    "references": [
+      {
+        "title": "GitHub CLI | Take GitHub to the command line",
+        "url": "https://cli.github.com/manual/gh_run_view"
+      }
+    ],
+    "tags": [
+      "cli",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0011",
+    "category": "troubleshooting",
+    "subcategory": "cancel",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "実行中の 123 を通常キャンセルし、将来の起動は維持したい。どのコマンドを使う？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "gh run watch 123",
+        "explanation": "進捗を監視"
+      },
+      {
+        "id": "b",
+        "text": "gh run cancel 123",
+        "explanation": "ID で実行を中断"
+      },
+      {
+        "id": "c",
+        "text": "gh run delete 123",
+        "explanation": "履歴の削除用"
+      },
+      {
+        "id": "d",
+        "text": "gh workflow disable 123",
+        "explanation": "将来の起動にも影響"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "gh run cancel 123。ID で実行を中断。",
+    "references": [
+      {
+        "title": "GitHub CLI | Take GitHub to the command line",
+        "url": "https://cli.github.com/manual/gh_run_cancel"
+      }
+    ],
+    "tags": [
+      "cancel",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0012",
+    "category": "troubleshooting",
+    "subcategory": "REST",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "特定ワークフローに限定せずリポジトリの実行履歴を REST で列挙する。GET /repos/O/R/actions/ の続きは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "artifacts",
+        "explanation": "成果物の一覧"
+      },
+      {
+        "id": "b",
+        "text": "caches",
+        "explanation": "キャッシュの一覧"
+      },
+      {
+        "id": "c",
+        "text": "runs",
+        "explanation": "リポジトリ全体の実行一覧"
+      },
+      {
+        "id": "d",
+        "text": "workflows",
+        "explanation": "定義の一覧"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "runs。リポジトリ全体の実行一覧。",
+    "references": [
+      {
+        "title": "REST API endpoints for workflow runs - GitHub Docs",
+        "url": "https://docs.github.com/en/rest/actions/workflow-runs"
+      }
+    ],
+    "tags": [
+      "REST",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0013",
+    "category": "troubleshooting",
+    "subcategory": "cache-scope",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "PR #8 の pull_request で初めて作ったキャッシュが、マージ後の main の push から見えない。なぜか？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "マージ時に即削除",
+        "explanation": "削除ではなくスコープが原因"
+      },
+      {
+        "id": "b",
+        "text": "push は読み取り不可",
+        "explanation": "通常の push でも復元できる"
+      },
+      {
+        "id": "c",
+        "text": "成果物へ自動変換",
+        "explanation": "キャッシュのまま保存される"
+      },
+      {
+        "id": "d",
+        "text": "PR のマージ参照に限定",
+        "explanation": "同じ PR の再実行向けでベースからは復元できない"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "PR のマージ参照に限定。同じ PR の再実行向けでベースからは復元できない。",
+    "references": [
+      {
+        "title": "Dependency caching reference - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching"
+      }
+    ],
+    "tags": [
+      "cache-scope",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0014",
+    "category": "troubleshooting",
+    "subcategory": "cache-version",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "同一ブランチに同名キーがあるが復元できない。キャッシュのバージョンに影響する変更を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "対象 path の変更",
+        "explanation": "保存対象がバージョンに反映される"
+      },
+      {
+        "id": "b",
+        "text": "圧縮ツールの変更",
+        "explanation": "展開互換性を判定するために使う"
+      },
+      {
+        "id": "c",
+        "text": "ジョブ表示名の変更",
+        "explanation": "表示名は判定外"
+      },
+      {
+        "id": "d",
+        "text": "ステップ名の翻訳",
+        "explanation": "表示用の文字列は判定外"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "対象 path の変更。保存対象がバージョンに反映される。圧縮ツールの変更。展開互換性を判定するために使う。",
+    "references": [
+      {
+        "title": "Dependency caching reference - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching"
+      }
+    ],
+    "tags": [
+      "cache-version",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0015",
+    "category": "troubleshooting",
+    "subcategory": "queue",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "self-hosted と gpu の両ラベルを要求。オンラインの空きランナーは self-hosted のみ、gpu 付きはオフライン。なぜ待機する？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "クラウド機の準備中",
+        "explanation": "自動でホスト種別は変わらない"
+      },
+      {
+        "id": "b",
+        "text": "全条件を満たす稼働機がない",
+        "explanation": "ラベルはすべて一致する必要がある"
+      },
+      {
+        "id": "c",
+        "text": "先頭ラベルしか見ない",
+        "explanation": "後続も条件になる"
+      },
+      {
+        "id": "d",
+        "text": "空き機に自動転送中",
+        "explanation": "不一致の機器には送られない"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "全条件を満たす稼働機がない。ラベルはすべて一致する必要がある。",
+    "references": [
+      {
+        "title": "Self-hosted runners reference - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/runners/self-hosted-runners"
+      }
+    ],
+    "tags": [
+      "queue",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0016",
+    "category": "troubleshooting",
+    "subcategory": "queue-timeout",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "セルフホストの指定に一致するランナーが一台も復帰しない。待機が24時間を超えるとどうなる？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ジョブが失敗する",
+        "explanation": "キューの待機時間には上限がある"
+      },
+      {
+        "id": "b",
+        "text": "無期限に待つ",
+        "explanation": "24時間という制限がある"
+      },
+      {
+        "id": "c",
+        "text": "ホスト型へ移行",
+        "explanation": "指定の種類は維持される"
+      },
+      {
+        "id": "d",
+        "text": "ラベルが緩和される",
+        "explanation": "一致条件は変更されない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "ジョブが失敗する。キューの待機時間には上限がある。",
+    "references": [
+      {
+        "title": "Self-hosted runners reference - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/runners/self-hosted-runners"
+      }
+    ],
+    "tags": [
+      "queue-timeout",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0017",
+    "category": "troubleshooting",
+    "subcategory": "skip",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "直前のステップが通常の失敗となった。次の通知が main でもスキップされた理由は？",
+    "code": "if: github.ref == 'refs/heads/main'\nrun: echo notify",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "id": "a",
+        "text": "ref にブランチは入らない",
+        "explanation": "ブランチ push では完全な ref が入る"
+      },
+      {
+        "id": "b",
+        "text": "比較演算子が違う",
+        "explanation": "等価比較には == を使える"
+      },
+      {
+        "id": "c",
+        "text": "引用符が違う",
+        "explanation": "単一引用符の文字列は有効"
+      },
+      {
+        "id": "d",
+        "text": "暗黙の success() がある",
+        "explanation": "状態関数がない条件には成功判定が追加される"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "暗黙の success() がある。状態関数がない条件には成功判定が追加される。",
+    "references": [
+      {
+        "title": "Evaluate expressions in workflows and actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/expressions"
+      }
+    ],
+    "tags": [
+      "skip",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0018",
+    "category": "troubleshooting",
+    "subcategory": "expression",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "JSON 文字列 'false' を真偽値へ変換し continue-on-error に渡す関数は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "fromJSON",
+        "explanation": "JSON リテラルを対応する型へ戻す"
+      },
+      {
+        "id": "b",
+        "text": "toJSON",
+        "explanation": "JSON 表現へ変換する方向"
+      },
+      {
+        "id": "c",
+        "text": "format",
+        "explanation": "文字列を組み立てる"
+      },
+      {
+        "id": "d",
+        "text": "contains",
+        "explanation": "包含判定であり型変換ではない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "fromJSON。JSON リテラルを対応する型へ戻す。",
+    "references": [
+      {
+        "title": "Evaluate expressions in workflows and actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/expressions"
+      }
+    ],
+    "tags": [
+      "expression",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0019",
+    "category": "troubleshooting",
+    "subcategory": "alias",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "下記の test で MODE の値は？",
+    "code": "jobs:\n  build:\n    env: &common\n      MODE: ci\n  test:\n    env: *common",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "id": "a",
+        "text": "prod",
+        "explanation": "上書きはない"
+      },
+      {
+        "id": "b",
+        "text": "ci",
+        "explanation": "共通マップの内容が複製される"
+      },
+      {
+        "id": "c",
+        "text": "common",
+        "explanation": "アンカー名は値ではない"
+      },
+      {
+        "id": "d",
+        "text": "空文字",
+        "explanation": "別ジョブでもエイリアスは有効"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "ci。共通マップの内容が複製される。",
+    "references": [
+      {
+        "title": "Reusing workflow configurations - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "alias",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0020",
+    "category": "troubleshooting",
+    "subcategory": "matrix-job",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "並列テストの1件だけを起点に再実行する。gh run rerun --job に渡す値を確実に探す方法は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "matrix.os を渡す",
+        "explanation": "軸値は ID ではない"
+      },
+      {
+        "id": "b",
+        "text": "ブラウザのジョブ URL 末尾をコピー",
+        "explanation": "CLI の ID と異なる場合がある"
+      },
+      {
+        "id": "c",
+        "text": "gh run view の jobs の databaseId",
+        "explanation": "CLI が要求するジョブ ID を得る"
+      },
+      {
+        "id": "d",
+        "text": "run の番号を使う",
+        "explanation": "実行全体を指す"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "gh run view の jobs の databaseId。CLI が要求するジョブ ID を得る。",
+    "references": [
+      {
+        "title": "GitHub CLI | Take GitHub to the command line",
+        "url": "https://cli.github.com/manual/gh_run_rerun"
+      }
+    ],
+    "tags": [
+      "matrix-job",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0021",
+    "category": "troubleshooting",
+    "subcategory": "matrix-name",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "テスト失敗がどの軸かログ一覧で判別できない。jobs.test.name に組み込む式の参照先は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "github.actor と github.ref",
+        "explanation": "全組で同じになり得る"
+      },
+      {
+        "id": "b",
+        "text": "inputs.os と inputs.node",
+        "explanation": "手動入力と軸値は別"
+      },
+      {
+        "id": "c",
+        "text": "steps.os と steps.node",
+        "explanation": "手順の結果はまだない"
+      },
+      {
+        "id": "d",
+        "text": "matrix.os と matrix.node",
+        "explanation": "現在の組の値を区別できる"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "matrix.os と matrix.node。現在の組の値を区別できる。",
+    "references": [
+      {
+        "title": "Contexts reference - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      }
+    ],
+    "tags": [
+      "matrix-name",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0022",
+    "category": "troubleshooting",
+    "subcategory": "digest",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "actions/download-artifact@v8 で digest-mismatch: warn を指定した。SHA256が一致しない場合の通知は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "実行画面とジョブログの警告",
+        "explanation": "ダウンロード時にダイジェストを比較する"
+      },
+      {
+        "id": "b",
+        "text": "Issues の自動投稿",
+        "explanation": "Issue は起票しない"
+      },
+      {
+        "id": "c",
+        "text": "Secrets の一覧",
+        "explanation": "検証結果は格納しない"
+      },
+      {
+        "id": "d",
+        "text": "課金レポート",
+        "explanation": "整合性診断の場所ではない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "warn 指定では警告を表示します。v8の既定値は error なので、設定しない場合は処理が失敗します。",
+    "references": [
+      {
+        "title": "actions/download-artifact inputs",
+        "url": "https://github.com/actions/download-artifact"
+      }
+    ],
+    "tags": [
+      "digest",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0023",
+    "category": "troubleshooting",
+    "subcategory": "download",
+    "difficulty": "beginner",
+    "type": "multiple",
+    "question": "非公開リポジトリの実行画面から成果物を取得したい。必要条件を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "実行を起動した本人",
+        "explanation": "起動者限定ではない"
+      },
+      {
+        "id": "b",
+        "text": "GitHub にサインイン",
+        "explanation": "認証済み利用者が対象"
+      },
+      {
+        "id": "c",
+        "text": "リポジトリの読み取り権限",
+        "explanation": "成果物を閲覧するために必要"
+      },
+      {
+        "id": "d",
+        "text": "管理者権限",
+        "explanation": "読み取りで足りる"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "c"
+    ],
+    "explanation": "GitHub にサインイン。認証済み利用者が対象。リポジトリの読み取り権限。成果物を閲覧するために必要。",
+    "references": [
+      {
+        "title": "Downloading workflow artifacts - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts"
+      }
+    ],
+    "tags": [
+      "download",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0024",
+    "category": "troubleshooting",
+    "subcategory": "download-name",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "run 51 の report という成果物だけを取得する。gh run download 51 に追加する引数は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "--repo report",
+        "explanation": "対象リポジトリの指定"
+      },
+      {
+        "id": "b",
+        "text": "--help",
+        "explanation": "使用方法の表示"
+      },
+      {
+        "id": "c",
+        "text": "--name report",
+        "explanation": "名前で取得対象を選ぶ"
+      },
+      {
+        "id": "d",
+        "text": "--dir report",
+        "explanation": "展開先の指定"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "--name report。名前で取得対象を選ぶ。",
+    "references": [
+      {
+        "title": "GitHub CLI | Take GitHub to the command line",
+        "url": "https://cli.github.com/manual/gh_run_download"
+      }
+    ],
+    "tags": [
+      "download-name",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0025",
+    "category": "troubleshooting",
+    "subcategory": "redirect",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "REST で成果物のダウンロード先 Location を保存し、10分後にアクセスすると失敗した。成果物は保持中。原因は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ZIP は未対応",
+        "explanation": "指定できる形式は zip"
+      },
+      {
+        "id": "b",
+        "text": "成果物 ID が毎分変化",
+        "explanation": "ID と一時 URL は別"
+      },
+      {
+        "id": "c",
+        "text": "Location は削除用",
+        "explanation": "ダウンロード先を示すヘッダー"
+      },
+      {
+        "id": "d",
+        "text": "転送先 URL が失効",
+        "explanation": "1分で期限切れになるため API から再取得する"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "転送先 URL が失効。1分で期限切れになるため API から再取得する。",
+    "references": [
+      {
+        "title": "REST API endpoints for GitHub Actions artifacts - GitHub Docs",
+        "url": "https://docs.github.com/en/rest/actions/artifacts"
+      }
+    ],
+    "tags": [
+      "redirect",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0026",
+    "category": "troubleshooting",
+    "subcategory": "expiration",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "REST の成果物一覧で、有効期限が過ぎたかを真偽値で判定できるフィールドは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "expired",
+        "explanation": "期限切れの状態そのもの"
+      },
+      {
+        "id": "b",
+        "text": "expires_at",
+        "explanation": "期限の日時"
+      },
+      {
+        "id": "c",
+        "text": "created_at",
+        "explanation": "作成時刻"
+      },
+      {
+        "id": "d",
+        "text": "size_in_bytes",
+        "explanation": "容量"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "expired。期限切れの状態そのもの。",
+    "references": [
+      {
+        "title": "REST API endpoints for GitHub Actions artifacts - GitHub Docs",
+        "url": "https://docs.github.com/en/rest/actions/artifacts"
+      }
+    ],
+    "tags": [
+      "expiration",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0027",
+    "category": "troubleshooting",
+    "subcategory": "visibility",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "組織の private な .github に置いたワークフローテンプレートが公開リポジトリから見えない。利用対象は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "すべて",
+        "explanation": "可視性の制約がある"
+      },
+      {
+        "id": "b",
+        "text": "private のみ",
+        "explanation": "提供元が private なら対象も private に限る"
+      },
+      {
+        "id": "c",
+        "text": "public のみ",
+        "explanation": "公開先には表示されない"
+      },
+      {
+        "id": "d",
+        "text": "internal のみ",
+        "explanation": "internal は対象外"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "private のみ。提供元が private なら対象も private に限る。",
+    "references": [
+      {
+        "title": "Reusing workflow configurations - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "visibility",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0028",
+    "category": "troubleshooting",
+    "subcategory": "placeholder",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "テンプレートの branches に $default-branch を設定。既定が trunk のリポジトリで作成すると？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "起動ごとに再解決",
+        "explanation": "生成時に置換される"
+      },
+      {
+        "id": "b",
+        "text": "作業ブランチに置換",
+        "explanation": "既定の名前を使用"
+      },
+      {
+        "id": "c",
+        "text": "trunk に置換",
+        "explanation": "作成時に対象の既定名が埋め込まれる"
+      },
+      {
+        "id": "d",
+        "text": "必ず main",
+        "explanation": "名前は固定されない"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "trunk に置換。作成時に対象の既定名が埋め込まれる。",
+    "references": [
+      {
+        "title": "Reusing workflow configurations - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "placeholder",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0029",
+    "category": "troubleshooting",
+    "subcategory": "metadata",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "テンプレート ci.yml の表示名や説明が設定できていない。対応するメタデータのファイル名は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ci.yml.properties.json",
+        "explanation": "yml は含めない"
+      },
+      {
+        "id": "b",
+        "text": "ci.action.yml",
+        "explanation": "アクションの定義とは異なる"
+      },
+      {
+        "id": "c",
+        "text": "properties.ci.json",
+        "explanation": "名前の順序が逆"
+      },
+      {
+        "id": "d",
+        "text": "ci.properties.json",
+        "explanation": "拡張子を除いた名前を合わせる"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "ci.properties.json。拡張子を除いた名前を合わせる。",
+    "references": [
+      {
+        "title": "Creating workflow templates for your organization - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/create-workflow-templates"
+      }
+    ],
+    "tags": [
+      "metadata",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0030",
+    "category": "troubleshooting",
+    "subcategory": "reusable-ref",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "再利用先をブランチ指定した後、そのブランチが更新された。最新参照と初回の再現を使い分ける説明を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "全ジョブの再実行では指定参照を解決",
+        "explanation": "更新が反映され得る"
+      },
+      {
+        "id": "b",
+        "text": "失敗分のみなら初回の SHA を使う",
+        "explanation": "同じ版で再試行できる"
+      },
+      {
+        "id": "c",
+        "text": "単一ジョブなら常に最新版",
+        "explanation": "初回の SHA が使われる"
+      },
+      {
+        "id": "d",
+        "text": "全ジョブなら初回 SHA に固定",
+        "explanation": "指定参照に基づいて実行される"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "全ジョブの再実行では指定参照を解決。更新が反映され得る。失敗分のみなら初回の SHA を使う。同じ版で再試行できる。",
+    "references": [
+      {
+        "title": "Reusing workflow configurations - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "reusable-ref",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0031",
+    "category": "troubleshooting",
+    "subcategory": "access",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "公開リポジトリが組織の private な再利用ワークフローを直接呼び出せない。設定変更だけで許可できる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "正しい",
+        "explanation": "非公開側の許可だけでは可視性の制約を越えられない"
+      },
+      {
+        "id": "b",
+        "text": "誤り",
+        "explanation": "公開の呼び出し元が使えるのは公開の再利用先のみ"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "誤り。公開の呼び出し元が使えるのは公開の再利用先のみ。",
+    "references": [
+      {
+        "title": "Reusing workflow configurations - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "access",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0032",
+    "category": "troubleshooting",
+    "subcategory": "version",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "再利用先に同名のブランチとリリースタグ v2 があり、想定したブランチ修正が反映されない。@v2 の解決先は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "更新の新しい方",
+        "explanation": "更新順で決めない"
+      },
+      {
+        "id": "b",
+        "text": "既定ブランチ",
+        "explanation": "明示した ref を使う"
+      },
+      {
+        "id": "c",
+        "text": "リリースタグ",
+        "explanation": "同名のブランチより優先される"
+      },
+      {
+        "id": "d",
+        "text": "ブランチ",
+        "explanation": "タグが優先される"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "リリースタグ。同名のブランチより優先される。",
+    "references": [
+      {
+        "title": "Reuse workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows"
+      }
+    ],
+    "tags": [
+      "version",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0033",
+    "category": "troubleshooting",
+    "subcategory": "location",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "再利用ワークフローが見つからない。参照先リポジトリ内で定義を置けるパスは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": ".github/workflows/team/test.yml",
+        "explanation": "下位ディレクトリは非対応"
+      },
+      {
+        "id": "b",
+        "text": "workflow-templates/test.yml",
+        "explanation": "テンプレート用"
+      },
+      {
+        "id": "c",
+        "text": ".github/actions/test.yml",
+        "explanation": "ワークフロー探索先ではない"
+      },
+      {
+        "id": "d",
+        "text": ".github/workflows/test.yml",
+        "explanation": "ワークフロー用ディレクトリの直下"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": ".github/workflows/test.yml。ワークフロー用ディレクトリの直下。",
+    "references": [
+      {
+        "title": "Reuse workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows"
+      }
+    ],
+    "tags": [
+      "location",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0034",
+    "category": "troubleshooting",
+    "subcategory": "json",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "シェルから実行結果を機械処理したい。gh run view で conclusion のみ JSON として返す指定は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "--json conclusion",
+        "explanation": "取得フィールドを指定する"
+      },
+      {
+        "id": "b",
+        "text": "--log conclusion",
+        "explanation": "ログの表示用"
+      },
+      {
+        "id": "c",
+        "text": "--web conclusion",
+        "explanation": "画面を開く指定"
+      },
+      {
+        "id": "d",
+        "text": "--verbose conclusion",
+        "explanation": "詳細表示用"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "--json conclusion。取得フィールドを指定する。",
+    "references": [
+      {
+        "title": "GitHub CLI | Take GitHub to the command line",
+        "url": "https://cli.github.com/manual/gh_run_view"
+      }
+    ],
+    "tags": [
+      "json",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0035",
+    "category": "troubleshooting",
+    "subcategory": "history",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "リポジトリの実行一覧 API で特定のユーザーが起動した push に絞りたい。使うパラメーターを2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "status",
+        "explanation": "状態や結果の条件"
+      },
+      {
+        "id": "b",
+        "text": "actor",
+        "explanation": "起動者で絞る"
+      },
+      {
+        "id": "c",
+        "text": "event",
+        "explanation": "イベント名を指定する"
+      },
+      {
+        "id": "d",
+        "text": "branch",
+        "explanation": "参照名を制限する"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "c"
+    ],
+    "explanation": "actor。起動者で絞る。event。イベント名を指定する。",
+    "references": [
+      {
+        "title": "REST API endpoints for workflow runs - GitHub Docs",
+        "url": "https://docs.github.com/en/rest/actions/workflow-runs"
+      }
+    ],
+    "tags": [
+      "history",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0036",
+    "category": "troubleshooting",
+    "subcategory": "failure",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "失敗時限定の後処理が、キャンセルだけでも起動した。!success() の代わりに使う関数は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "cancelled()",
+        "explanation": "キャンセル時を対象とする"
+      },
+      {
+        "id": "b",
+        "text": "success()",
+        "explanation": "通常成功時の条件"
+      },
+      {
+        "id": "c",
+        "text": "failure()",
+        "explanation": "先行ステップの失敗を検出する"
+      },
+      {
+        "id": "d",
+        "text": "always()",
+        "explanation": "成功時も動く"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "failure()。先行ステップの失敗を検出する。",
+    "references": [
+      {
+        "title": "Evaluate expressions in workflows and actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/expressions"
+      }
+    ],
+    "tags": [
+      "failure",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  }
+]

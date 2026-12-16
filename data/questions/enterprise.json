@@ -1,0 +1,2385 @@
+[
+  {
+    "id": "GH200-EN-0001",
+    "category": "enterprise",
+    "subcategory": "Runner Labels",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "次の指定で実行候補になる通常の自己ホスト型ランナーはどれか。",
+    "code": "runs-on: [self-hosted, linux, gpu]",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "id": "a",
+        "text": "self-hosted, linux, gpu, x64",
+        "explanation": "配列は全ラベルの一致を求め、追加ラベルは許容する。"
+      },
+      {
+        "id": "b",
+        "text": "self-hosted, linux, x64",
+        "explanation": "gpu が欠ける。"
+      },
+      {
+        "id": "c",
+        "text": "self-hosted, windows, gpu",
+        "explanation": "linux に一致しない。"
+      },
+      {
+        "id": "d",
+        "text": "linux, gpu",
+        "explanation": "self-hosted も明示的に要求されている。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "配列は全ラベルの一致を求め、追加ラベルは許容する。",
+    "references": [
+      {
+        "title": "Using self-hosted runners in a workflow",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/use-in-a-workflow"
+      }
+    ],
+    "tags": [
+      "Runner Labels",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0002",
+    "category": "enterprise",
+    "subcategory": "Runner Groups",
+    "difficulty": "advanced",
+    "type": "multiple",
+    "question": "組織で次のジョブが待機中だ。割り当てに必要な条件を2つ選べ。",
+    "code": "runs-on:\n  group: build\n  labels: fast",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "id": "b",
+        "text": "fast ラベルの保有",
+        "explanation": "グループとラベルは両方を満たす必要がある。"
+      },
+      {
+        "id": "c",
+        "text": "build ラベルの保有",
+        "explanation": "グループ名はラベルではない。"
+      },
+      {
+        "id": "d",
+        "text": "fast グループへの所属",
+        "explanation": "fast は labels の値だ。"
+      },
+      {
+        "id": "a",
+        "text": "build グループへの所属",
+        "explanation": "グループ指定で候補集合が限定される。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "グループ指定で候補集合が限定される。グループとラベルは両方を満たす必要がある。",
+    "references": [
+      {
+        "title": "Using self-hosted runners in a workflow",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/use-in-a-workflow"
+      }
+    ],
+    "tags": [
+      "Runner Groups",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0003",
+    "category": "enterprise",
+    "subcategory": "アクセス制御",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "GitHub Enterprise Cloud 組織で社内ネットワークに届くランナーを指定リポジトリにだけ許可したい。どこで境界を設定するか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "ジョブの permissions",
+        "explanation": "トークンの権限だけが変わる。"
+      },
+      {
+        "id": "d",
+        "text": "ブランチ保護",
+        "explanation": "リポジトリ単位の実行先制限にはならない。"
+      },
+      {
+        "id": "a",
+        "text": "ランナーグループの利用ポリシー",
+        "explanation": "グループごとに利用可能なリポジトリを選べる。"
+      },
+      {
+        "id": "b",
+        "text": "独自のランナーラベル",
+        "explanation": "名前を知る利用者を排除できない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "グループごとに利用可能なリポジトリを選べる。",
+    "references": [
+      {
+        "title": "Managing access to self-hosted runners using groups",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/manage-access"
+      }
+    ],
+    "tags": [
+      "アクセス制御",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0004",
+    "category": "enterprise",
+    "subcategory": "Runner 接続",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "社内の自己ホスト型ランナーがオフラインだ。GitHub.com と通信する基本要件として確認する方向とポートはどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "内向き SSH 22",
+        "explanation": "SSH ログインでジョブを配送しない。"
+      },
+      {
+        "id": "a",
+        "text": "外向き HTTPS 443",
+        "explanation": "ランナー側から必要なサービスへ接続する。"
+      },
+      {
+        "id": "b",
+        "text": "内向き HTTPS 443",
+        "explanation": "GitHub がランナーの Web サーバーへ接続する方式ではない。"
+      },
+      {
+        "id": "c",
+        "text": "外向き SSH 22 のみ",
+        "explanation": "Git 操作ができてもランナー通信には足りない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "ランナー側から必要なサービスへ接続する。",
+    "references": [
+      {
+        "title": "Self-hosted runners reference",
+        "url": "https://docs.github.com/en/actions/reference/runners/self-hosted-runners"
+      }
+    ],
+    "tags": [
+      "Runner 接続",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0005",
+    "category": "enterprise",
+    "subcategory": "ジョブ待機",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "GitHub が自己ホスト型ランナーにジョブを割り当てたが、60秒以内に受け取られなかった。通常の次の処理は何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "再度キューに入れる",
+        "explanation": "別の適格なランナーが受け取れるようにする。"
+      },
+      {
+        "id": "b",
+        "text": "直ちに実行失敗にする",
+        "explanation": "受領待ちとキュー全体の期限は異なる。"
+      },
+      {
+        "id": "c",
+        "text": "ホスト型へ切り替える",
+        "explanation": "runs-on の条件は緩和されない。"
+      },
+      {
+        "id": "d",
+        "text": "同じマシンに固定する",
+        "explanation": "別の候補への割り当てが可能だ。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "別の適格なランナーが受け取れるようにする。",
+    "references": [
+      {
+        "title": "Self-hosted runners reference",
+        "url": "https://docs.github.com/en/actions/reference/runners/self-hosted-runners"
+      }
+    ],
+    "tags": [
+      "ジョブ待機",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0006",
+    "category": "enterprise",
+    "subcategory": "Ephemeral Runner",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "ジョブ間の状態共有を避けるため、1ジョブで登録が解除される構成にしたい。登録時の指定はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "--disableupdate",
+        "explanation": "自動更新の制御用だ。"
+      },
+      {
+        "id": "c",
+        "text": "--no-default-labels",
+        "explanation": "既定ラベルを外すだけだ。"
+      },
+      {
+        "id": "d",
+        "text": "--unattended",
+        "explanation": "対話を省く設定だ。"
+      },
+      {
+        "id": "a",
+        "text": "--ephemeral",
+        "explanation": "単一ジョブ処理後に登録解除される。ホストの破棄は別途自動化する。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "単一ジョブ処理後に登録解除される。ホストの破棄は別途自動化する。",
+    "references": [
+      {
+        "title": "Self-hosted runners reference",
+        "url": "https://docs.github.com/en/actions/reference/runners/self-hosted-runners"
+      }
+    ],
+    "tags": [
+      "Ephemeral Runner",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0007",
+    "category": "enterprise",
+    "subcategory": "ログ運用",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "短命なランナーの破棄後にもランナー自体の障害を調べたい。最も適切なログ運用はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "ジョブ要約だけを保存する",
+        "explanation": "ランナーの内部ログは含まれない。"
+      },
+      {
+        "id": "d",
+        "text": "次のジョブで回収する",
+        "explanation": "短命なランナーは再利用しない。"
+      },
+      {
+        "id": "a",
+        "text": "稼働中に診断ログを外部保管する",
+        "explanation": "ランナー消滅後にもアプリケーションログを調査できる。"
+      },
+      {
+        "id": "b",
+        "text": "ローカルの保存期間を延ばす",
+        "explanation": "ホスト破棄に耐えない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "ランナー消滅後にもアプリケーションログを調査できる。",
+    "references": [
+      {
+        "title": "Self-hosted runners reference",
+        "url": "https://docs.github.com/en/actions/reference/runners/self-hosted-runners"
+      }
+    ],
+    "tags": [
+      "ログ運用",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0008",
+    "category": "enterprise",
+    "subcategory": "自動スケール",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "自作のスケーラーでジョブごとの queued、in_progress、completed を監視したい。購読する Webhook はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "repository_dispatch",
+        "explanation": "独自イベントの配送用だ。"
+      },
+      {
+        "id": "a",
+        "text": "workflow_job",
+        "explanation": "ジョブ単位の状態遷移が届く。"
+      },
+      {
+        "id": "b",
+        "text": "workflow_run",
+        "explanation": "実行全体が対象だ。"
+      },
+      {
+        "id": "c",
+        "text": "push",
+        "explanation": "手動起動などを検知できない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "ジョブ単位の状態遷移が届く。",
+    "references": [
+      {
+        "title": "Self-hosted runners reference",
+        "url": "https://docs.github.com/en/actions/reference/runners/self-hosted-runners"
+      }
+    ],
+    "tags": [
+      "自動スケール",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0009",
+    "category": "enterprise",
+    "subcategory": "ARC",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "既存の Kubernetes 基盤で需要に応じて自己ホスト型ランナーの Pod 数を調整したい。GitHub の専用オペレーターは何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Actions Runner Controller",
+        "explanation": "ARC はランナースケールセットを管理する。"
+      },
+      {
+        "id": "b",
+        "text": "GitHub CLI",
+        "explanation": "コマンド操作のクライアントだ。"
+      },
+      {
+        "id": "c",
+        "text": "Actions Toolkit",
+        "explanation": "アクション開発用ライブラリだ。"
+      },
+      {
+        "id": "d",
+        "text": "GitHub-hosted larger runners",
+        "explanation": "GitHub 管理の実行環境だ。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "ARC はランナースケールセットを管理する。",
+    "references": [
+      {
+        "title": "Actions Runner Controller",
+        "url": "https://docs.github.com/en/actions/concepts/runners/actions-runner-controller"
+      }
+    ],
+    "tags": [
+      "ARC",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0010",
+    "category": "enterprise",
+    "subcategory": "Larger Runner",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Enterprise Cloud で GitHub 管理の Linux 実行環境を使い、接続元を固定 IP 範囲で許可したい。適した構成はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "標準 ubuntu-latest のバージョン固定",
+        "explanation": "OS の固定では IP は固定されない。"
+      },
+      {
+        "id": "c",
+        "text": "標準ランナーでジョブコンテナを使う",
+        "explanation": "外向き IP 範囲は指定できない。"
+      },
+      {
+        "id": "d",
+        "text": "社内 VM の自己ホスト型ランナー",
+        "explanation": "GitHub 管理という要件から外れる。"
+      },
+      {
+        "id": "a",
+        "text": "固定 IP 設定付き larger runner",
+        "explanation": "対応する大規模ランナーでは静的アドレス範囲を割り当てられる。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "対応する大規模ランナーでは静的アドレス範囲を割り当てられる。",
+    "references": [
+      {
+        "title": "Larger runners",
+        "url": "https://docs.github.com/en/actions/concepts/runners/larger-runners"
+      }
+    ],
+    "tags": [
+      "Larger Runner",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0011",
+    "category": "enterprise",
+    "subcategory": "課金",
+    "difficulty": "beginner",
+    "type": "boolean",
+    "question": "公開リポジトリなら GitHub ホスト型の larger runner も標準ランナー同様に実行時間が無料になる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "誤り",
+        "explanation": "公開リポジトリでも larger runner は課金対象だ。"
+      },
+      {
+        "id": "b",
+        "text": "正しい",
+        "explanation": "標準ランナー向けの無料条件を拡大解釈している。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "公開リポジトリでも larger runner は課金対象だ。",
+    "references": [
+      {
+        "title": "GitHub Actions billing",
+        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+      }
+    ],
+    "tags": [
+      "課金",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0012",
+    "category": "enterprise",
+    "subcategory": "Required Reviewers",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "公開リポジトリの本番環境に3人の必須レビュー担当者を登録した。他の保護条件は満たしている。通常の承認に最低何人必要か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "0人",
+        "explanation": "通常経路ではレビューが必要だ。"
+      },
+      {
+        "id": "a",
+        "text": "1人",
+        "explanation": "登録した候補のうち1人の承認で進む。"
+      },
+      {
+        "id": "b",
+        "text": "2人",
+        "explanation": "過半数方式ではない。"
+      },
+      {
+        "id": "c",
+        "text": "3人",
+        "explanation": "全員一致を求めない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "登録した候補のうち1人の承認で進む。",
+    "references": [
+      {
+        "title": "Deployments and environments",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments"
+      }
+    ],
+    "tags": [
+      "Required Reviewers",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0013",
+    "category": "enterprise",
+    "subcategory": "自己承認",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "公開リポジトリでデプロイを開始した担当者が必須レビュー担当者でもある。本人による承認を禁止する環境設定はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Prevent self-review",
+        "explanation": "開始した人の自己承認を禁止する。"
+      },
+      {
+        "id": "b",
+        "text": "Wait timer",
+        "explanation": "経過時間だけを制御する。"
+      },
+      {
+        "id": "c",
+        "text": "Deployment branches",
+        "explanation": "対象の ref を制御する。"
+      },
+      {
+        "id": "d",
+        "text": "管理者のバイパス禁止",
+        "explanation": "保護ルールの迂回と自己承認は別の操作だ。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "開始した人の自己承認を禁止する。",
+    "references": [
+      {
+        "title": "Deployments and environments",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments"
+      }
+    ],
+    "tags": [
+      "自己承認",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0014",
+    "category": "enterprise",
+    "subcategory": "Wait timer",
+    "difficulty": "beginner",
+    "type": "boolean",
+    "question": "公開リポジトリで Environment の wait timer による30分の待機は課金対象の実行時間に含まれる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "正しい",
+        "explanation": "ランナー上で sleep を実行する場合と異なる。"
+      },
+      {
+        "id": "a",
+        "text": "誤り",
+        "explanation": "環境の待機タイマーで経過した時間は課金されない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "環境の待機タイマーで経過した時間は課金されない。",
+    "references": [
+      {
+        "title": "Deployments and environments",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments"
+      }
+    ],
+    "tags": [
+      "Wait timer",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0015",
+    "category": "enterprise",
+    "subcategory": "Deployment rules",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "Environment のデプロイ可能なブランチやタグの規則は、実行のどの値に対して照合されるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "GITHUB_SHA",
+        "explanation": "コミットの識別子だ。"
+      },
+      {
+        "id": "d",
+        "text": "GITHUB_ACTOR",
+        "explanation": "実行者の識別子だ。"
+      },
+      {
+        "id": "a",
+        "text": "GITHUB_REF",
+        "explanation": "イベントに応じて設定される完全な ref が照合対象だ。"
+      },
+      {
+        "id": "b",
+        "text": "GITHUB_HEAD_REF",
+        "explanation": "PR 元ブランチ専用で常に存在するわけではない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "イベントに応じて設定される完全な ref が照合対象だ。",
+    "references": [
+      {
+        "title": "Deployments and environments",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments"
+      }
+    ],
+    "tags": [
+      "Deployment rules",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0016",
+    "category": "enterprise",
+    "subcategory": "環境保護",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "公開リポジトリで本番鍵を承認まで利用不可にし、管理者による強制デプロイも防ぐ。必要な設定を2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "待機時間を最大にする",
+        "explanation": "承認も迂回禁止も保証しない。"
+      },
+      {
+        "id": "a",
+        "text": "本番環境に鍵と必須レビューを設定",
+        "explanation": "環境を参照するジョブで承認後に鍵が利用可能になる。"
+      },
+      {
+        "id": "b",
+        "text": "管理者の保護ルール迂回を禁止",
+        "explanation": "既定では管理者が保護を迂回できる。"
+      },
+      {
+        "id": "c",
+        "text": "鍵をリポジトリ Secret に移動",
+        "explanation": "環境保護の対象外になる。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "環境を参照するジョブで承認後に鍵が利用可能になる。既定では管理者が保護を迂回できる。",
+    "references": [
+      {
+        "title": "Deployments and environments",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments"
+      }
+    ],
+    "tags": [
+      "環境保護",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0017",
+    "category": "enterprise",
+    "subcategory": "Secrets 優先順位",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "組織・リポジトリ・本番環境に同名の鍵がある。本番環境を参照する承認済みジョブではどの値が優先されるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "本番環境の値",
+        "explanation": "より狭いスコープの Secret が優先される。"
+      },
+      {
+        "id": "b",
+        "text": "組織の値",
+        "explanation": "最も広いスコープだ。"
+      },
+      {
+        "id": "c",
+        "text": "リポジトリの値",
+        "explanation": "環境に同名の値がある。"
+      },
+      {
+        "id": "d",
+        "text": "最後に更新した値",
+        "explanation": "更新日時で優先順位は決まらない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "より狭いスコープの Secret が優先される。",
+    "references": [
+      {
+        "title": "Secrets reference",
+        "url": "https://docs.github.com/en/actions/reference/security/secrets"
+      }
+    ],
+    "tags": [
+      "Secrets 優先順位",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0018",
+    "category": "enterprise",
+    "subcategory": "鍵の更新",
+    "difficulty": "exam",
+    "type": "single",
+    "question": "リポジトリ鍵 A と環境鍵 B を、実行のキュー投入後かつ環境ジョブ開始前に更新した。再実行なしでそのジョブが読む組合せはどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "新 A と新 B",
+        "explanation": "A はすでに読み込まれている。"
+      },
+      {
+        "id": "c",
+        "text": "旧 A と旧 B",
+        "explanation": "B の読込時点はまだ来ていなかった。"
+      },
+      {
+        "id": "d",
+        "text": "新 A と旧 B",
+        "explanation": "両方の読込タイミングが逆だ。"
+      },
+      {
+        "id": "a",
+        "text": "旧 A と新 B",
+        "explanation": "リポジトリ鍵はキュー投入時、環境鍵は参照ジョブ開始時に読み込む。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "リポジトリ鍵はキュー投入時、環境鍵は参照ジョブ開始時に読み込む。",
+    "references": [
+      {
+        "title": "Secrets reference",
+        "url": "https://docs.github.com/en/actions/reference/security/secrets"
+      }
+    ],
+    "tags": [
+      "鍵の更新",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0019",
+    "category": "enterprise",
+    "subcategory": "Organization Secrets",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "Enterprise Cloud でリポジトリに組織 Secret を110件許可した。参照できる100件を決める基準は何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "作成日時が古い順",
+        "explanation": "登録順には依存しない。"
+      },
+      {
+        "id": "d",
+        "text": "YAML での参照順",
+        "explanation": "参照の順序では枠を選べない。"
+      },
+      {
+        "id": "a",
+        "text": "名前のアルファベット順で先頭",
+        "explanation": "組織 Secret は許可済みのうち名前順の先頭100件が利用できる。"
+      },
+      {
+        "id": "b",
+        "text": "更新日時が新しい順",
+        "explanation": "ローテーション日時は無関係だ。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "組織 Secret は許可済みのうち名前順の先頭100件が利用できる。",
+    "references": [
+      {
+        "title": "Secrets reference",
+        "url": "https://docs.github.com/en/actions/reference/security/secrets"
+      }
+    ],
+    "tags": [
+      "Organization Secrets",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0020",
+    "category": "enterprise",
+    "subcategory": "Configuration Variables",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "別リポジトリの再利用可能ワークフローで vars.REGION を参照する。両リポジトリに異なるリポジトリ変数 REGION がある。どの値になるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "重複エラー",
+        "explanation": "両方の変数を合成しない。"
+      },
+      {
+        "id": "a",
+        "text": "呼び出し元の値",
+        "explanation": "再利用時には呼び出し元リポジトリの変数が使われる。"
+      },
+      {
+        "id": "b",
+        "text": "呼び出し先の値",
+        "explanation": "定義ファイルの所在で変数は切り替わらない。"
+      },
+      {
+        "id": "c",
+        "text": "空文字列",
+        "explanation": "呼び出し元に定義がある。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "再利用時には呼び出し元リポジトリの変数が使われる。",
+    "references": [
+      {
+        "title": "Variables reference",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/variables"
+      }
+    ],
+    "tags": [
+      "Configuration Variables",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0021",
+    "category": "enterprise",
+    "subcategory": "Artifact 保持",
+    "difficulty": "beginner",
+    "type": "boolean",
+    "question": "実行履歴を削除しても、その実行に紐づく Artifact は元の保持期限まで残る。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "誤り",
+        "explanation": "実行を削除すると関連する Artifact も削除される。"
+      },
+      {
+        "id": "b",
+        "text": "正しい",
+        "explanation": "保持期限は手動削除を防ぐ保証ではない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "実行を削除すると関連する Artifact も削除される。",
+    "references": [
+      {
+        "title": "Removing workflow artifacts",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/remove-workflow-artifacts"
+      }
+    ],
+    "tags": [
+      "Artifact 保持",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0022",
+    "category": "enterprise",
+    "subcategory": "Artifact API",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "監査用に Artifact の削除予定日時を API から取得する。どのフィールドを確認するか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "created_at",
+        "explanation": "生成日時だ。"
+      },
+      {
+        "id": "c",
+        "text": "updated_at",
+        "explanation": "最終更新日時だ。"
+      },
+      {
+        "id": "d",
+        "text": "expired",
+        "explanation": "失効済みかを示す真偽値だ。"
+      },
+      {
+        "id": "a",
+        "text": "expires_at",
+        "explanation": "その Artifact の失効予定時刻を示す。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "その Artifact の失効予定時刻を示す。",
+    "references": [
+      {
+        "title": "Removing workflow artifacts",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/remove-workflow-artifacts"
+      }
+    ],
+    "tags": [
+      "Artifact API",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0023",
+    "category": "enterprise",
+    "subcategory": "ストレージ管理",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "同じ実行で作る2種類のレポートのうち、片方だけ保持期間を短くしたい。最も狭い設定単位はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "組織の保持設定",
+        "explanation": "複数リポジトリに及び得る。"
+      },
+      {
+        "id": "d",
+        "text": "実行そのものの削除",
+        "explanation": "両レポートを失う。"
+      },
+      {
+        "id": "a",
+        "text": "upload-artifact の個別保持設定",
+        "explanation": "上限内で成果物ごとに保持期間を設定できる。"
+      },
+      {
+        "id": "b",
+        "text": "リポジトリの既定値",
+        "explanation": "他の成果物にも影響する。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "上限内で成果物ごとに保持期間を設定できる。",
+    "references": [
+      {
+        "title": "Removing workflow artifacts",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/remove-workflow-artifacts"
+      }
+    ],
+    "tags": [
+      "ストレージ管理",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0024",
+    "category": "enterprise",
+    "subcategory": "組織ポリシー",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "REST で組織の Actions 許可ポリシーを監査する。許可リスト方式を示す allowed_actions の値はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "enabled_repositories",
+        "explanation": "利用可能リポジトリを指定する別フィールドだ。"
+      },
+      {
+        "id": "a",
+        "text": "selected",
+        "explanation": "指定したアクションや再利用可能ワークフローを許可するモードだ。"
+      },
+      {
+        "id": "b",
+        "text": "all",
+        "explanation": "全面的に許可する。"
+      },
+      {
+        "id": "c",
+        "text": "local_only",
+        "explanation": "組織内に限定する。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "指定したアクションや再利用可能ワークフローを許可するモードだ。",
+    "references": [
+      {
+        "title": "REST API endpoints for GitHub Actions permissions",
+        "url": "https://docs.github.com/en/rest/actions/permissions"
+      }
+    ],
+    "tags": [
+      "組織ポリシー",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0025",
+    "category": "enterprise",
+    "subcategory": "SHA ポリシー",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "組織の Actions 権限 API でアクションの完全長コミット SHA 固定を必須にする指定はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "sha_pinning_required=true",
+        "explanation": "完全な SHA での参照を要求する専用の真偽値だ。"
+      },
+      {
+        "id": "b",
+        "text": "allowed_actions=selected",
+        "explanation": "許可先の選別を行う。"
+      },
+      {
+        "id": "c",
+        "text": "enabled_repositories=selected",
+        "explanation": "利用リポジトリを選別する。"
+      },
+      {
+        "id": "d",
+        "text": "allowed_actions=local_only",
+        "explanation": "組織内に限定しても固定は保証されない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "完全な SHA での参照を要求する専用の真偽値だ。",
+    "references": [
+      {
+        "title": "REST API endpoints for GitHub Actions permissions",
+        "url": "https://docs.github.com/en/rest/actions/permissions"
+      }
+    ],
+    "tags": [
+      "SHA ポリシー",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0026",
+    "category": "enterprise",
+    "subcategory": "Enterprise Policies",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "組織所有者でも Actions の制限を変更できない。最初に確認すべき上位設定は何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "個別ジョブの permissions",
+        "explanation": "組織設定の編集権限とは別だ。"
+      },
+      {
+        "id": "c",
+        "text": "リポジトリの既定ブランチ",
+        "explanation": "上位ポリシーを決めない。"
+      },
+      {
+        "id": "d",
+        "text": "環境の必須レビュー",
+        "explanation": "デプロイの承認用だ。"
+      },
+      {
+        "id": "a",
+        "text": "Enterprise の強制ポリシー",
+        "explanation": "上位で固定された項目は組織で緩和できない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "上位で固定された項目は組織で緩和できない。",
+    "references": [
+      {
+        "title": "Disabling or limiting GitHub Actions for your organization",
+        "url": "https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization"
+      }
+    ],
+    "tags": [
+      "Enterprise Policies",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0027",
+    "category": "enterprise",
+    "subcategory": "許可リスト",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "組織の指定パターンで acme の全アクションから acme/old のみ除外したい。正しい記法はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "!acme/*, acme/old",
+        "explanation": "除外対象が広すぎる。"
+      },
+      {
+        "id": "d",
+        "text": "acme/*, -acme/old",
+        "explanation": "除外記号はハイフンではない。"
+      },
+      {
+        "id": "a",
+        "text": "acme/*, !acme/old",
+        "explanation": "ワイルドカードで許可し、感嘆符で例外を拒否する。"
+      },
+      {
+        "id": "b",
+        "text": "acme/*, acme/old",
+        "explanation": "両方とも許可になる。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "ワイルドカードで許可し、感嘆符で例外を拒否する。",
+    "references": [
+      {
+        "title": "Disabling or limiting GitHub Actions for your organization",
+        "url": "https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization"
+      }
+    ],
+    "tags": [
+      "許可リスト",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0028",
+    "category": "enterprise",
+    "subcategory": "再利用許可",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "再利用ワークフローをファイルとタグまで限定して組織の許可パターンに書く。適切な指定はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "acme/ci/.github/workflows/*",
+        "explanation": "ファイルとタグが限定されない。"
+      },
+      {
+        "id": "a",
+        "text": "acme/ci/.github/workflows/test.yml@v2",
+        "explanation": "所有者からファイルへのパスと参照を含める。"
+      },
+      {
+        "id": "b",
+        "text": "acme/ci@v2",
+        "explanation": "ファイルを指定していない。"
+      },
+      {
+        "id": "c",
+        "text": "acme/ci/test.yml@v2",
+        "explanation": "配置ディレクトリが欠けている。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "所有者からファイルへのパスと参照を含める。",
+    "references": [
+      {
+        "title": "Disabling or limiting GitHub Actions for your organization",
+        "url": "https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization"
+      }
+    ],
+    "tags": [
+      "再利用許可",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0029",
+    "category": "enterprise",
+    "subcategory": "固定ポリシー",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "組織で完全長 SHA 固定を必須化した。他の利用制限がないとき、このルールだけでタグ参照を拒否されるものを2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "GitHub 製の外部アクション",
+        "explanation": "GitHub 製にも固定要件が及ぶ。"
+      },
+      {
+        "id": "b",
+        "text": "組織の別リポジトリのアクション",
+        "explanation": "内部制作でも免除されない。"
+      },
+      {
+        "id": "c",
+        "text": "組織内の再利用ワークフロー",
+        "explanation": "再利用ワークフローはタグ指定可能だ。"
+      },
+      {
+        "id": "d",
+        "text": "外部の再利用ワークフロー",
+        "explanation": "固定必須の対象はアクションだ。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "GitHub 製にも固定要件が及ぶ。内部制作でも免除されない。",
+    "references": [
+      {
+        "title": "Disabling or limiting GitHub Actions for your organization",
+        "url": "https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization"
+      }
+    ],
+    "tags": [
+      "固定ポリシー",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0030",
+    "category": "enterprise",
+    "subcategory": "Workflow permissions",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "GITHUB_TOKEN で PR を作成する自動化が、必要な書込権限を設定しても失敗する。組織で確認する専用スイッチはどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "外部 PR の実行承認",
+        "explanation": "投稿者のワークフロー起動を扱う。"
+      },
+      {
+        "id": "c",
+        "text": "管理者の環境バイパス",
+        "explanation": "デプロイ保護の設定だ。"
+      },
+      {
+        "id": "d",
+        "text": "コード所有者の承認",
+        "explanation": "マージ条件に関係する。"
+      },
+      {
+        "id": "a",
+        "text": "Actions による PR 作成と承認",
+        "explanation": "この機能は個別に制限できる。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "この機能は個別に制限できる。",
+    "references": [
+      {
+        "title": "Disabling or limiting GitHub Actions for your organization",
+        "url": "https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization"
+      }
+    ],
+    "tags": [
+      "Workflow permissions",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0031",
+    "category": "enterprise",
+    "subcategory": "非公開共有",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "非公開アクションを別リポジトリに共有した。ダウンロードに使われる GitHub 提供の認証方法は何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "共有元への書込用キー",
+        "explanation": "取得に書込権限は不要だ。"
+      },
+      {
+        "id": "d",
+        "text": "匿名アクセス",
+        "explanation": "公開設定に変わるわけではない。"
+      },
+      {
+        "id": "a",
+        "text": "読取専用で1時間有効なインストールトークン",
+        "explanation": "ランナーには対象を絞った一時トークンが渡る。"
+      },
+      {
+        "id": "b",
+        "text": "組織所有者の PAT",
+        "explanation": "個人の資格情報は自動配布されない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "ランナーには対象を絞った一時トークンが渡る。",
+    "references": [
+      {
+        "title": "Sharing actions and workflows from your private repository",
+        "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/share-across-private-repositories"
+      }
+    ],
+    "tags": [
+      "非公開共有",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0032",
+    "category": "enterprise",
+    "subcategory": "アクセス監査",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "非公開アクションの共有先に外部コラボレーターがいる。共有元のメンバーでなくても共有先の実行ログから情報を得る可能性がある。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "誤り",
+        "explanation": "共有元の閲覧権限だけではログ経由の情報を制限できない。"
+      },
+      {
+        "id": "a",
+        "text": "正しい",
+        "explanation": "共有先で閲覧できる実行ログを通じた間接アクセスを考慮する。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "共有先で閲覧できる実行ログを通じた間接アクセスを考慮する。",
+    "references": [
+      {
+        "title": "Sharing actions and workflows from your private repository",
+        "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/share-across-private-repositories"
+      }
+    ],
+    "tags": [
+      "アクセス監査",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0033",
+    "category": "enterprise",
+    "subcategory": "Secrets API",
+    "difficulty": "beginner",
+    "type": "boolean",
+    "question": "組織 Secret の取得 API を使えばバックアップのため元の値を取り出せる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "誤り",
+        "explanation": "API は名前などのメタデータを返すが暗号化された値さえ返さない。"
+      },
+      {
+        "id": "b",
+        "text": "正しい",
+        "explanation": "値の復旧には別の保管元が必要だ。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "API は名前などのメタデータを返すが暗号化された値さえ返さない。",
+    "references": [
+      {
+        "title": "REST API endpoints for GitHub Actions Secrets",
+        "url": "https://docs.github.com/en/rest/actions/secrets"
+      }
+    ],
+    "tags": [
+      "Secrets API",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0034",
+    "category": "enterprise",
+    "subcategory": "Secrets 暗号化",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "REST で組織 Secret の値を更新する際、encrypted_value は何を使って作るか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "トークンと HMAC",
+        "explanation": "署名は要求される暗号化値ではない。"
+      },
+      {
+        "id": "c",
+        "text": "Base64 変換のみ",
+        "explanation": "暗号化されない。"
+      },
+      {
+        "id": "d",
+        "text": "利用者の SSH 公開鍵",
+        "explanation": "対象組織の鍵と異なる。"
+      },
+      {
+        "id": "a",
+        "text": "組織の公開鍵と LibSodium",
+        "explanation": "専用 API の公開鍵で暗号化し、対応する key_id も送る。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "専用 API の公開鍵で暗号化し、対応する key_id も送る。",
+    "references": [
+      {
+        "title": "REST API endpoints for GitHub Actions Secrets",
+        "url": "https://docs.github.com/en/rest/actions/secrets"
+      }
+    ],
+    "tags": [
+      "Secrets 暗号化",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0035",
+    "category": "enterprise",
+    "subcategory": "Secret 配布",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Enterprise Cloud の組織 Secret を2件の指定リポジトリにだけ配付する API の組合せはどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "private と組織名",
+        "explanation": "非公開全体に範囲が広がる。"
+      },
+      {
+        "id": "d",
+        "text": "selected とランナー名",
+        "explanation": "選択対象はリポジトリだ。"
+      },
+      {
+        "id": "a",
+        "text": "selected と selected_repository_ids",
+        "explanation": "対象を ID 配列で指定する。"
+      },
+      {
+        "id": "b",
+        "text": "all と selected_repository_ids",
+        "explanation": "all は対象限定に使えない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "対象を ID 配列で指定する。",
+    "references": [
+      {
+        "title": "REST API endpoints for GitHub Actions Secrets",
+        "url": "https://docs.github.com/en/rest/actions/secrets"
+      }
+    ],
+    "tags": [
+      "Secret 配布",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0036",
+    "category": "enterprise",
+    "subcategory": "Fine-grained PAT",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "組織の Actions 権限設定を取得する GET /orgs/ORG/actions/permissions のみを実行する。必要な fine-grained PAT の最小組織権限は何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "Secrets の読取",
+        "explanation": "鍵のメタデータ用で設定の取得には足りない。"
+      },
+      {
+        "id": "a",
+        "text": "Administration の読取",
+        "explanation": "組織設定の参照に必要だ。"
+      },
+      {
+        "id": "b",
+        "text": "Administration の書込",
+        "explanation": "更新しないので過剰だ。"
+      },
+      {
+        "id": "c",
+        "text": "Members の読取",
+        "explanation": "メンバー参照権限では足りない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "組織設定の参照に必要だ。",
+    "references": [
+      {
+        "title": "REST API endpoints for GitHub Actions permissions",
+        "url": "https://docs.github.com/en/rest/actions/permissions"
+      }
+    ],
+    "tags": [
+      "Fine-grained PAT",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0037",
+    "category": "enterprise",
+    "subcategory": "監査ログ",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "組織 Secret が変更された時点を監査したい。組織の監査ログで検索するイベントはどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "org.update_actions_secret",
+        "explanation": "組織の Actions Secret の変更を追跡できる。"
+      },
+      {
+        "id": "b",
+        "text": "workflow_job",
+        "explanation": "ジョブ状態に関する通知だ。"
+      },
+      {
+        "id": "c",
+        "text": "workflow_dispatch",
+        "explanation": "手動起動に関するイベントだ。"
+      },
+      {
+        "id": "d",
+        "text": "repository_dispatch",
+        "explanation": "任意イベントを送信する仕組みだ。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "組織の Actions Secret の変更を追跡できる。",
+    "references": [
+      {
+        "title": "Secure use reference",
+        "url": "https://docs.github.com/en/actions/reference/security/secure-use"
+      }
+    ],
+    "tags": [
+      "監査ログ",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0038",
+    "category": "enterprise",
+    "subcategory": "ランナー登録",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "組織ランナー用に発行した登録トークンを翌日の VM 作成時に利用できなかった。再発防止策は何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "VM イメージに焼き込む",
+        "explanation": "起動時に失効済みになり得る。"
+      },
+      {
+        "id": "c",
+        "text": "削除用トークンに差し替える",
+        "explanation": "用途が異なる。"
+      },
+      {
+        "id": "d",
+        "text": "登録トークンを Base64 化する",
+        "explanation": "有効期限は変わらない。"
+      },
+      {
+        "id": "a",
+        "text": "構築直前に毎回発行する",
+        "explanation": "登録用トークンは1時間で失効する。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "登録用トークンは1時間で失効する。",
+    "references": [
+      {
+        "title": "REST API endpoints for self-hosted runners",
+        "url": "https://docs.github.com/en/rest/actions/self-hosted-runners"
+      }
+    ],
+    "tags": [
+      "ランナー登録",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0039",
+    "category": "enterprise",
+    "subcategory": "Runner API",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "組織のランナー一覧 API が次を返した。この時点の状態をどう読むか。",
+    "code": "status: online\nbusy: true",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "id": "c",
+        "text": "未接続で処理中",
+        "explanation": "online と矛盾する。"
+      },
+      {
+        "id": "d",
+        "text": "未接続で待機中",
+        "explanation": "両方の値に反する。"
+      },
+      {
+        "id": "a",
+        "text": "接続中で処理中",
+        "explanation": "接続状態と稼働状態は別フィールドだ。"
+      },
+      {
+        "id": "b",
+        "text": "接続中で待機中",
+        "explanation": "busy が true なので空いていない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "接続状態と稼働状態は別フィールドだ。",
+    "references": [
+      {
+        "title": "REST API endpoints for self-hosted runners",
+        "url": "https://docs.github.com/en/rest/actions/self-hosted-runners"
+      }
+    ],
+    "tags": [
+      "Runner API",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0040",
+    "category": "enterprise",
+    "subcategory": "ランナー更新",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "自己ホスト型ランナーの自動更新を止めてイメージを長期間更新しなかった。更新猶予を超えたときの影響は何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "ラベルだけ初期化される",
+        "explanation": "互換性を回復できない。"
+      },
+      {
+        "id": "a",
+        "text": "新たなジョブが割り当てられなくなる",
+        "explanation": "手動更新でもサポートされるバージョンの維持が必要だ。"
+      },
+      {
+        "id": "b",
+        "text": "警告だけで無期限に使える",
+        "explanation": "サービス側の割り当て制限がある。"
+      },
+      {
+        "id": "c",
+        "text": "登録先が別組織に変わる",
+        "explanation": "更新ポリシーは所属を変えない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "手動更新でもサポートされるバージョンの維持が必要だ。",
+    "references": [
+      {
+        "title": "Self-hosted runners reference",
+        "url": "https://docs.github.com/en/actions/reference/runners/self-hosted-runners"
+      }
+    ],
+    "tags": [
+      "ランナー更新",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0041",
+    "category": "enterprise",
+    "subcategory": "自動更新",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "短命コンテナの起動ごとのランナー更新を防ぎ、イメージ作成時に更新を管理したい。登録フラグはどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "--disableupdate",
+        "explanation": "自動更新を止めて管理者が更新を担う。"
+      },
+      {
+        "id": "b",
+        "text": "--ephemeral",
+        "explanation": "処理するジョブ数を制御する。"
+      },
+      {
+        "id": "c",
+        "text": "--no-default-labels",
+        "explanation": "既定のラベルを省く。"
+      },
+      {
+        "id": "d",
+        "text": "--unattended",
+        "explanation": "対話式の設定を省く。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "自動更新を止めて管理者が更新を担う。",
+    "references": [
+      {
+        "title": "Self-hosted runners reference",
+        "url": "https://docs.github.com/en/actions/reference/runners/self-hosted-runners"
+      }
+    ],
+    "tags": [
+      "自動更新",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0042",
+    "category": "enterprise",
+    "subcategory": "変数上限",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "リポジトリ変数と組織変数の合計サイズ上限に達した。環境別の非機密設定をどこに移せばこの合計から外せるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "同じ組織の別の組織変数",
+        "explanation": "同じ合計枠だ。"
+      },
+      {
+        "id": "c",
+        "text": "同じリポジトリの別の変数",
+        "explanation": "分割しても総量は減らない。"
+      },
+      {
+        "id": "d",
+        "text": "組織変数の名前変更",
+        "explanation": "値のサイズを削減できない。"
+      },
+      {
+        "id": "a",
+        "text": "環境レベルの変数",
+        "explanation": "環境変数枠は組織・リポジトリの合計サイズに含まれない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "環境変数枠は組織・リポジトリの合計サイズに含まれない。",
+    "references": [
+      {
+        "title": "Variables reference",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/variables"
+      }
+    ],
+    "tags": [
+      "変数上限",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0043",
+    "category": "enterprise",
+    "subcategory": "Secret サイズ",
+    "difficulty": "beginner",
+    "type": "boolean",
+    "question": "単一の組織 Secret に60 KB のテキストを保存したい。そのまま登録できるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "できない",
+        "explanation": "1件の上限は48 KB だ。"
+      },
+      {
+        "id": "b",
+        "text": "できる",
+        "explanation": "件数に余裕があっても個別の大きさに制限がある。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "1件の上限は48 KB だ。",
+    "references": [
+      {
+        "title": "Secrets reference",
+        "url": "https://docs.github.com/en/actions/reference/security/secrets"
+      }
+    ],
+    "tags": [
+      "Secret サイズ",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0044",
+    "category": "enterprise",
+    "subcategory": "Secret 命名",
+    "difficulty": "beginner",
+    "type": "boolean",
+    "question": "同じリポジトリで API_KEY と api_key を別々の Actions Secret 名として使い分けられる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "正しい",
+        "explanation": "表記だけ変えても独立した値を参照できない。"
+      },
+      {
+        "id": "a",
+        "text": "誤り",
+        "explanation": "名前の大文字と小文字を区別せず、大文字で保存される。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "名前の大文字と小文字を区別せず、大文字で保存される。",
+    "references": [
+      {
+        "title": "Secrets reference",
+        "url": "https://docs.github.com/en/actions/reference/security/secrets"
+      }
+    ],
+    "tags": [
+      "Secret 命名",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0045",
+    "category": "enterprise",
+    "subcategory": "ストレージ課金",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "月末に全 Artifact を削除した。すでに発生した当月の保管使用量はどうなるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "過去の利用分は残る",
+        "explanation": "現在の容量は解放されるが、経過した保管時間に対する使用量は減らない。"
+      },
+      {
+        "id": "b",
+        "text": "当月分がすべてゼロになる",
+        "explanation": "月末の瞬間値だけで計算しない。"
+      },
+      {
+        "id": "c",
+        "text": "最大容量で月全体を再計算する",
+        "explanation": "保管期間を考慮する。"
+      },
+      {
+        "id": "d",
+        "text": "実行時間に変換される",
+        "explanation": "保管と実行は別の計測項目だ。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "現在の容量は解放されるが、経過した保管時間に対する使用量は減らない。",
+    "references": [
+      {
+        "title": "GitHub Actions billing",
+        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+      }
+    ],
+    "tags": [
+      "ストレージ課金",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0046",
+    "category": "enterprise",
+    "subcategory": "コスト集計",
+    "difficulty": "exam",
+    "type": "single",
+    "question": "課金対象の Artifact を2 GB で24時間、その後5 GB で48時間保持した。無料枠や月換算の前の延べ GB 時間はいくつか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "360",
+        "explanation": "最大容量が全期間続いた場合だ。"
+      },
+      {
+        "id": "c",
+        "text": "252",
+        "explanation": "期間の長さが異なるので単純平均は使えない。"
+      },
+      {
+        "id": "d",
+        "text": "144",
+        "explanation": "最初の容量だけで全期間を計算している。"
+      },
+      {
+        "id": "a",
+        "text": "288",
+        "explanation": "2×24 と 5×48 の和を使う。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "2×24 と 5×48 の和を使う。",
+    "references": [
+      {
+        "title": "GitHub Actions billing",
+        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+      }
+    ],
+    "tags": [
+      "コスト集計",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0047",
+    "category": "enterprise",
+    "subcategory": "キャッシュ設定",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "支払い方法を登録済みの組織でキャッシュの保持上限を延長したい。Enterprise がさらに短い上限を強制している場合はどうなるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "リポジトリ所有者なら上限を超えられる",
+        "explanation": "下位から緩和できない。"
+      },
+      {
+        "id": "d",
+        "text": "Artifact の保持期間が優先される",
+        "explanation": "キャッシュとは設定が分かれている。"
+      },
+      {
+        "id": "a",
+        "text": "上位の上限まで設定できる",
+        "explanation": "組織側の最大設定は Enterprise の制約を受ける。"
+      },
+      {
+        "id": "b",
+        "text": "支払い設定があれば無制限",
+        "explanation": "利用条件と上限は別だ。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "組織側の最大設定は Enterprise の制約を受ける。",
+    "references": [
+      {
+        "title": "Disabling or limiting GitHub Actions for your organization",
+        "url": "https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization"
+      }
+    ],
+    "tags": [
+      "キャッシュ設定",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0048",
+    "category": "enterprise",
+    "subcategory": "レビュー担当者",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "公開リポジトリの Environment に必須レビュー担当者として個人を登録する。必要な最小リポジトリアクセスは何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "Admin",
+        "explanation": "環境の設定者と承認者の要件は異なる。"
+      },
+      {
+        "id": "a",
+        "text": "Read",
+        "explanation": "少なくとも読取アクセスがあれば対象になれる。"
+      },
+      {
+        "id": "b",
+        "text": "Triage",
+        "explanation": "読取を超える権限を必須としない。"
+      },
+      {
+        "id": "c",
+        "text": "Write",
+        "explanation": "コードの変更権限は不要だ。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "少なくとも読取アクセスがあれば対象になれる。",
+    "references": [
+      {
+        "title": "Deployments and environments",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments"
+      }
+    ],
+    "tags": [
+      "レビュー担当者",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0049",
+    "category": "enterprise",
+    "subcategory": "環境の対象 ref",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "公開リポジトリで通常の pull_request のマージ ref から検証環境へのデプロイを許す。追加する ref パターンはどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "refs/pull/*/merge",
+        "explanation": "PR 番号を含むマージ ref に一致する。"
+      },
+      {
+        "id": "b",
+        "text": "refs/heads/main",
+        "explanation": "対象ブランチへの push などに一致する。"
+      },
+      {
+        "id": "c",
+        "text": "refs/pull/*/head",
+        "explanation": "マージ ref の末尾は head ではない。"
+      },
+      {
+        "id": "d",
+        "text": "refs/tags/*",
+        "explanation": "タグが対象になる。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "PR 番号を含むマージ ref に一致する。",
+    "references": [
+      {
+        "title": "Deployments and environments",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments"
+      }
+    ],
+    "tags": [
+      "環境の対象 ref",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0050",
+    "category": "enterprise",
+    "subcategory": "ARC スケールセット",
+    "difficulty": "exam",
+    "type": "single",
+    "question": "ARC が導入された Kubernetes でジョブ通知を受けても希望ランナー数を変更できない。Listener が Kubernetes API を呼ぶ際に調べる権限構成はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "GITHUB_TOKEN の contents",
+        "explanation": "コード参照の権限はクラスターの認可とは別だ。"
+      },
+      {
+        "id": "c",
+        "text": "環境の必須レビュー担当者",
+        "explanation": "デプロイ承認者は Pod の権限を決めない。"
+      },
+      {
+        "id": "d",
+        "text": "組織 Secret の公開範囲",
+        "explanation": "Kubernetes API の認可を直接決めない。"
+      },
+      {
+        "id": "a",
+        "text": "Service Account と紐づく Role",
+        "explanation": "Listener はこの権限でスケール用リソースの変更を要求する。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "Listener はこの権限でスケール用リソースの変更を要求する。",
+    "references": [
+      {
+        "title": "Actions Runner Controller",
+        "url": "https://docs.github.com/en/actions/concepts/runners/actions-runner-controller"
+      }
+    ],
+    "tags": [
+      "ARC スケールセット",
+      "enterprise"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  }
+]

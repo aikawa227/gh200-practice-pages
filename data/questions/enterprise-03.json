@@ -1,0 +1,2455 @@
+[
+  {
+    "id": "GH200-EN-0101",
+    "category": "enterprise",
+    "subcategory": "Larger Runner",
+    "difficulty": "beginner",
+    "type": "boolean",
+    "question": "組織で作成した Linux 大規模ランナーが1件なら、同時に実行できるジョブは常に1件か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "はい",
+        "explanation": "ランナー定義数と実マシン数は一致しない。"
+      },
+      {
+        "id": "b",
+        "text": "いいえ",
+        "explanation": "定義はマシンのプールであり、同時実行上限まで自動拡張できる。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "定義はマシンのプールであり、同時実行上限まで自動拡張できる。",
+    "references": [
+      {
+        "title": "Managing larger runners",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/larger-runners/manage-larger-runners"
+      }
+    ],
+    "tags": [
+      "Larger Runner",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0102",
+    "category": "enterprise",
+    "subcategory": "並列容量",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "特定の大規模ランナープールに送る全リポジトリのジョブを合計最大20件に制限したい。設定するのはどこか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "プールの Maximum concurrency",
+        "explanation": "対象のプール全体に上限を設ける。"
+      },
+      {
+        "id": "b",
+        "text": "各リポジトリの同名 concurrency",
+        "explanation": "リポジトリ間で共有されない。"
+      },
+      {
+        "id": "c",
+        "text": "各 matrix の max-parallel",
+        "explanation": "個別の行列にしか効かない。"
+      },
+      {
+        "id": "d",
+        "text": "ジョブの timeout-minutes",
+        "explanation": "時間しか制限しない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "対象のプール全体に上限を設ける。",
+    "references": [
+      {
+        "title": "Managing larger runners",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/larger-runners/manage-larger-runners"
+      }
+    ],
+    "tags": [
+      "並列容量",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0103",
+    "category": "enterprise",
+    "subcategory": "カスタムイメージ",
+    "difficulty": "beginner",
+    "type": "boolean",
+    "question": "Windows 向けカスタムイメージのビルド基盤に Linux の大規模ランナーを選んだ。公式のプラットフォーム要件を満たすか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "満たさない",
+        "explanation": "ビルド用ランナーと生成するイメージのプラットフォームを合わせる。"
+      },
+      {
+        "id": "b",
+        "text": "満たす",
+        "explanation": "容量を増やしてもプラットフォームの違いは解消しない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "ビルド用ランナーと生成するイメージのプラットフォームを合わせる。",
+    "references": [
+      {
+        "title": "Managing larger runners",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/larger-runners/manage-larger-runners"
+      }
+    ],
+    "tags": [
+      "カスタムイメージ",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0104",
+    "category": "enterprise",
+    "subcategory": "Code scanning",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "コードスキャンの既定セットアップ用に組織で大規模ランナーを作成する。機能上必要な名前はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "codeql-analysis",
+        "explanation": "ワークフロー名の例と混同している。"
+      },
+      {
+        "id": "b",
+        "text": "code-scanning",
+        "explanation": "既定セットアップ用の予約された命名だ。"
+      },
+      {
+        "id": "c",
+        "text": "default",
+        "explanation": "一般的な既定名では認識されない。"
+      },
+      {
+        "id": "d",
+        "text": "github-advanced-security",
+        "explanation": "機能群の名称だ。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "既定セットアップ用の予約された命名だ。",
+    "references": [
+      {
+        "title": "Managing larger runners",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/larger-runners/manage-larger-runners"
+      }
+    ],
+    "tags": [
+      "Code scanning",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0105",
+    "category": "enterprise",
+    "subcategory": "静的 IP",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "Enterprise Cloud で Linux ランナーに静的 IP 範囲を割り当て、同時実行上限は80件とした。利用可能な IP が80個未満だ。正しい判断を2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ジョブ数と同じ数の IP が必須",
+        "explanation": "専用 IP を1件ずつ確保する方式ではない。"
+      },
+      {
+        "id": "b",
+        "text": "先頭1個のみ許可でよい",
+        "explanation": "全通信の送信元が1個に固定されない。"
+      },
+      {
+        "id": "c",
+        "text": "IP 数だけでジョブ上限は決まらない",
+        "explanation": "負荷分散で同一範囲の IP を再利用できる。"
+      },
+      {
+        "id": "d",
+        "text": "割当範囲全体を接続先の許可対象にする",
+        "explanation": "範囲内のどの IP も使用され得る。"
+      }
+    ],
+    "correctAnswers": [
+      "c",
+      "d"
+    ],
+    "explanation": "負荷分散で同一範囲の IP を再利用できる。範囲内のどの IP も使用され得る。",
+    "references": [
+      {
+        "title": "Managing larger runners",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/larger-runners/manage-larger-runners"
+      }
+    ],
+    "tags": [
+      "静的 IP",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0106",
+    "category": "enterprise",
+    "subcategory": "プール追加",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "静的 IP 範囲を使う大規模ランナープールを既定枠の10件から増やしたい。Enterprise Cloud で取る手順は何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ランナーグループ名を変更",
+        "explanation": "割当件数は変わらない。"
+      },
+      {
+        "id": "b",
+        "text": "実行予算を増やす",
+        "explanation": "ネットワークの枠とは別だ。"
+      },
+      {
+        "id": "c",
+        "text": "GitHub Support に相談",
+        "explanation": "追加の静的 IP プールを申請する。"
+      },
+      {
+        "id": "d",
+        "text": "各プールの並列度を増やす",
+        "explanation": "プール数の枠は増えない。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "追加の静的 IP プールを申請する。",
+    "references": [
+      {
+        "title": "Larger runners reference",
+        "url": "https://docs.github.com/en/actions/reference/runners/larger-runners"
+      }
+    ],
+    "tags": [
+      "プール追加",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0107",
+    "category": "enterprise",
+    "subcategory": "動的 IP",
+    "difficulty": "beginner",
+    "type": "boolean",
+    "question": "ネットワークの追加設定をしない大規模 Linux ランナーはジョブを繰り返しても送信元 IP が固定される。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "正しい",
+        "explanation": "大規模ランナーの作成だけでは静的割当を有効化しない。"
+      },
+      {
+        "id": "b",
+        "text": "誤り",
+        "explanation": "既定で動的 IP を使うため固定を前提にできない。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "既定で動的 IP を使うため固定を前提にできない。",
+    "references": [
+      {
+        "title": "Larger runners reference",
+        "url": "https://docs.github.com/en/actions/reference/runners/larger-runners"
+      }
+    ],
+    "tags": [
+      "動的 IP",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0108",
+    "category": "enterprise",
+    "subcategory": "macOS アーキテクチャ",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Intel 用バイナリしかないアクションを Apple Silicon の大規模ランナーに移す。事前確認として適切なのはどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "コミュニティ製アクションの arm64 対応",
+        "explanation": "同梱バイナリの変更が必要な場合がある。"
+      },
+      {
+        "id": "b",
+        "text": "Artifact の保存期間だけ",
+        "explanation": "CPU の互換性とは異なる。"
+      },
+      {
+        "id": "c",
+        "text": "組織変数の上限だけ",
+        "explanation": "実行形式の差は解決しない。"
+      },
+      {
+        "id": "d",
+        "text": "ラベルの文字数だけ",
+        "explanation": "互換性は判断できない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "同梱バイナリの変更が必要な場合がある。",
+    "references": [
+      {
+        "title": "Larger runners reference",
+        "url": "https://docs.github.com/en/actions/reference/runners/larger-runners"
+      }
+    ],
+    "tags": [
+      "macOS アーキテクチャ",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0109",
+    "category": "enterprise",
+    "subcategory": "マシン選定",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "macOS の Large と XLarge で arm64 ネイティブのテストを行う。GitHub 定義ラベルで適切なのはどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "macos-latest-large",
+        "explanation": "Large は Intel 系だ。"
+      },
+      {
+        "id": "b",
+        "text": "macos-15-large",
+        "explanation": "Large の旧 OS 指定も Intel 系だ。"
+      },
+      {
+        "id": "c",
+        "text": "macos-latest-xlarge",
+        "explanation": "XLarge は Apple Silicon 系だ。"
+      },
+      {
+        "id": "d",
+        "text": "macos-26-large",
+        "explanation": "OS 世代を変えても Large は Intel 系だ。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "XLarge は Apple Silicon 系だ。",
+    "references": [
+      {
+        "title": "Larger runners reference",
+        "url": "https://docs.github.com/en/actions/reference/runners/larger-runners"
+      }
+    ],
+    "tags": [
+      "マシン選定",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0110",
+    "category": "enterprise",
+    "subcategory": "容量設計",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "Ubuntu 大規模ランナーで最低60 GB の RAM と500 GB の SSD が必要だ。公式の汎用構成で、次のうち最小 CPU 数で両方を満たすものはどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "16コア",
+        "explanation": "64 GB の RAM と600 GB の SSD を備える。"
+      },
+      {
+        "id": "b",
+        "text": "32コア",
+        "explanation": "両方を満たすが最小ではない。"
+      },
+      {
+        "id": "c",
+        "text": "4コア",
+        "explanation": "16 GB と150 GB で不足する。"
+      },
+      {
+        "id": "d",
+        "text": "8コア",
+        "explanation": "32 GB と300 GB で不足する。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "64 GB の RAM と600 GB の SSD を備える。",
+    "references": [
+      {
+        "title": "Larger runners reference",
+        "url": "https://docs.github.com/en/actions/reference/runners/larger-runners"
+      }
+    ],
+    "tags": [
+      "容量設計",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0111",
+    "category": "enterprise",
+    "subcategory": "ランナー名",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "作成した Windows 大規模ランナー名は win-build-16 だ。自動付与されるワークフローラベルはどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "self-hosted",
+        "explanation": "GitHub 管理のランナーだ。"
+      },
+      {
+        "id": "b",
+        "text": "windows-latest",
+        "explanation": "標準ランナーの指定だ。"
+      },
+      {
+        "id": "c",
+        "text": "win-build-16",
+        "explanation": "ランナー名と同じラベルが自動で付く。"
+      },
+      {
+        "id": "d",
+        "text": "Default",
+        "explanation": "グループ名とラベルは別だ。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "ランナー名と同じラベルが自動で付く。",
+    "references": [
+      {
+        "title": "Running jobs on larger runners",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/larger-runners/use-larger-runners"
+      }
+    ],
+    "tags": [
+      "ランナー名",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0112",
+    "category": "enterprise",
+    "subcategory": "macOS 枠",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "追加枠のない Team で標準 macOS が4ジョブ実行中だ。他の制約がなければ、大規模 macOS をあといくつ同時に実行できるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "56件",
+        "explanation": "標準全体の枠だけでは判断できない。"
+      },
+      {
+        "id": "b",
+        "text": "1件",
+        "explanation": "標準と大規模で macOS の5件枠を共有する。"
+      },
+      {
+        "id": "c",
+        "text": "5件",
+        "explanation": "別々の5件枠ではない。"
+      },
+      {
+        "id": "d",
+        "text": "0件",
+        "explanation": "まだ共有枠に1件分ある。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "標準と大規模で macOS の5件枠を共有する。",
+    "references": [
+      {
+        "title": "Actions limits",
+        "url": "https://docs.github.com/en/actions/reference/limits"
+      }
+    ],
+    "tags": [
+      "macOS 枠",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0113",
+    "category": "enterprise",
+    "subcategory": "VNet 容量",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "大規模ランナーの Azure VNet でピーク100ジョブを見込む。公式推奨の余裕と Azure 予約分を含む最小の総アドレス数を、CIDR の丸め前で求めるといくつか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "105",
+        "explanation": "予約分のみ考慮している。"
+      },
+      {
+        "id": "b",
+        "text": "135",
+        "explanation": "30% 増しの130に予約5個を加える。"
+      },
+      {
+        "id": "c",
+        "text": "130",
+        "explanation": "予約分を差し引くと必要数に届かない。"
+      },
+      {
+        "id": "d",
+        "text": "100",
+        "explanation": "増加余地も予約分もない。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "30% 増しの130に予約5個を加える。",
+    "references": [
+      {
+        "title": "Actions limits",
+        "url": "https://docs.github.com/en/actions/reference/limits"
+      }
+    ],
+    "tags": [
+      "VNet 容量",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0114",
+    "category": "enterprise",
+    "subcategory": "登録制限",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "同一組織に自己ホスト型を5分間で1800件新規登録する計画だ。公式の登録上限に合わせる調整はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "単一グループへまとめる",
+        "explanation": "組織単位の登録速度は変わらない。"
+      },
+      {
+        "id": "b",
+        "text": "5分あたり1500件以下に分散",
+        "explanation": "登録速度に独自の制限がある。"
+      },
+      {
+        "id": "c",
+        "text": "実行を直列にする",
+        "explanation": "登録時刻に影響しない。"
+      },
+      {
+        "id": "d",
+        "text": "名前を短縮する",
+        "explanation": "登録件数は減らない。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "登録速度に独自の制限がある。",
+    "references": [
+      {
+        "title": "Actions limits",
+        "url": "https://docs.github.com/en/actions/reference/limits"
+      }
+    ],
+    "tags": [
+      "登録制限",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0115",
+    "category": "enterprise",
+    "subcategory": "グループ容量",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "自己ホスト型を同時に24000台登録する。1グループの台数制限だけを考慮したとき最低いくつのグループが必要か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "2",
+        "explanation": "合計20000台にしか達しない。"
+      },
+      {
+        "id": "b",
+        "text": "1",
+        "explanation": "単一の上限を超える。"
+      },
+      {
+        "id": "c",
+        "text": "3",
+        "explanation": "同時登録は1グループ10000台までだ。"
+      },
+      {
+        "id": "d",
+        "text": "4",
+        "explanation": "容量は満たすが最小ではない。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "同時登録は1グループ10000台までだ。",
+    "references": [
+      {
+        "title": "Actions limits",
+        "url": "https://docs.github.com/en/actions/reference/limits"
+      }
+    ],
+    "tags": [
+      "グループ容量",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0116",
+    "category": "enterprise",
+    "subcategory": "ジョブ時間",
+    "difficulty": "exam",
+    "type": "single",
+    "question": "実行に8時間かかる処理を分割できない。ジョブの timeout-minutes は600とする。基盤の実行時間上限から判断して候補になるのはどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "大規模 macOS",
+        "explanation": "マシンサイズは基盤の時間制限を変えない。"
+      },
+      {
+        "id": "b",
+        "text": "大規模 Linux",
+        "explanation": "GitHub ホスト型の6時間上限がある。"
+      },
+      {
+        "id": "c",
+        "text": "標準 Windows",
+        "explanation": "個別の設定で6時間上限を超えられない。"
+      },
+      {
+        "id": "d",
+        "text": "自己ホスト型",
+        "explanation": "基盤上限は5日なので8時間を許容できる。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "基盤上限は5日なので8時間を許容できる。",
+    "references": [
+      {
+        "title": "Actions limits",
+        "url": "https://docs.github.com/en/actions/reference/limits"
+      }
+    ],
+    "tags": [
+      "ジョブ時間",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0117",
+    "category": "enterprise",
+    "subcategory": "Docker Hub",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Docker Hub の通常の取得回数制限について、例外として GitHub が案内する組合せはどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "自己ホスト型から非公開イメージ取得",
+        "explanation": "自己ホスト型の非公開取得も対象だ。"
+      },
+      {
+        "id": "b",
+        "text": "自己ホスト型から公開イメージ取得",
+        "explanation": "自己ホスト型には適用される。"
+      },
+      {
+        "id": "c",
+        "text": "公開イメージの取得",
+        "explanation": "GitHub ホスト型の公開イメージ取得には適用されない。"
+      },
+      {
+        "id": "d",
+        "text": "非公開イメージの取得",
+        "explanation": "GitHub ホスト型でも対象だ。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "GitHub ホスト型の公開イメージ取得には適用されない。",
+    "references": [
+      {
+        "title": "Actions limits",
+        "url": "https://docs.github.com/en/actions/reference/limits"
+      }
+    ],
+    "tags": [
+      "Docker Hub",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0118",
+    "category": "enterprise",
+    "subcategory": "オーバーレイ",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "GitHub ホスト型と社内サービスの間に暗号化されたオーバーレイネットワークを構成したい。公式ガイドにある選択肢は何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "OIDC 単独",
+        "explanation": "身元確認だけでは経路を作らない。"
+      },
+      {
+        "id": "b",
+        "text": "ランナーグループ",
+        "explanation": "利用可能な実行先を制御する。"
+      },
+      {
+        "id": "c",
+        "text": "環境の保護ルール",
+        "explanation": "デプロイ条件を設定する。"
+      },
+      {
+        "id": "d",
+        "text": "WireGuard",
+        "explanation": "両端間にネットワークを重ねる。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "両端間にネットワークを重ねる。",
+    "references": [
+      {
+        "title": "Connecting to a private network with GitHub-hosted runners",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/github-hosted-runners/connect-to-a-private-network"
+      }
+    ],
+    "tags": [
+      "オーバーレイ",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0119",
+    "category": "enterprise",
+    "subcategory": "API ゲートウェイ",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "プライベートサービスの入口に API ゲートウェイを置く。GitHub ホスト型のワークフローを認証する公式例は何を利用するか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "キャッシュキー",
+        "explanation": "データ再利用の識別子だ。"
+      },
+      {
+        "id": "b",
+        "text": "OIDC トークン",
+        "explanation": "ゲートウェイで実行元を確認できる。"
+      },
+      {
+        "id": "c",
+        "text": "WireGuard のインターフェース名",
+        "explanation": "名前は認証トークンではない。"
+      },
+      {
+        "id": "d",
+        "text": "GitHub のランナー名だけ",
+        "explanation": "名前だけでは身元証明にならない。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "ゲートウェイで実行元を確認できる。",
+    "references": [
+      {
+        "title": "Connecting to a private network with GitHub-hosted runners",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/github-hosted-runners/connect-to-a-private-network"
+      }
+    ],
+    "tags": [
+      "API ゲートウェイ",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0120",
+    "category": "enterprise",
+    "subcategory": "継承グループ",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "組織の自己ホスト型ランナーグループ一覧 API で、組織が作成した覚えのないグループも返る。正当な要因は何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ジョブ名が自動変換される",
+        "explanation": "ジョブはグループを作成しない。"
+      },
+      {
+        "id": "b",
+        "text": "全 GitHub ユーザーの公開グループを含む",
+        "explanation": "組織の範囲外だ。"
+      },
+      {
+        "id": "c",
+        "text": "Enterprise から継承している",
+        "explanation": "組織内の定義と継承したグループを列挙する。"
+      },
+      {
+        "id": "d",
+        "text": "全リポジトリのチーム名が展開される",
+        "explanation": "チームとランナー群は異なる。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "組織内の定義と継承したグループを列挙する。",
+    "references": [
+      {
+        "title": "REST API endpoints for self-hosted runner groups",
+        "url": "https://docs.github.com/en/rest/actions/self-hosted-runner-groups"
+      }
+    ],
+    "tags": [
+      "継承グループ",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0121",
+    "category": "enterprise",
+    "subcategory": "ワークフロー制限",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "組織が REST で selected_workflows を設定したのに、許可済みリポジトリの別ワークフローも実行できる。どの真偽値の有効化漏れを疑うか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "inherited",
+        "explanation": "上位からの継承を表す。"
+      },
+      {
+        "id": "b",
+        "text": "default",
+        "explanation": "既定グループかを示す。"
+      },
+      {
+        "id": "c",
+        "text": "restricted_to_workflows",
+        "explanation": "false ではワークフロー一覧が無視される。"
+      },
+      {
+        "id": "d",
+        "text": "allows_public_repositories",
+        "explanation": "公開リポジトリの可否だけを制御する。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "false ではワークフロー一覧が無視される。",
+    "references": [
+      {
+        "title": "REST API endpoints for self-hosted runner groups",
+        "url": "https://docs.github.com/en/rest/actions/self-hosted-runner-groups"
+      }
+    ],
+    "tags": [
+      "ワークフロー制限",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0122",
+    "category": "enterprise",
+    "subcategory": "公開アクセス",
+    "difficulty": "advanced",
+    "type": "boolean",
+    "question": "組織の自己ホスト型グループ作成 API で visibility は all だが、allows_public_repositories は省略した。公開リポジトリは既定で利用可能か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "利用可能",
+        "explanation": "visibility だけで公開向けの許可を上書きできない。"
+      },
+      {
+        "id": "b",
+        "text": "利用不可",
+        "explanation": "公開リポジトリ向けの許可は既定で false だ。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "公開リポジトリ向けの許可は既定で false だ。",
+    "references": [
+      {
+        "title": "REST API endpoints for self-hosted runner groups",
+        "url": "https://docs.github.com/en/rest/actions/self-hosted-runner-groups"
+      }
+    ],
+    "tags": [
+      "公開アクセス",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0123",
+    "category": "enterprise",
+    "subcategory": "ID 管理",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "組織のグループ作成時、ランナー ID 42 を登録し、非公開リポジトリ ID 81 のみに許可する。visibility は selected とした。追加の指定を2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "runners に [81]",
+        "explanation": "リポジトリの番号と取り違えている。"
+      },
+      {
+        "id": "b",
+        "text": "selected_repository_ids に [81]",
+        "explanation": "利用側の ID を指定する。"
+      },
+      {
+        "id": "c",
+        "text": "selected_workflows に [81]",
+        "explanation": "ワークフローを表す文字列の配列用だ。"
+      },
+      {
+        "id": "d",
+        "text": "runners に [42]",
+        "explanation": "登録する計算資源の ID を渡す。"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "d"
+    ],
+    "explanation": "登録する計算資源の ID を渡す。利用側の ID を指定する。",
+    "references": [
+      {
+        "title": "REST API endpoints for self-hosted runner groups",
+        "url": "https://docs.github.com/en/rest/actions/self-hosted-runner-groups"
+      }
+    ],
+    "tags": [
+      "ID 管理",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0124",
+    "category": "enterprise",
+    "subcategory": "非公開限定",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "ランナーグループの visibility を、今後追加するものを含めて非公開リポジトリに限定する。どの値を使うか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "internal",
+        "explanation": "この設定の列挙値ではない。"
+      },
+      {
+        "id": "b",
+        "text": "private",
+        "explanation": "非公開だけを指定する組込みの選択肢だ。"
+      },
+      {
+        "id": "c",
+        "text": "selected",
+        "explanation": "個々の ID の指定用だ。"
+      },
+      {
+        "id": "d",
+        "text": "all",
+        "explanation": "非公開限定を直接表さない。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "非公開だけを指定する組込みの選択肢だ。",
+    "references": [
+      {
+        "title": "REST API endpoints for self-hosted runner groups",
+        "url": "https://docs.github.com/en/rest/actions/self-hosted-runner-groups"
+      }
+    ],
+    "tags": [
+      "非公開限定",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0125",
+    "category": "enterprise",
+    "subcategory": "ARC 導入",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "ARC のコントローラーを Kubernetes に導入する際、公式が提供するパッケージはどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ワークフローテンプレート",
+        "explanation": "リポジトリの CI 定義用だ。"
+      },
+      {
+        "id": "b",
+        "text": "ランナー登録トークン",
+        "explanation": "登録の認証情報だ。"
+      },
+      {
+        "id": "c",
+        "text": "アクションメタデータ",
+        "explanation": "アクションの実行方法を記述する。"
+      },
+      {
+        "id": "d",
+        "text": "Helm チャート",
+        "explanation": "管理用 Pod などのリソースを展開する。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "管理用 Pod などのリソースを展開する。",
+    "references": [
+      {
+        "title": "Actions Runner Controller",
+        "url": "https://docs.github.com/en/actions/concepts/runners/actions-runner-controller"
+      }
+    ],
+    "tags": [
+      "ARC 導入",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0126",
+    "category": "enterprise",
+    "subcategory": "ARC Listener",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "ARC の Listener がジョブの到来を待つとき、GitHub Actions とどのように通信するか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Git の定期 fetch",
+        "explanation": "変更履歴の取得ではない。"
+      },
+      {
+        "id": "b",
+        "text": "HTTPS のロングポーリング",
+        "explanation": "接続を確立して Job Available を待つ。"
+      },
+      {
+        "id": "c",
+        "text": "SMTP 通知の受信",
+        "explanation": "メール配送には依存しない。"
+      },
+      {
+        "id": "d",
+        "text": "SSH の着信待ち",
+        "explanation": "GitHub からのログインを待つ構成ではない。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "接続を確立して Job Available を待つ。",
+    "references": [
+      {
+        "title": "Actions Runner Controller",
+        "url": "https://docs.github.com/en/actions/concepts/runners/actions-runner-controller"
+      }
+    ],
+    "tags": [
+      "ARC Listener",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0127",
+    "category": "enterprise",
+    "subcategory": "ARC 受付",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "Runner ScaleSet Listener が Job Available を受け取った。受領確認を返す前に判断するのは何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ジョブが成功したか",
+        "explanation": "実行開始より前だ。"
+      },
+      {
+        "id": "b",
+        "text": "Pod 削除が完了したか",
+        "explanation": "処理後の操作だ。"
+      },
+      {
+        "id": "c",
+        "text": "成果物のハッシュが一致するか",
+        "explanation": "まだビルド前だ。"
+      },
+      {
+        "id": "d",
+        "text": "希望数まで拡張可能か",
+        "explanation": "処理容量を増やせるときに通知を確認する。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "処理容量を増やせるときに通知を確認する。",
+    "references": [
+      {
+        "title": "Actions Runner Controller",
+        "url": "https://docs.github.com/en/actions/concepts/runners/actions-runner-controller"
+      }
+    ],
+    "tags": [
+      "ARC 受付",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0128",
+    "category": "enterprise",
+    "subcategory": "ARC レプリカ",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "ARC で希望ランナー台数を反映するため、Listener が Kubernetes API 経由で変更する直接の対象はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "コンテナレジストリ",
+        "explanation": "イメージ保管庫だ。"
+      },
+      {
+        "id": "b",
+        "text": "コントローラーの Deployment",
+        "explanation": "制御プロセス数とは異なる。"
+      },
+      {
+        "id": "c",
+        "text": "Ephemeral RunnerSet",
+        "explanation": "レプリカ数を更新してランナー作成につなげる。"
+      },
+      {
+        "id": "d",
+        "text": "個々の WorkflowRun",
+        "explanation": "GitHub 側の実行記録だ。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "レプリカ数を更新してランナー作成につなげる。",
+    "references": [
+      {
+        "title": "Actions Runner Controller",
+        "url": "https://docs.github.com/en/actions/concepts/runners/actions-runner-controller"
+      }
+    ],
+    "tags": [
+      "ARC レプリカ",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0129",
+    "category": "enterprise",
+    "subcategory": "ARC 認証",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "新しい ARC ランナー Pod が GitHub Actions サービスに登録するとき使う情報は何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "イメージ pull 用 Secret",
+        "explanation": "レジストリ取得用だ。"
+      },
+      {
+        "id": "b",
+        "text": "ジョブの GITHUB_TOKEN",
+        "explanation": "登録後に受け取るジョブ内で使う。"
+      },
+      {
+        "id": "c",
+        "text": "クラウドの OIDC アクセストークン",
+        "explanation": "デプロイ先の認証とは異なる。"
+      },
+      {
+        "id": "d",
+        "text": "JIT 構成トークン",
+        "explanation": "EphemeralRunner Controller が登録用に要求する。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "EphemeralRunner Controller が登録用に要求する。",
+    "references": [
+      {
+        "title": "Actions Runner Controller",
+        "url": "https://docs.github.com/en/actions/concepts/runners/actions-runner-controller"
+      }
+    ],
+    "tags": [
+      "ARC 認証",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0130",
+    "category": "enterprise",
+    "subcategory": "ARC ライフサイクル",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "ARC でジョブが正常に完了した直後、短命ランナーの削除についてどの動作が想定されるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "リポジトリ所有者が登録解除するまで待つ",
+        "explanation": "通常処理は自動だ。"
+      },
+      {
+        "id": "b",
+        "text": "Pod を恒久的に再利用する",
+        "explanation": "短命型の運用ではない。"
+      },
+      {
+        "id": "c",
+        "text": "Listener も毎回削除する",
+        "explanation": "ジョブ用 Pod とは役割が違う。"
+      },
+      {
+        "id": "d",
+        "text": "GitHub 側へ削除可否を確認する",
+        "explanation": "許可されると Ephemeral RunnerSet が削除する。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "許可されると Ephemeral RunnerSet が削除する。",
+    "references": [
+      {
+        "title": "Actions Runner Controller",
+        "url": "https://docs.github.com/en/actions/concepts/runners/actions-runner-controller"
+      }
+    ],
+    "tags": [
+      "ARC ライフサイクル",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0131",
+    "category": "enterprise",
+    "subcategory": "ARC 名前制限",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "Helm インストール名は Kubernetes の長さ上限以内なのに ARC の一部リソースで名前が長すぎる。なぜか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "実行 ID が常に全名に付く",
+        "explanation": "インストール時にはジョブがない。"
+      },
+      {
+        "id": "b",
+        "text": "リソース種別の固定接尾辞が加わる",
+        "explanation": "接尾辞の分だけインストール名を短くする。"
+      },
+      {
+        "id": "c",
+        "text": "YAML のインデントも名前に入る",
+        "explanation": "構造用空白は名前ではない。"
+      },
+      {
+        "id": "d",
+        "text": "全チーム名が連結される",
+        "explanation": "チーム一覧から生成しない。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "接尾辞の分だけインストール名を短くする。",
+    "references": [
+      {
+        "title": "Actions Runner Controller",
+        "url": "https://docs.github.com/en/actions/concepts/runners/actions-runner-controller"
+      }
+    ],
+    "tags": [
+      "ARC 名前制限",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0132",
+    "category": "enterprise",
+    "subcategory": "ARC 実行先",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "単一の ARC スケールセット ci-k8s を直接指定したい。ワークフローのどの場所にその名前を書くか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ジョブの uses",
+        "explanation": "再利用ワークフローの参照用だ。"
+      },
+      {
+        "id": "b",
+        "text": "対象ジョブの runs-on",
+        "explanation": "スケールセット名を実行先として照合できる。"
+      },
+      {
+        "id": "c",
+        "text": "ジョブの environment",
+        "explanation": "デプロイ環境用だ。"
+      },
+      {
+        "id": "d",
+        "text": "ジョブの container",
+        "explanation": "実行用イメージの指定だ。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "スケールセット名を実行先として照合できる。",
+    "references": [
+      {
+        "title": "Actions Runner Controller",
+        "url": "https://docs.github.com/en/actions/concepts/runners/actions-runner-controller"
+      }
+    ],
+    "tags": [
+      "ARC 実行先",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0133",
+    "category": "enterprise",
+    "subcategory": "ARC 障害診断",
+    "difficulty": "exam",
+    "type": "single",
+    "question": "ARC で Listener が通知を受け、Pod 作成と登録までは成功したがジョブ詳細が届かない。通信の確認先として最も直接的なのはどこか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ランナー Pod からの HTTPS ロングポーリング",
+        "explanation": "登録後に詳細取得用の別接続を確立する。"
+      },
+      {
+        "id": "b",
+        "text": "Helm リリースの取得元",
+        "explanation": "すでに Pod が作成されている。"
+      },
+      {
+        "id": "c",
+        "text": "Listener の初回認証",
+        "explanation": "通知受信まで成功している。"
+      },
+      {
+        "id": "d",
+        "text": "終了後の削除可否照会",
+        "explanation": "実行前の障害だ。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "登録後に詳細取得用の別接続を確立する。",
+    "references": [
+      {
+        "title": "Actions Runner Controller",
+        "url": "https://docs.github.com/en/actions/concepts/runners/actions-runner-controller"
+      }
+    ],
+    "tags": [
+      "ARC 障害診断",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0134",
+    "category": "enterprise",
+    "subcategory": "搭載ソフト",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "組織で GitHub 所有イメージの搭載ツール変更を定期点検する。公式に示された通常の更新周期はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "OS の寿命まで更新なし",
+        "explanation": "OS 世代の間にも更新される。"
+      },
+      {
+        "id": "b",
+        "text": "毎ジョブ",
+        "explanation": "都度すべて再ビルドするわけではない。"
+      },
+      {
+        "id": "c",
+        "text": "四半期",
+        "explanation": "変更の把握が遅れる。"
+      },
+      {
+        "id": "d",
+        "text": "週次",
+        "explanation": "複数日かけて新しいイメージが展開される。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "複数日かけて新しいイメージが展開される。",
+    "references": [
+      {
+        "title": "GitHub-hosted runners",
+        "url": "https://docs.github.com/en/actions/concepts/runners/github-hosted-runners"
+      }
+    ],
+    "tags": [
+      "搭載ソフト",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0135",
+    "category": "enterprise",
+    "subcategory": "イメージ SBOM",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "ホスト型ランナーの構成監査で、公式に各イメージビルドの SBOM が提供される OS を2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "自社管理の独自 Linux",
+        "explanation": "自社側のビルドは対象外だ。"
+      },
+      {
+        "id": "b",
+        "text": "macOS",
+        "explanation": "この提供対象として案内されていない。"
+      },
+      {
+        "id": "c",
+        "text": "Ubuntu",
+        "explanation": "ビルドごとの部品表がある。"
+      },
+      {
+        "id": "d",
+        "text": "Windows",
+        "explanation": "イメージに含まれる部品を調べられる。"
+      }
+    ],
+    "correctAnswers": [
+      "c",
+      "d"
+    ],
+    "explanation": "イメージに含まれる部品を調べられる。ビルドごとの部品表がある。",
+    "references": [
+      {
+        "title": "GitHub-hosted runners",
+        "url": "https://docs.github.com/en/actions/concepts/runners/github-hosted-runners"
+      }
+    ],
+    "tags": [
+      "イメージ SBOM",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0136",
+    "category": "enterprise",
+    "subcategory": "ツール要望",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "GitHub 所有の標準 VM イメージに新しいツールを同梱してほしい。公式の要望先はどこか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "自社の Actions 設定",
+        "explanation": "GitHub 配布物への要望は届かない。"
+      },
+      {
+        "id": "b",
+        "text": "actions/checkout の Issue",
+        "explanation": "ソース取得アクションの保守先だ。"
+      },
+      {
+        "id": "c",
+        "text": "actions/toolkit の Issue",
+        "explanation": "アクション開発ライブラリのリポジトリだ。"
+      },
+      {
+        "id": "d",
+        "text": "actions/runner-images の Issue",
+        "explanation": "搭載ソフトの要望と更新の告知を扱う。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "搭載ソフトの要望と更新の告知を扱う。",
+    "references": [
+      {
+        "title": "GitHub-hosted runners",
+        "url": "https://docs.github.com/en/actions/concepts/runners/github-hosted-runners"
+      }
+    ],
+    "tags": [
+      "ツール要望",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0137",
+    "category": "enterprise",
+    "subcategory": "setup-node",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "actions/setup-node で node-version と .nvmrc を次のように指定した。.nvmrc は20だ。要求される版はどれか。",
+    "code": "with:\n  node-version: '22'\n  node-version-file: .nvmrc",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "id": "a",
+        "text": "22",
+        "explanation": "直接入力がファイルの指定に優先する。"
+      },
+      {
+        "id": "b",
+        "text": "20",
+        "explanation": "ファイルは直接入力がないときに使う。"
+      },
+      {
+        "id": "c",
+        "text": "競合エラー",
+        "explanation": "優先順が定義されている。"
+      },
+      {
+        "id": "d",
+        "text": "両方",
+        "explanation": "複数版の同時指定にはならない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "直接入力がファイルの指定に優先する。",
+    "references": [
+      {
+        "title": "actions/setup-node README",
+        "url": "https://github.com/actions/setup-node"
+      }
+    ],
+    "tags": [
+      "setup-node",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0138",
+    "category": "enterprise",
+    "subcategory": "ツールキャッシュ",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "setup-node の標準設定で特定の LTS 版を要求した。外部ダウンロードに先立つ処理は何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "node_modules を再帰検索",
+        "explanation": "依存パッケージの領域だ。"
+      },
+      {
+        "id": "b",
+        "text": "最新ベータ版を必ず導入",
+        "explanation": "版指定を無視しない。"
+      },
+      {
+        "id": "c",
+        "text": "ローカルのツールキャッシュで semver を照合",
+        "explanation": "条件が合えば既存バイナリを利用する。"
+      },
+      {
+        "id": "d",
+        "text": "npm レジストリを優先",
+        "explanation": "Node 本体の取得先ではない。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "条件が合えば既存バイナリを利用する。",
+    "references": [
+      {
+        "title": "actions/setup-node README",
+        "url": "https://github.com/actions/setup-node"
+      }
+    ],
+    "tags": [
+      "ツールキャッシュ",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0139",
+    "category": "enterprise",
+    "subcategory": "閉域ランナー",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "GHES の閉域自己ホスト型で setup-node 自体は取得済みだが外部取得経路もミラーもない。指定 Node を使うには何を事前準備するか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "npm の認証だけ追加",
+        "explanation": "外部への経路はできない。"
+      },
+      {
+        "id": "b",
+        "text": "対応版をツールキャッシュに配置",
+        "explanation": "必要なランタイムをローカルから解決させる。"
+      },
+      {
+        "id": "c",
+        "text": "package-lock.json だけ用意",
+        "explanation": "依存グラフであり実行ファイルではない。"
+      },
+      {
+        "id": "d",
+        "text": "Artifact 保持期間を延長",
+        "explanation": "自動でツールキャッシュには入らない。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "必要なランタイムをローカルから解決させる。",
+    "references": [
+      {
+        "title": "actions/setup-node README",
+        "url": "https://github.com/actions/setup-node"
+      }
+    ],
+    "tags": [
+      "閉域ランナー",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0140",
+    "category": "enterprise",
+    "subcategory": "setup-node",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "actions/setup-node の cache に npm を指定した。依存の取得を高速化したので npm ci を省略してよいか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "いいえ",
+        "explanation": "パッケージマネージャーのデータを再利用し、node_modules は復元しない。"
+      },
+      {
+        "id": "b",
+        "text": "はい",
+        "explanation": "キャッシュヒットだけではプロジェクトへの導入が完了しない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "パッケージマネージャーのデータを再利用し、node_modules は復元しない。",
+    "references": [
+      {
+        "title": "actions/setup-node README",
+        "url": "https://github.com/actions/setup-node"
+      }
+    ],
+    "tags": [
+      "setup-node",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0141",
+    "category": "enterprise",
+    "subcategory": "モノレポ",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "setup-node の npm キャッシュを使う。ロックファイルが frontend/package-lock.json にのみある。どの入力でハッシュの対象を指定するか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "cache-dependency-path",
+        "explanation": "ルート以外の依存定義を指定できる。"
+      },
+      {
+        "id": "b",
+        "text": "mirror",
+        "explanation": "Node 配布元のミラーだ。"
+      },
+      {
+        "id": "c",
+        "text": "node-version-file",
+        "explanation": "Node の版選択に使う。"
+      },
+      {
+        "id": "d",
+        "text": "registry-url",
+        "explanation": "取得元の URL だ。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "ルート以外の依存定義を指定できる。",
+    "references": [
+      {
+        "title": "actions/setup-node README",
+        "url": "https://github.com/actions/setup-node"
+      }
+    ],
+    "tags": [
+      "モノレポ",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0142",
+    "category": "enterprise",
+    "subcategory": "自動キャッシュ",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "setup-node v6 を高権限ジョブで使う。package.json は packageManager に npm を持ち、cache 入力は未指定だ。自動キャッシュを止める指定は何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "package-manager-cache を false",
+        "explanation": "npm の自動検出による保存を無効化する。"
+      },
+      {
+        "id": "b",
+        "text": "check-latest を false",
+        "explanation": "版の検索を制御する。"
+      },
+      {
+        "id": "c",
+        "text": "node-version を固定",
+        "explanation": "依存キャッシュの有効化とは別だ。"
+      },
+      {
+        "id": "d",
+        "text": "cache を npm",
+        "explanation": "明示的にキャッシュを使う。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "npm の自動検出による保存を無効化する。",
+    "references": [
+      {
+        "title": "actions/setup-node README",
+        "url": "https://github.com/actions/setup-node"
+      }
+    ],
+    "tags": [
+      "自動キャッシュ",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0143",
+    "category": "enterprise",
+    "subcategory": "バイナリミラー",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "setup-node の mirror を社内配布先に向けた。認証用の mirror-token はどのように送られるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "URL のフラグメント",
+        "explanation": "HTTP の送信先に渡らない。"
+      },
+      {
+        "id": "b",
+        "text": "Authorization ヘッダーの Bearer",
+        "explanation": "ミラー取得用の認証トークンとして渡す。"
+      },
+      {
+        "id": "c",
+        "text": "npm の設定用メールアドレス",
+        "explanation": "配布先の認証にならない。"
+      },
+      {
+        "id": "d",
+        "text": "SSH 公開鍵",
+        "explanation": "HTTP トークンの形式と異なる。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "ミラー取得用の認証トークンとして渡す。",
+    "references": [
+      {
+        "title": "actions/setup-node README",
+        "url": "https://github.com/actions/setup-node"
+      }
+    ],
+    "tags": [
+      "バイナリミラー",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0144",
+    "category": "enterprise",
+    "subcategory": "バージョン選択",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "setup-node で node-version に current を指定した。公式の配布一覧に安定版とより新しいプレリリースがある。どれが対象か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "最新プレリリース",
+        "explanation": "試験公開版を選ぶ指定ではない。"
+      },
+      {
+        "id": "b",
+        "text": "現在の PATH だけで決定",
+        "explanation": "配布一覧をもとに解決する。"
+      },
+      {
+        "id": "c",
+        "text": "常に最古の LTS",
+        "explanation": "current は最古の指定ではない。"
+      },
+      {
+        "id": "d",
+        "text": "一覧の最新安定版",
+        "explanation": "プレリリースは候補から除かれる。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "プレリリースは候補から除かれる。",
+    "references": [
+      {
+        "title": "actions/setup-node README",
+        "url": "https://github.com/actions/setup-node"
+      }
+    ],
+    "tags": [
+      "バージョン選択",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0145",
+    "category": "enterprise",
+    "subcategory": "setup-python",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "setup-python の python-version を省略した。リポジトリのルートに .python-version がある場合、どこから版の解決を試みるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": ".python-version",
+        "explanation": "既定の定義ファイルを先に確認する。"
+      },
+      {
+        "id": "b",
+        "text": "常に PATH の先頭",
+        "explanation": "定義ファイルがない場合の動作だ。"
+      },
+      {
+        "id": "c",
+        "text": "requirements.txt",
+        "explanation": "通常はパッケージの依存定義だ。"
+      },
+      {
+        "id": "d",
+        "text": "最新のリリース候補",
+        "explanation": "明示選択なしで試験版にはしない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "既定の定義ファイルを先に確認する。",
+    "references": [
+      {
+        "title": "actions/setup-python README",
+        "url": "https://github.com/actions/setup-python"
+      }
+    ],
+    "tags": [
+      "setup-python",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0146",
+    "category": "enterprise",
+    "subcategory": "setup-python",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "setup-python がローカルで一致する版を見つけられない。CPython と PyPy の既定のダウンロード元の対応はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "両方とも GitHub Releases",
+        "explanation": "PyPy は別の配布元だ。"
+      },
+      {
+        "id": "b",
+        "text": "両方とも PyPI",
+        "explanation": "パッケージ配布と本体を混同している。"
+      },
+      {
+        "id": "c",
+        "text": "両方とも python.org",
+        "explanation": "CPython のこのアクションでの取得経路が異なる。"
+      },
+      {
+        "id": "d",
+        "text": "CPython は GitHub Releases、PyPy は公式配布元",
+        "explanation": "実装ごとに取得元が分かれる。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "実装ごとに取得元が分かれる。",
+    "references": [
+      {
+        "title": "actions/setup-python README",
+        "url": "https://github.com/actions/setup-python"
+      }
+    ],
+    "tags": [
+      "setup-python",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0147",
+    "category": "enterprise",
+    "subcategory": "Python アーキテクチャ",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "setup-python で architecture を指定しない場合、インタープリターのアーキテクチャは何に合わせるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "依存ファイルの最終更新者の端末",
+        "explanation": "コミットした端末には依存しない。"
+      },
+      {
+        "id": "b",
+        "text": "ホスト OS",
+        "explanation": "既定はホスト側のアーキテクチャだ。"
+      },
+      {
+        "id": "c",
+        "text": "常に x64",
+        "explanation": "arm64 環境もある。"
+      },
+      {
+        "id": "d",
+        "text": "常に x86",
+        "explanation": "固定ではない。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "既定はホスト側のアーキテクチャだ。",
+    "references": [
+      {
+        "title": "actions/setup-python README",
+        "url": "https://github.com/actions/setup-python"
+      }
+    ],
+    "tags": [
+      "Python アーキテクチャ",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0148",
+    "category": "enterprise",
+    "subcategory": "Python 依存管理",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "setup-python で cache に pip を指定した。保存される対象は何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "pip のグローバルキャッシュ",
+        "explanation": "取得済みパッケージのデータを再利用する。"
+      },
+      {
+        "id": "b",
+        "text": "プロジェクトの仮想環境全体",
+        "explanation": "pipenv 等の方式と異なる。"
+      },
+      {
+        "id": "c",
+        "text": "Python の全ツールキャッシュ",
+        "explanation": "本体の版管理とは別だ。"
+      },
+      {
+        "id": "d",
+        "text": "作業領域すべて",
+        "explanation": "ソース全体を対象にしない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "取得済みパッケージのデータを再利用する。",
+    "references": [
+      {
+        "title": "actions/setup-python README",
+        "url": "https://github.com/actions/setup-python"
+      }
+    ],
+    "tags": [
+      "Python 依存管理",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0149",
+    "category": "enterprise",
+    "subcategory": "Python 実装",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "setup-python で PyPy 3.11 を選ぶ python-version の記述はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "3.11",
+        "explanation": "通常の CPython を選ぶ。"
+      },
+      {
+        "id": "b",
+        "text": "pypy3.11",
+        "explanation": "PyPy の実装名と版を組み合わせる。"
+      },
+      {
+        "id": "c",
+        "text": "graalpy-24.0",
+        "explanation": "異なる Python 実装だ。"
+      },
+      {
+        "id": "d",
+        "text": "3.13t",
+        "explanation": "フリースレッド版の指定だ。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "PyPy の実装名と版を組み合わせる。",
+    "references": [
+      {
+        "title": "actions/setup-python README",
+        "url": "https://github.com/actions/setup-python"
+      }
+    ],
+    "tags": [
+      "Python 実装",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0150",
+    "category": "enterprise",
+    "subcategory": "依存再現性",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "setup-python のキャッシュを使い requirements.txt も変えていないが、pip が更新版を取りに行く。再現性を上げる対策はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Python の CPU 種別を変更する",
+        "explanation": "依存の許容範囲は同じだ。"
+      },
+      {
+        "id": "b",
+        "text": "毎回キャッシュを消す",
+        "explanation": "再取得しても固定されない。"
+      },
+      {
+        "id": "c",
+        "text": "依存パッケージの版を固定する",
+        "explanation": "下限指定だけでは条件を満たす新しい版が候補に入る。"
+      },
+      {
+        "id": "d",
+        "text": "キャッシュキーを短縮する",
+        "explanation": "版の制約を変えない。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "下限指定だけでは条件を満たす新しい版が候補に入る。",
+    "references": [
+      {
+        "title": "actions/setup-python README",
+        "url": "https://github.com/actions/setup-python"
+      }
+    ],
+    "tags": [
+      "依存再現性",
+      "enterprise",
+      "Runner"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  }
+]

@@ -1,0 +1,3444 @@
+[
+  {
+    "id": "GH200-CA-0037",
+    "category": "custom-actions",
+    "subcategory": "種別",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "Dockerアクションを実行できる自己ホスト機の構成は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "LinuxとNode.jsのみ",
+        "explanation": "コンテナ実行機能がない",
+        "id": "a"
+      },
+      {
+        "text": "macOSとDocker Desktop",
+        "explanation": "OS条件外",
+        "id": "b"
+      },
+      {
+        "text": "LinuxとDocker",
+        "explanation": "Linux上のDocker実行環境が必要",
+        "id": "c"
+      },
+      {
+        "text": "WindowsとDocker",
+        "explanation": "Windowsランナーは対象外",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "Linux上のDocker実行環境が必要。",
+    "references": [
+      {
+        "title": "GitHub · 種別",
+        "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/custom-actions"
+      }
+    ],
+    "tags": [
+      "種別",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0038",
+    "category": "custom-actions",
+    "subcategory": "移植性",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "主要3 OSのホスト型ランナーで同じ変換処理を環境準備なしで使う。最適な実装は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "外部バイナリ不要のJavaScript",
+        "explanation": "ランナー上で直接実行できる",
+        "id": "a"
+      },
+      {
+        "text": "Windows専用exeを呼ぶNode.js",
+        "explanation": "起動する形式が非互換",
+        "id": "b"
+      },
+      {
+        "text": "aptに依存するComposite",
+        "explanation": "aptは全OS共通でない",
+        "id": "c"
+      },
+      {
+        "text": "Linuxコンテナ",
+        "explanation": "macOSでは実行不可",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "ランナー上で直接実行できる。",
+    "references": [
+      {
+        "title": "GitHub · 移植性",
+        "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/custom-actions"
+      }
+    ],
+    "tags": [
+      "移植性",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0039",
+    "category": "custom-actions",
+    "subcategory": "実行環境",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Linux専用の変換器とシステムライブラリを同じ版で同梱し、ホストの導入状況に依存させたくない。適切な方式は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "Compositeで絶対パス指定",
+        "explanation": "配置先に導入済みとは限らない",
+        "id": "a"
+      },
+      {
+        "text": "Docker化",
+        "explanation": "依存と実行環境を一緒に配れる",
+        "id": "b"
+      },
+      {
+        "text": "inputsで版を指定",
+        "explanation": "入力宣言では環境を作れない",
+        "id": "c"
+      },
+      {
+        "text": "JavaScriptからPATHで探索",
+        "explanation": "導入状況に左右される",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "依存と実行環境を一緒に配れる。",
+    "references": [
+      {
+        "title": "GitHub · 実行環境",
+        "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/custom-actions"
+      }
+    ],
+    "tags": [
+      "実行環境",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0040",
+    "category": "custom-actions",
+    "subcategory": "パフォーマンス",
+    "difficulty": "beginner",
+    "type": "boolean",
+    "question": "Node.js処理を毎回イメージビルドするDockerアクションへ移すだけで、実行開始は必ず速くなる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "構築時間もかかる",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "直接動くJavaScriptはコンテナ準備が不要",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "直接動くJavaScriptはコンテナ準備が不要。",
+    "references": [
+      {
+        "title": "GitHub · パフォーマンス",
+        "url": "https://docs.github.com/en/actions/concepts/workflows-and-actions/custom-actions"
+      }
+    ],
+    "tags": [
+      "パフォーマンス",
+      "custom-actions",
+      "e."
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0041",
+    "category": "custom-actions",
+    "subcategory": "commands",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "ランナーへシェルから注釈コマンドを送る標準的な経路は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "GITHUB_OUTPUT",
+        "explanation": "名前付き出力用",
+        "id": "a"
+      },
+      {
+        "text": "GITHUB_PATH",
+        "explanation": "検索先追加用",
+        "id": "b"
+      },
+      {
+        "text": "標準出力",
+        "explanation": "ランナーが命令を解釈する",
+        "id": "c"
+      },
+      {
+        "text": "標準入力",
+        "explanation": "プロセスへの入力用",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "ランナーが命令を解釈する。",
+    "references": [
+      {
+        "title": "GitHub · commands",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "commands",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0042",
+    "category": "custom-actions",
+    "subcategory": "commands",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "注釈コマンドで WARNING と FILE を大文字にしても命令名とパラメーター名は認識される。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "どちらも大小文字を区別しない",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "パスなどの値の大小区別と混同している",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "どちらも大小文字を区別しない。",
+    "references": [
+      {
+        "title": "GitHub · commands",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "commands",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0043",
+    "category": "custom-actions",
+    "subcategory": "annotations",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "lint.js の行番号が内部でゼロ始まりの7、列がゼロ始まりの2だ。注釈の開始位置は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "line=8,col=2",
+        "explanation": "列が1つ前",
+        "id": "a"
+      },
+      {
+        "text": "line=7,col=2",
+        "explanation": "両方未変換",
+        "id": "b"
+      },
+      {
+        "text": "line=8,col=3",
+        "explanation": "両方1始まりに変換",
+        "id": "c"
+      },
+      {
+        "text": "line=7,col=3",
+        "explanation": "行が1つ前",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "両方1始まりに変換。",
+    "references": [
+      {
+        "title": "GitHub · annotations",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "annotations",
+      "custom-actions",
+      "t."
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0044",
+    "category": "custom-actions",
+    "subcategory": "annotations",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "注釈の診断範囲の終端を示す名前を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "endLine",
+        "explanation": "終了行を指定",
+        "id": "a"
+      },
+      {
+        "text": "endColumn",
+        "explanation": "終了列を指定",
+        "id": "b"
+      },
+      {
+        "text": "col",
+        "explanation": "開始列用",
+        "id": "c"
+      },
+      {
+        "text": "line",
+        "explanation": "開始行用",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "終了行を指定。終了列を指定。",
+    "references": [
+      {
+        "title": "GitHub · annotations",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "annotations",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0045",
+    "category": "custom-actions",
+    "subcategory": "annotations",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "テストの成功をファイル位置に紐づく情報注釈にする。警告やエラーに分類しない命令は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "debug",
+        "explanation": "デバッグログ用",
+        "id": "a"
+      },
+      {
+        "text": "warning",
+        "explanation": "警告になる",
+        "id": "b"
+      },
+      {
+        "text": "notice",
+        "explanation": "通常の通知注釈を作成",
+        "id": "c"
+      },
+      {
+        "text": "error",
+        "explanation": "エラー注釈になる",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "通常の通知注釈を作成。",
+    "references": [
+      {
+        "title": "GitHub · annotations",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "annotations",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0046",
+    "category": "custom-actions",
+    "subcategory": "commands",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "core.setFailed の動作をシェルで再現する操作を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "環境変数に failure を設定",
+        "explanation": "終了状態は変わらない",
+        "id": "a"
+      },
+      {
+        "text": "exit 0",
+        "explanation": "成功を示す",
+        "id": "b"
+      },
+      {
+        "text": "error 注釈",
+        "explanation": "失敗理由を記録",
+        "id": "c"
+      },
+      {
+        "text": "exit 1",
+        "explanation": "非ゼロで失敗を通知",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c",
+      "d"
+    ],
+    "explanation": "失敗理由を記録。非ゼロで失敗を通知。",
+    "references": [
+      {
+        "title": "GitHub · commands",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "commands",
+      "custom-actions",
+      "e."
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0047",
+    "category": "custom-actions",
+    "subcategory": "commands",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "テスト対象に命令に似た行があり、ログ表示時の解釈を一時停止したい。正しい組は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "echo off と固定文字列",
+        "explanation": "エコー制御でも解釈は続く",
+        "id": "a"
+      },
+      {
+        "text": "stop-commands と実行ごとの乱数",
+        "explanation": "予測しにくい固有値で停止区間を保護",
+        "id": "b"
+      },
+      {
+        "text": "add-mask とファイル名",
+        "explanation": "指定文字列を隠すだけ",
+        "id": "c"
+      },
+      {
+        "text": "group と endgroup",
+        "explanation": "折りたたんでも解釈される",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "予測しにくい固有値で停止区間を保護。",
+    "references": [
+      {
+        "title": "GitHub · commands",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "commands",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0048",
+    "category": "custom-actions",
+    "subcategory": "commands",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "一時停止に使った固有値を marker に保持している。Bashで命令の認識を再開する出力は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "::$marker::",
+        "explanation": "停止時のトークンを二重コロンで囲む",
+        "id": "a"
+      },
+      {
+        "text": "別の乱数",
+        "explanation": "停止時と一致しない",
+        "id": "b"
+      },
+      {
+        "text": "resume-commands",
+        "explanation": "その名前の再開命令ではない",
+        "id": "c"
+      },
+      {
+        "text": "endgroup",
+        "explanation": "ログの区切りを閉じるだけ",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "停止時のトークンを二重コロンで囲む。",
+    "references": [
+      {
+        "title": "GitHub · commands",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "commands",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0049",
+    "category": "custom-actions",
+    "subcategory": "state",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "mainが作った一時ファイルを同じアクションのpostだけで削除する。パスを渡す専用ファイルは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "GITHUB_STATE",
+        "explanation": "同一アクション内で共有",
+        "id": "a"
+      },
+      {
+        "text": "GITHUB_OUTPUT",
+        "explanation": "呼び出し側向け",
+        "id": "b"
+      },
+      {
+        "text": "GITHUB_ENV",
+        "explanation": "後続にも公開される",
+        "id": "c"
+      },
+      {
+        "text": "GITHUB_PATH",
+        "explanation": "検索先用",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "同一アクション内で共有。",
+    "references": [
+      {
+        "title": "GitHub · state",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "state",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0050",
+    "category": "custom-actions",
+    "subcategory": "state",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "pre が GITHUB_STATE に processID=42 と書いた。mainでの変数名は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "processID",
+        "explanation": "保存名だけでは不可",
+        "id": "a"
+      },
+      {
+        "text": "GITHUB_processID",
+        "explanation": "既定変数と混同",
+        "id": "b"
+      },
+      {
+        "text": "INPUT_processID",
+        "explanation": "入力用",
+        "id": "c"
+      },
+      {
+        "text": "STATE_processID",
+        "explanation": "保存名にSTATE_が付く",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "保存名にSTATE_が付く。",
+    "references": [
+      {
+        "title": "GitHub · state",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "state",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0051",
+    "category": "custom-actions",
+    "subcategory": "state",
+    "difficulty": "advanced",
+    "type": "boolean",
+    "question": "同じジョブで別々のアクションが同名の状態値を保存した。後から書いた方が両方のpostで見える。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "通常の環境変数とは異なる",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "書いたアクションごとに分離される",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "書いたアクションごとに分離される。",
+    "references": [
+      {
+        "title": "GitHub · state",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "state",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0052",
+    "category": "custom-actions",
+    "subcategory": "encoding",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Windows PowerShell 5.1から環境ファイルへ日本語を追記して文字化けした。対策は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "既定で追記",
+        "explanation": "5.1はUTF-8が既定ではない",
+        "id": "a"
+      },
+      {
+        "text": "Out-Fileでutf8とAppend",
+        "explanation": "旧版はUTF-8を明示し既存行も残す",
+        "id": "b"
+      },
+      {
+        "text": "ASCIIで追記",
+        "explanation": "日本語を保持できない",
+        "id": "c"
+      },
+      {
+        "text": "UTF-16で上書き",
+        "explanation": "形式違いで既存行も失う",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "旧版はUTF-8を明示し既存行も残す。",
+    "references": [
+      {
+        "title": "GitHub · encoding",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "encoding",
+      "custom-actions",
+      "ow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0053",
+    "category": "custom-actions",
+    "subcategory": "environment",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "GITHUB_ENV で NODE_OPTIONS を指定し後続のNode.js起動オプションを任意に設定できる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "一般の変数と異なる制約がある",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "セキュリティ上この変数は設定禁止",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "セキュリティ上この変数は設定禁止。",
+    "references": [
+      {
+        "title": "GitHub · environment",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "environment",
+      "custom-actions",
+      "e."
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0054",
+    "category": "custom-actions",
+    "subcategory": "delimiter",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "外部の任意の複数行文書を次の処理へ渡す。固定のEOF行が含まれ得る。推奨策は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "ファイル保存しパスを渡す",
+        "explanation": "区切り行の衝突に依存しない",
+        "id": "a"
+      },
+      {
+        "text": "常にEOFを使う",
+        "explanation": "単独行で値が終わる",
+        "id": "b"
+      },
+      {
+        "text": "改行ごとに別の変数宣言",
+        "explanation": "文書の境界を保持できない",
+        "id": "c"
+      },
+      {
+        "text": "先頭行だけ引用",
+        "explanation": "途中の区切り行は残る",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "区切り行の衝突に依存しない。",
+    "references": [
+      {
+        "title": "GitHub · delimiter",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "delimiter",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0055",
+    "category": "custom-actions",
+    "subcategory": "summary",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "同じBashステップで概要へ途中結果を書いた後、最終結果だけに置き換えるリダイレクトは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "単一の >",
+        "explanation": "当該内容を上書き",
+        "id": "a"
+      },
+      {
+        "text": "1>&2",
+        "explanation": "標準エラーへ送る",
+        "id": "b"
+      },
+      {
+        "text": "二重の >>",
+        "explanation": "追記用",
+        "id": "c"
+      },
+      {
+        "text": "入力の <",
+        "explanation": "読み込み用",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "当該内容を上書き。",
+    "references": [
+      {
+        "title": "GitHub · summary",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "summary",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0056",
+    "category": "custom-actions",
+    "subcategory": "summary",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "後続で GITHUB_STEP_SUMMARY を削除すれば完了した先行ステップの概要も削除できる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "ステップごとに別ファイル",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "アップロード後は他ステップから変更できない",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "アップロード後は他ステップから変更できない。",
+    "references": [
+      {
+        "title": "GitHub · summary",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "summary",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0057",
+    "category": "custom-actions",
+    "subcategory": "summary",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "本体は成功したが1ステップが2 MiBの概要を書いた。予想される結果を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "転送でエラー注釈",
+        "explanation": "1ステップ1 MiBの上限超過",
+        "id": "a"
+      },
+      {
+        "text": "先頭1 MiBだけ掲載",
+        "explanation": "転送は失敗する",
+        "id": "b"
+      },
+      {
+        "text": "これだけではジョブは失敗しない",
+        "explanation": "転送と処理本体の状態は別",
+        "id": "c"
+      },
+      {
+        "text": "終了コードが必ず1",
+        "explanation": "転送は終了状態を変更しない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "c"
+    ],
+    "explanation": "1ステップ1 MiBの上限超過。転送と処理本体の状態は別。",
+    "references": [
+      {
+        "title": "GitHub · summary",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "summary",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0058",
+    "category": "custom-actions",
+    "subcategory": "summary",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "小さな概要を30ステップから個別に出力して一部しか表示されない。1ジョブの表示上限は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "10件",
+        "explanation": "実際より少ない",
+        "id": "a"
+      },
+      {
+        "text": "20件",
+        "explanation": "ステップ由来の表示数はジョブ単位で制限",
+        "id": "b"
+      },
+      {
+        "text": "容量内なら無制限",
+        "explanation": "件数にも制約あり",
+        "id": "c"
+      },
+      {
+        "text": "30件",
+        "explanation": "全件は表示されない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "ステップ由来の表示数はジョブ単位で制限。",
+    "references": [
+      {
+        "title": "GitHub · summary",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "summary",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0059",
+    "category": "custom-actions",
+    "subcategory": "summary",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "並列3ジョブが概要を作った。実行概要での並びを決めるのは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "YAML定義順",
+        "explanation": "完了順とは限らない",
+        "id": "a"
+      },
+      {
+        "text": "ジョブ完了時刻",
+        "explanation": "完了を基準に整列",
+        "id": "b"
+      },
+      {
+        "text": "ジョブ名の辞書順",
+        "explanation": "名称は無関係",
+        "id": "c"
+      },
+      {
+        "text": "ステップ数",
+        "explanation": "多い順にはならない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "完了を基準に整列。",
+    "references": [
+      {
+        "title": "GitHub · summary",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "summary",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0060",
+    "category": "custom-actions",
+    "subcategory": "masking",
+    "difficulty": "exam",
+    "type": "single",
+    "question": "Aで発行したマスク済み資格情報をジョブBも必要とする。値自体を出力として公開しない設計は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "GITHUB_STATE に保存",
+        "explanation": "同一アクション内用",
+        "id": "a"
+      },
+      {
+        "text": "そのままジョブ出力",
+        "explanation": "秘密と判定され出力不可",
+        "id": "b"
+      },
+      {
+        "text": "GITHUB_ENV で共有",
+        "explanation": "異なるジョブには伝わらない",
+        "id": "c"
+      },
+      {
+        "text": "秘密保管先へ保存しBで取得",
+        "explanation": "別ジョブへ機密値を渡せる",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "別ジョブへ機密値を渡せる。",
+    "references": [
+      {
+        "title": "GitHub · masking",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "masking",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  }
+,
+  {
+    "id": "GH200-CA-0061",
+    "category": "custom-actions",
+    "subcategory": "Toolkit",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "dry が文字列の false でもJavaScriptのifが真になる。YAML 1.2式の真偽入力を解釈するAPIは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "core.getBooleanInput",
+        "explanation": "真偽値として解析する",
+        "id": "a"
+      },
+      {
+        "text": "core.isDebug",
+        "explanation": "デバッグ設定を調べる",
+        "id": "b"
+      },
+      {
+        "text": "core.getState",
+        "explanation": "保存状態を読む",
+        "id": "c"
+      },
+      {
+        "text": "core.getInput",
+        "explanation": "文字列を返す",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "真偽値として解析する。",
+    "references": [
+      {
+        "title": "GitHub · Toolkit",
+        "url": "https://github.com/actions/toolkit/blob/main/packages/core/README.md"
+      }
+    ],
+    "tags": [
+      "Toolkit",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0062",
+    "category": "custom-actions",
+    "subcategory": "Toolkit",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "with に複数行で渡されたパターンを行ごとに受け取る専用メソッドは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "getMultilineInput",
+        "explanation": "複数行入力に対応",
+        "id": "a"
+      },
+      {
+        "text": "setOutput",
+        "explanation": "出力設定用",
+        "id": "b"
+      },
+      {
+        "text": "getBooleanInput",
+        "explanation": "真偽値用",
+        "id": "c"
+      },
+      {
+        "text": "getState",
+        "explanation": "内部状態用",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "複数行入力に対応。",
+    "references": [
+      {
+        "title": "GitHub · Toolkit",
+        "url": "https://github.com/actions/toolkit/blob/main/packages/core/README.md"
+      }
+    ],
+    "tags": [
+      "Toolkit",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0063",
+    "category": "custom-actions",
+    "subcategory": "Toolkit",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "JavaScript側で token の必須チェックを読み取り時に指定する書き方は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "core.getBooleanInput('token')",
+        "explanation": "認証文字列を真偽値に変換できない",
+        "id": "a"
+      },
+      {
+        "text": "core.setSecret('token')",
+        "explanation": "ログ隠蔽用",
+        "id": "b"
+      },
+      {
+        "text": "core.getInput('token',{required:true})",
+        "explanation": "第2引数で必須検証を指定する",
+        "id": "c"
+      },
+      {
+        "text": "core.getInput('token')",
+        "explanation": "明示的な必須指定なし",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "第2引数で必須検証を指定する。",
+    "references": [
+      {
+        "title": "GitHub · Toolkit",
+        "url": "https://github.com/actions/toolkit/blob/main/packages/core/README.md"
+      }
+    ],
+    "tags": [
+      "Toolkit",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0064",
+    "category": "custom-actions",
+    "subcategory": "Toolkit",
+    "difficulty": "beginner",
+    "type": "boolean",
+    "question": "core.info に診断用文字列を渡した。通常のログに表示するだけで、通知注釈も必要な場合は別のAPIを選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "infoはログ用でnoticeは注釈も作る",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "infoとnoticeの効果は異なる",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "infoはログ用でnoticeは注釈も作る。",
+    "references": [
+      {
+        "title": "GitHub · Toolkit",
+        "url": "https://github.com/actions/toolkit/blob/main/packages/core/README.md"
+      }
+    ],
+    "tags": [
+      "Toolkit",
+      "custom-actions",
+      "e."
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0065",
+    "category": "custom-actions",
+    "subcategory": "Toolkit",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "高コストな診断文字列の組み立て自体をデバッグ時だけ行う判定は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "core.isDebug()",
+        "explanation": "設定を真偽値で確認",
+        "id": "a"
+      },
+      {
+        "text": "core.debug(msg)",
+        "explanation": "組み立て後のログ出力",
+        "id": "b"
+      },
+      {
+        "text": "core.info(msg)",
+        "explanation": "常時表示されるログ",
+        "id": "c"
+      },
+      {
+        "text": "core.getInput('debug')",
+        "explanation": "独自入力の読み取り",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "設定を真偽値で確認。",
+    "references": [
+      {
+        "title": "GitHub · Toolkit",
+        "url": "https://github.com/actions/toolkit/blob/main/packages/core/README.md"
+      }
+    ],
+    "tags": [
+      "Toolkit",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0066",
+    "category": "custom-actions",
+    "subcategory": "Toolkit",
+    "difficulty": "advanced",
+    "type": "multiple",
+    "question": "20行目から24行目までを1個の注釈にまとめる。@actions/core の位置情報として同時指定できないプロパティを2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "startColumn",
+        "explanation": "複数行範囲に開始列は指定不可",
+        "id": "a"
+      },
+      {
+        "text": "endLine",
+        "explanation": "終了行に24を指定可能",
+        "id": "b"
+      },
+      {
+        "text": "endColumn",
+        "explanation": "複数行のとき終了列も不可",
+        "id": "c"
+      },
+      {
+        "text": "startLine",
+        "explanation": "開始行に20を指定可能",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "c"
+    ],
+    "explanation": "複数行範囲に開始列は指定不可。複数行のとき終了列も不可。",
+    "references": [
+      {
+        "title": "GitHub · Toolkit",
+        "url": "https://github.com/actions/toolkit/blob/main/packages/core/README.md"
+      }
+    ],
+    "tags": [
+      "Toolkit",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0067",
+    "category": "custom-actions",
+    "subcategory": "Toolkit",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "非同期関数の結果を受け取りながら処理ログを折りたたむラッパーは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "await core.group(name, fn)",
+        "explanation": "コールバックの処理を囲み結果を受け取れる",
+        "id": "a"
+      },
+      {
+        "text": "await core.startGroup(name)",
+        "explanation": "グループ開始だけ",
+        "id": "b"
+      },
+      {
+        "text": "core.notice(name)",
+        "explanation": "注釈用",
+        "id": "c"
+      },
+      {
+        "text": "core.endGroup(fn)",
+        "explanation": "終了操作で関数を実行しない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "コールバックの処理を囲み結果を受け取れる。",
+    "references": [
+      {
+        "title": "GitHub · Toolkit",
+        "url": "https://github.com/actions/toolkit/blob/main/packages/core/README.md"
+      }
+    ],
+    "tags": [
+      "Toolkit",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0068",
+    "category": "custom-actions",
+    "subcategory": "Toolkit",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "JavaScriptで生成したSDKのパスを同じジョブの後続処理が SDK_HOME という環境変数で読めるようにする。使うAPIは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "core.setOutput",
+        "explanation": "ステップ出力を定義",
+        "id": "a"
+      },
+      {
+        "text": "core.exportVariable",
+        "explanation": "後続の環境へ公開する",
+        "id": "b"
+      },
+      {
+        "text": "core.addPath",
+        "explanation": "検索先を変更する",
+        "id": "c"
+      },
+      {
+        "text": "core.saveState",
+        "explanation": "アクション内の状態保存",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "後続の環境へ公開する。",
+    "references": [
+      {
+        "title": "GitHub · Toolkit",
+        "url": "https://github.com/actions/toolkit/blob/main/packages/core/README.md"
+      }
+    ],
+    "tags": [
+      "Toolkit",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0069",
+    "category": "custom-actions",
+    "subcategory": "Toolkit",
+    "difficulty": "advanced",
+    "type": "boolean",
+    "question": "既存コマンドと同名の新しい実行ファイルを含むディレクトリを core.addPath に渡すと、元のPATH末尾に追加され、元の版が優先される。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "追加位置が逆",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "検索パスの先頭へ加えるので新しい場所を先に検索する",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "検索パスの先頭へ加えるので新しい場所を先に検索する。",
+    "references": [
+      {
+        "title": "GitHub · Toolkit",
+        "url": "https://github.com/actions/toolkit/blob/main/packages/core/README.md"
+      }
+    ],
+    "tags": [
+      "Toolkit",
+      "custom-actions",
+      "e."
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0070",
+    "category": "custom-actions",
+    "subcategory": "Toolkit",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "ランナーがWindowsでもツールへ渡す区切りは必ずLinux形式にしたい。適切な関数は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "toWin32Path",
+        "explanation": "変換方向が逆",
+        "id": "a"
+      },
+      {
+        "text": "toPosixPath",
+        "explanation": "実行OSによらずPOSIX形式に変換",
+        "id": "b"
+      },
+      {
+        "text": "toPlatformPath",
+        "explanation": "WindowsではWindows形式になる",
+        "id": "c"
+      },
+      {
+        "text": "addPath",
+        "explanation": "コマンド探索先の変更",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "実行OSによらずPOSIX形式に変換。",
+    "references": [
+      {
+        "title": "GitHub · Toolkit",
+        "url": "https://github.com/actions/toolkit/blob/main/packages/core/README.md"
+      }
+    ],
+    "tags": [
+      "Toolkit",
+      "custom-actions",
+      "ow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0071",
+    "category": "custom-actions",
+    "subcategory": "Toolkit",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "権限付与済みアクションからクラウドが要求する特定のaudienceでIDトークンを取得する。正しい呼び出しは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "await core.getIDToken()",
+        "explanation": "既定の対象者になる",
+        "id": "a"
+      },
+      {
+        "text": "await core.getIDToken(aud)",
+        "explanation": "対象者を引数で指定可能",
+        "id": "b"
+      },
+      {
+        "text": "core.getInput(aud)",
+        "explanation": "入力値の読み込みに過ぎない",
+        "id": "c"
+      },
+      {
+        "text": "core.setSecret(aud)",
+        "explanation": "マスク処理用",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "対象者を引数で指定可能。",
+    "references": [
+      {
+        "title": "GitHub · Toolkit",
+        "url": "https://github.com/actions/toolkit/blob/main/packages/core/README.md"
+      }
+    ],
+    "tags": [
+      "Toolkit",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0072",
+    "category": "custom-actions",
+    "subcategory": "Toolkit",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "OCIイメージの宣言に対応するランナーで、誤ってローカルファイルとして解釈されないよう明示したい。core.declareArtifactの値に含めるものを2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "イメージのダイジェスト",
+        "explanation": "OCI対象には必須",
+        "id": "a"
+      },
+      {
+        "text": "可動タグだけ",
+        "explanation": "ダイジェストが欠ける",
+        "id": "b"
+      },
+      {
+        "text": "file:// 接頭辞",
+        "explanation": "ローカルファイル指定",
+        "id": "c"
+      },
+      {
+        "text": "oci:// 接頭辞",
+        "explanation": "OCIとして明示する",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "d"
+    ],
+    "explanation": "OCI対象には必須。OCIとして明示する。",
+    "references": [
+      {
+        "title": "GitHub · Toolkit",
+        "url": "https://github.com/actions/toolkit/blob/main/packages/core/README.md"
+      }
+    ],
+    "tags": [
+      "Toolkit",
+      "custom-actions",
+      "e."
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0073",
+    "category": "custom-actions",
+    "subcategory": "Toolkit",
+    "difficulty": "advanced",
+    "type": "boolean",
+    "question": "declareArtifact を持つToolkitで、旧ランナーが GITHUB_ARTIFACTS を提供していない。宣言呼び出しだけで必ずステップが失敗する。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "未対応環境を判別する仕組みがある",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "この場合はデバッグメッセージを残して宣言をスキップ",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "この場合はデバッグメッセージを残して宣言をスキップ。",
+    "references": [
+      {
+        "title": "GitHub · Toolkit",
+        "url": "https://github.com/actions/toolkit/blob/main/packages/core/README.md"
+      }
+    ],
+    "tags": [
+      "Toolkit",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0074",
+    "category": "custom-actions",
+    "subcategory": "exec",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "@actions/exec で子プロセスだけを ./lib で起動する。実行オプションのキーは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "working-directory",
+        "explanation": "YAMLのrunでの指定",
+        "id": "a"
+      },
+      {
+        "text": "cwd",
+        "explanation": "子プロセスの作業場所を指定",
+        "id": "b"
+      },
+      {
+        "text": "listeners",
+        "explanation": "出力受信の設定",
+        "id": "c"
+      },
+      {
+        "text": "args",
+        "explanation": "コマンド引数用",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "子プロセスの作業場所を指定。",
+    "references": [
+      {
+        "title": "GitHub · exec",
+        "url": "https://github.com/actions/toolkit/blob/main/packages/exec/README.md"
+      }
+    ],
+    "tags": [
+      "exec",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0075",
+    "category": "custom-actions",
+    "subcategory": "exec",
+    "difficulty": "advanced",
+    "type": "multiple",
+    "question": "ツールの通常結果と診断を混ぜずに取り込みたい。options.listeners に設定するコールバック名を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "stdout",
+        "explanation": "通常出力のデータを受け取る",
+        "id": "a"
+      },
+      {
+        "text": "stderr",
+        "explanation": "エラー出力を別に受け取る",
+        "id": "b"
+      },
+      {
+        "text": "stdin",
+        "explanation": "入力側のストリーム",
+        "id": "c"
+      },
+      {
+        "text": "cwd",
+        "explanation": "実行ディレクトリ設定",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "通常出力のデータを受け取る。エラー出力を別に受け取る。",
+    "references": [
+      {
+        "title": "GitHub · exec",
+        "url": "https://github.com/actions/toolkit/blob/main/packages/exec/README.md"
+      }
+    ],
+    "tags": [
+      "exec",
+      "custom-actions",
+      "s."
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0076",
+    "category": "custom-actions",
+    "subcategory": "exec",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "@actions/exec で node に index.js と空白入りの1引数を個別に渡す形は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "exec.exec('node',['index.js','a','b'])",
+        "explanation": "空白位置で分割してしまう",
+        "id": "a"
+      },
+      {
+        "text": "exec.exec('node',['index.js a b'])",
+        "explanation": "スクリプト名まで1引数になる",
+        "id": "b"
+      },
+      {
+        "text": "exec.exec('node',['index.js','a b'])",
+        "explanation": "第2引数の配列で境界を維持",
+        "id": "c"
+      },
+      {
+        "text": "exec.exec('index.js',['node','a b'])",
+        "explanation": "起動する実行ファイルが違う",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "第2引数の配列で境界を維持。",
+    "references": [
+      {
+        "title": "GitHub · exec",
+        "url": "https://github.com/actions/toolkit/blob/main/packages/exec/README.md"
+      }
+    ],
+    "tags": [
+      "exec",
+      "custom-actions",
+      "x."
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0077",
+    "category": "custom-actions",
+    "subcategory": "io",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "Toolkitの @actions/io で未作成の親を含めログ出力用ディレクトリを作る関数は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "mkdirP",
+        "explanation": "必要な親も作成する",
+        "id": "a"
+      },
+      {
+        "text": "rmRF",
+        "explanation": "削除用",
+        "id": "b"
+      },
+      {
+        "text": "which",
+        "explanation": "実行ファイルを検索",
+        "id": "c"
+      },
+      {
+        "text": "mv",
+        "explanation": "移動用",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "必要な親も作成する。",
+    "references": [
+      {
+        "title": "GitHub · io",
+        "url": "https://github.com/actions/toolkit/blob/main/packages/io/README.md"
+      }
+    ],
+    "tags": [
+      "io",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0078",
+    "category": "custom-actions",
+    "subcategory": "io",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "既存のテンプレートを残したまま子ディレクトリごと複製したい。@actions/io の適切な組み合わせは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "cp と recursive=true",
+        "explanation": "ツリーを再帰的に複製",
+        "id": "a"
+      },
+      {
+        "text": "mkdirP のみ",
+        "explanation": "内容はコピーしない",
+        "id": "b"
+      },
+      {
+        "text": "cp と recursive=false",
+        "explanation": "子ディレクトリまで含められない",
+        "id": "c"
+      },
+      {
+        "text": "mv と force=false",
+        "explanation": "移動すると元が残らない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "ツリーを再帰的に複製。",
+    "references": [
+      {
+        "title": "GitHub · io",
+        "url": "https://github.com/actions/toolkit/blob/main/packages/io/README.md"
+      }
+    ],
+    "tags": [
+      "io",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0079",
+    "category": "custom-actions",
+    "subcategory": "io",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "カスタムアクションの起動時にPATHからpythonの実行場所を解決し、見つからなければエラーにする。適切な指定は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "io.mkdirP('python')",
+        "explanation": "ディレクトリ作成",
+        "id": "a"
+      },
+      {
+        "text": "core.addPath('python')",
+        "explanation": "検索先の追加",
+        "id": "b"
+      },
+      {
+        "text": "io.which('python',true)",
+        "explanation": "必須チェック付きで検索",
+        "id": "c"
+      },
+      {
+        "text": "io.mv('python','bin')",
+        "explanation": "移動処理",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "必須チェック付きで検索。",
+    "references": [
+      {
+        "title": "GitHub · io",
+        "url": "https://github.com/actions/toolkit/blob/main/packages/io/README.md"
+      }
+    ],
+    "tags": [
+      "io",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0080",
+    "category": "custom-actions",
+    "subcategory": "github",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "GitHub Enterprise Server と GitHub.com に対応した認証済みOctokitを作る。@actions/github の組み込み対応を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "GHESのベースURL設定",
+        "explanation": "環境に応じAPI接続先を調整",
+        "id": "a"
+      },
+      {
+        "text": "PATの自動発行",
+        "explanation": "認証トークンは呼び出し元から渡す",
+        "id": "b"
+      },
+      {
+        "text": "不足権限の自動追加",
+        "explanation": "クライアントだけでは権限は増えない",
+        "id": "c"
+      },
+      {
+        "text": "プロキシ設定への追従",
+        "explanation": "マシン側の設定を利用",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "d"
+    ],
+    "explanation": "環境に応じAPI接続先を調整。マシン側の設定を利用。",
+    "references": [
+      {
+        "title": "GitHub · github",
+        "url": "https://github.com/actions/toolkit/blob/main/packages/github/README.md"
+      }
+    ],
+    "tags": [
+      "github",
+      "custom-actions",
+      "b."
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0081",
+    "category": "custom-actions",
+    "subcategory": "github",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "認証用トークンは変更せず、API監査で版を識別する独自User-Agentを設定したい。getOctokit の指定は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "第1引数に版を連結",
+        "explanation": "トークンを破壊する",
+        "id": "a"
+      },
+      {
+        "text": "context.payload を変更",
+        "explanation": "イベント内容はHTTPヘッダーでない",
+        "id": "b"
+      },
+      {
+        "text": "第2引数に userAgent を含むオプション",
+        "explanation": "クライアントを個別設定できる",
+        "id": "c"
+      },
+      {
+        "text": "action.yml の branding",
+        "explanation": "Marketplace表示用",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "クライアントを個別設定できる。",
+    "references": [
+      {
+        "title": "GitHub · github",
+        "url": "https://github.com/actions/toolkit/blob/main/packages/github/README.md"
+      }
+    ],
+    "tags": [
+      "github",
+      "custom-actions",
+      "r-"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0082",
+    "category": "custom-actions",
+    "subcategory": "github",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "push と issues 両方を受けるJavaScriptアクションで push 専用の型として本文を処理する前に行うべき操作を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "context.payload の取得",
+        "explanation": "実際のイベント本文を参照する",
+        "id": "a"
+      },
+      {
+        "text": "getOctokit の userAgent で判定",
+        "explanation": "クライアントの識別はイベントと独立",
+        "id": "b"
+      },
+      {
+        "text": "context.repo だけを読む",
+        "explanation": "所有者とリポジトリだけでは本文不足",
+        "id": "c"
+      },
+      {
+        "text": "context.eventName の確認",
+        "explanation": "イベント種別を特定する",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "d"
+    ],
+    "explanation": "実際のイベント本文を参照する。イベント種別を特定する。",
+    "references": [
+      {
+        "title": "GitHub · github",
+        "url": "https://github.com/actions/toolkit/blob/main/packages/github/README.md"
+      }
+    ],
+    "tags": [
+      "github",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0083",
+    "category": "custom-actions",
+    "subcategory": "github",
+    "difficulty": "beginner",
+    "type": "boolean",
+    "question": "@actions/github が返すOctokitはREST APIだけに対応し、GraphQLを呼ぶには別の認証方法が必須である。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "REST専用ではない",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "同じクライアントでGraphQLにもアクセスできる",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "同じクライアントでGraphQLにもアクセスできる。",
+    "references": [
+      {
+        "title": "GitHub · github",
+        "url": "https://github.com/actions/toolkit/blob/main/packages/github/README.md"
+      }
+    ],
+    "tags": [
+      "github",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0084",
+    "category": "custom-actions",
+    "subcategory": "github",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "JavaScriptで現在のリポジトリへAPIリクエストを送る。owner と repo の組をまとめて取得するには？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "core.getState('repo')",
+        "explanation": "保存しないと取得できない内部値",
+        "id": "a"
+      },
+      {
+        "text": "github.getOctokit(token)",
+        "explanation": "識別子ではなくAPIクライアント",
+        "id": "b"
+      },
+      {
+        "text": "github.context.repo",
+        "explanation": "対象の所有者名とリポジトリ名を提供",
+        "id": "c"
+      },
+      {
+        "text": "github.context.eventName",
+        "explanation": "イベント種別",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "対象の所有者名とリポジトリ名を提供。",
+    "references": [
+      {
+        "title": "GitHub · github",
+        "url": "https://github.com/actions/toolkit/blob/main/packages/github/README.md"
+      }
+    ],
+    "tags": [
+      "github",
+      "custom-actions",
+      "ow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  }
+,
+  {
+    "id": "GH200-CA-0085",
+    "category": "custom-actions",
+    "subcategory": "metadata",
+    "difficulty": "beginner",
+    "type": "multiple",
+    "question": "入出力のないアクションで runs 以外に必須のトップレベル項目を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "branding",
+        "explanation": "バッジは任意",
+        "id": "a"
+      },
+      {
+        "text": "author",
+        "explanation": "作者名は任意",
+        "id": "b"
+      },
+      {
+        "text": "description",
+        "explanation": "機能の説明が必要",
+        "id": "c"
+      },
+      {
+        "text": "name",
+        "explanation": "アクション名が必要",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c",
+      "d"
+    ],
+    "explanation": "機能の説明が必要。アクション名が必要。",
+    "references": [
+      {
+        "title": "GitHub · metadata",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "metadata",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0086",
+    "category": "custom-actions",
+    "subcategory": "metadata",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "次の入力は任意だが、メタデータの必須項目が欠けている。どれか。",
+    "code": "inputs:\n  mode:\n    default: quick",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "text": "deprecationMessage",
+        "explanation": "非推奨の警告が必要な時だけ使う",
+        "id": "a"
+      },
+      {
+        "text": "required",
+        "explanation": "省略可能な真偽値",
+        "id": "b"
+      },
+      {
+        "text": "description",
+        "explanation": "入力ごとの説明が必須",
+        "id": "c"
+      },
+      {
+        "text": "type",
+        "explanation": "アクション入力では要求されない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "入力ごとの説明が必須。",
+    "references": [
+      {
+        "title": "GitHub · metadata",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "metadata",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0087",
+    "category": "custom-actions",
+    "subcategory": "outputs",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "JavaScriptアクションに出力を宣言する。以下の形で不足しているのは？",
+    "code": "outputs:\n  report: {}",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "text": "reportのdescription",
+        "explanation": "出力名に対応する説明が必要",
+        "id": "a"
+      },
+      {
+        "text": "reportのtype",
+        "explanation": "出力の型指定は不要",
+        "id": "b"
+      },
+      {
+        "text": "reportのrequired",
+        "explanation": "入力の必須性指定と混同",
+        "id": "c"
+      },
+      {
+        "text": "reportのvalue",
+        "explanation": "Composite専用の対応付け",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "出力名に対応する説明が必要。",
+    "references": [
+      {
+        "title": "GitHub · outputs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "outputs",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0088",
+    "category": "custom-actions",
+    "subcategory": "outputs",
+    "difficulty": "advanced",
+    "type": "boolean",
+    "question": "Compositeの出力を定数文字列で宣言し、内部のステップIDを一切参照しない構成は仕様上禁止される。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "参照式は必須ではない",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "outputsのvalueには文字列も指定できる",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "outputsのvalueには文字列も指定できる。",
+    "references": [
+      {
+        "title": "GitHub · outputs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "outputs",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0089",
+    "category": "custom-actions",
+    "subcategory": "Composite",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "次のCompositeで後続処理が steps.test.outputs.result を参照できない。内側のアクションは result を出力済みとする。何を補う？",
+    "code": "runs:\n  using: composite\n  steps:\n    - name: test\n      uses: acme/check@v2",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "text": "shell を bash にする",
+        "explanation": "usesの出力参照に無関係",
+        "id": "a"
+      },
+      {
+        "text": "name を result にする",
+        "explanation": "表示名変更だけではIDにならない",
+        "id": "b"
+      },
+      {
+        "text": "with に result を設定",
+        "explanation": "入力として渡しても参照先を定義しない",
+        "id": "c"
+      },
+      {
+        "text": "id を test にする",
+        "explanation": "nameと異なり参照用の識別子を定義する",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "nameと異なり参照用の識別子を定義する。",
+    "references": [
+      {
+        "title": "GitHub · Composite",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "Composite",
+      "custom-actions",
+      "s.",
+      "t."
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0090",
+    "category": "custom-actions",
+    "subcategory": "Composite",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "次の条件の先頭がYAMLで特殊扱いされる。否定の意図を保って修正する方法は？",
+    "code": "if: !startsWith(github.ref, 'refs/tags/')",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "text": "条件を name に移す",
+        "explanation": "実行制御にならない",
+        "id": "a"
+      },
+      {
+        "text": "先頭の感嘆符を2個にする",
+        "explanation": "型タグと混同する",
+        "id": "b"
+      },
+      {
+        "text": "感嘆符を消す",
+        "explanation": "条件が反転する",
+        "id": "c"
+      },
+      {
+        "text": "式全体を式用の二重波括弧とドル記号で囲む",
+        "explanation": "先頭の感嘆符とYAML記法の衝突を防ぐ",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "先頭の感嘆符とYAML記法の衝突を防ぐ。",
+    "references": [
+      {
+        "title": "GitHub · Composite",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "Composite",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0091",
+    "category": "custom-actions",
+    "subcategory": "Composite",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "内部の一つのrunだけ LANG=C とし、次のステップへ影響を残したくない。指定先は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "該当ステップのenv",
+        "explanation": "その処理のスコープに限定",
+        "id": "a"
+      },
+      {
+        "text": "GITHUB_ENV",
+        "explanation": "後続へ伝わる",
+        "id": "b"
+      },
+      {
+        "text": "呼び出しジョブのenv",
+        "explanation": "全手順へ適用",
+        "id": "c"
+      },
+      {
+        "text": "workflowのenv",
+        "explanation": "全体に及ぶ",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "その処理のスコープに限定。",
+    "references": [
+      {
+        "title": "GitHub · Composite",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "Composite",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0092",
+    "category": "custom-actions",
+    "subcategory": "Composite",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "コマンドの開始場所を内部ステップごとに変える正式なキーは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "cwd",
+        "explanation": "execライブラリのオプション",
+        "id": "a"
+      },
+      {
+        "text": "directory",
+        "explanation": "runs.stepsの指定名ではない",
+        "id": "b"
+      },
+      {
+        "text": "path",
+        "explanation": "汎用の作業場所指定ではない",
+        "id": "c"
+      },
+      {
+        "text": "working-directory",
+        "explanation": "対象コマンドの作業場所を指定",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "対象コマンドの作業場所を指定。",
+    "references": [
+      {
+        "title": "GitHub · Composite",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "Composite",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0093",
+    "category": "custom-actions",
+    "subcategory": "Composite",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "既存アクションを内側から呼び、外部から受け取った入力 target をその path 入力へ渡す。空欄は？",
+    "code": "runs:\n  using: composite\n  steps:\n    - uses: acme/check@v1\n      ___:\n        path: ${{ inputs.target }}",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "text": "with",
+        "explanation": "呼び出し先が宣言する入力へ渡す",
+        "id": "a"
+      },
+      {
+        "text": "outputs",
+        "explanation": "出力宣言",
+        "id": "b"
+      },
+      {
+        "text": "env",
+        "explanation": "環境変数の定義",
+        "id": "c"
+      },
+      {
+        "text": "args",
+        "explanation": "Dockerの引数設定と混同",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "呼び出し先が宣言する入力へ渡す。",
+    "references": [
+      {
+        "title": "GitHub · Composite",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "Composite",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0094",
+    "category": "custom-actions",
+    "subcategory": "Composite",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "直前の検査が失敗した場合だけComposite内の代替処理を起動したい。適切な条件は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "always()",
+        "explanation": "正常時も対象",
+        "id": "a"
+      },
+      {
+        "text": "cancelled()",
+        "explanation": "キャンセルだけが対象",
+        "id": "b"
+      },
+      {
+        "text": "success()",
+        "explanation": "失敗時は偽",
+        "id": "c"
+      },
+      {
+        "text": "failure()",
+        "explanation": "先行処理の失敗を明示的に判定",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "先行処理の失敗を明示的に判定。",
+    "references": [
+      {
+        "title": "GitHub · Composite",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "Composite",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0095",
+    "category": "custom-actions",
+    "subcategory": "Docker",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "GitHub Actions用Dockerfileでベースイメージを指定する先頭命令は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "ENTRYPOINT",
+        "explanation": "起動時処理",
+        "id": "a"
+      },
+      {
+        "text": "RUN",
+        "explanation": "構築中の処理",
+        "id": "b"
+      },
+      {
+        "text": "COPY",
+        "explanation": "ファイルを取り込む",
+        "id": "c"
+      },
+      {
+        "text": "FROM",
+        "explanation": "土台となるイメージを選択",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "土台となるイメージを選択。",
+    "references": [
+      {
+        "title": "GitHub · Docker",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dockerfile-support"
+      }
+    ],
+    "tags": [
+      "Docker",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0096",
+    "category": "custom-actions",
+    "subcategory": "Docker",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "呼び出し元の作業ディレクトリに依存せず、イメージ内の /entrypoint.sh を直接実行したい。推奨形は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "WORKDIR /entrypoint.sh",
+        "explanation": "コマンドを起動しない",
+        "id": "a"
+      },
+      {
+        "text": "ENTRYPOINT [\"/entrypoint.sh\"]",
+        "explanation": "絶対パスかつexec形式で起動",
+        "id": "b"
+      },
+      {
+        "text": "RUN /entrypoint.sh",
+        "explanation": "ビルド時に実行される",
+        "id": "c"
+      },
+      {
+        "text": "ENTRYPOINT [\"./entrypoint.sh\"]",
+        "explanation": "現在位置に依存",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "絶対パスかつexec形式で起動。",
+    "references": [
+      {
+        "title": "GitHub · Docker",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dockerfile-support"
+      }
+    ],
+    "tags": [
+      "Docker",
+      "custom-actions",
+      "t."
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0097",
+    "category": "custom-actions",
+    "subcategory": "Docker",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "Bash固有機能に頼らず、POSIXシェルで実行するエントリー用ファイルの先頭行は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "# shell=sh",
+        "explanation": "インタープリターを指定するシバンではない",
+        "id": "a"
+      },
+      {
+        "text": "#!/usr/bin/env node",
+        "explanation": "JavaScriptを実行",
+        "id": "b"
+      },
+      {
+        "text": "#!/bin/bash",
+        "explanation": "Bashの存在が必要",
+        "id": "c"
+      },
+      {
+        "text": "#!/bin/sh",
+        "explanation": "システムの標準シェルを明示",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "システムの標準シェルを明示。",
+    "references": [
+      {
+        "title": "GitHub · Docker",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dockerfile-support"
+      }
+    ],
+    "tags": [
+      "Docker",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0098",
+    "category": "custom-actions",
+    "subcategory": "Docker",
+    "difficulty": "advanced",
+    "type": "multiple",
+    "question": "metadataのargsが3個で、うち1個は空白を含む。POSIXシェルで個数と引数境界を保持する展開を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "$#",
+        "explanation": "個数を示す",
+        "id": "a"
+      },
+      {
+        "text": "\"$*\"",
+        "explanation": "引数が一つに連結される",
+        "id": "b"
+      },
+      {
+        "text": "$0",
+        "explanation": "スクリプト名",
+        "id": "c"
+      },
+      {
+        "text": "\"$@\"",
+        "explanation": "各引数を別々に保持",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "d"
+    ],
+    "explanation": "個数を示す。各引数を別々に保持。",
+    "references": [
+      {
+        "title": "GitHub · Docker",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dockerfile-support"
+      }
+    ],
+    "tags": [
+      "Docker",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0099",
+    "category": "custom-actions",
+    "subcategory": "Docker",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "Dockerアクションの実行時に、標準Linux capabilities から任意の機能を追加・削除できる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "一般のdocker runと同じ自由度はない",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "対応するのはDocker既定の能力セット",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "対応するのはDocker既定の能力セット。",
+    "references": [
+      {
+        "title": "GitHub · Docker",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dockerfile-support"
+      }
+    ],
+    "tags": [
+      "Docker",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0100",
+    "category": "custom-actions",
+    "subcategory": "Docker",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "CMDを持つツールを配布しメタデータのargs有無に対応する。GitHub推奨の設計を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "必須引数をREADMEに記載",
+        "explanation": "CMDに必須値を隠さない",
+        "id": "a"
+      },
+      {
+        "text": "引数省略時に有効な既定動作",
+        "explanation": "明示指定なしでも利用可能",
+        "id": "b"
+      },
+      {
+        "text": "必須引数をCMDだけで保証",
+        "explanation": "argsにより置き換わる",
+        "id": "c"
+      },
+      {
+        "text": "常にCMDとargsが結合する前提",
+        "explanation": "加算されない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "CMDに必須値を隠さない。明示指定なしでも利用可能。",
+    "references": [
+      {
+        "title": "GitHub · Docker",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dockerfile-support"
+      }
+    ],
+    "tags": [
+      "Docker",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0101",
+    "category": "custom-actions",
+    "subcategory": "testing",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "actions/javascript-action テンプレートを変更せず利用する。単体テストを実行するnpmコマンドは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "npm test",
+        "explanation": "テスト用スクリプト",
+        "id": "a"
+      },
+      {
+        "text": "npm install",
+        "explanation": "依存導入用",
+        "id": "b"
+      },
+      {
+        "text": "npm publish",
+        "explanation": "レジストリ公開用",
+        "id": "c"
+      },
+      {
+        "text": "npm run bundle",
+        "explanation": "配布用コード生成",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "テスト用スクリプト。",
+    "references": [
+      {
+        "title": "GitHub · testing",
+        "url": "https://github.com/actions/javascript-action"
+      }
+    ],
+    "tags": [
+      "testing",
+      "custom-actions",
+      "t-"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0102",
+    "category": "custom-actions",
+    "subcategory": "testing",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "公式JavaScriptテンプレートで作成したアクションをpush前にToolkitの動作を模してローカル実行したい。専用ツールは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "@actions/exec",
+        "explanation": "子プロセス実行用",
+        "id": "a"
+      },
+      {
+        "text": "@actions/github",
+        "explanation": "APIクライアント用",
+        "id": "b"
+      },
+      {
+        "text": "@github/local-action",
+        "explanation": "Toolkitをスタブ化しローカル実行できる",
+        "id": "c"
+      },
+      {
+        "text": "rollup",
+        "explanation": "バンドル用",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "Toolkitをスタブ化しローカル実行できる。",
+    "references": [
+      {
+        "title": "GitHub · testing",
+        "url": "https://github.com/actions/javascript-action"
+      }
+    ],
+    "tags": [
+      "testing",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0103",
+    "category": "custom-actions",
+    "subcategory": "testing",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "local-action CLIでPR用のテストを再現する。入力とイベントデータの設定を外出しする公式例のファイルは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "package-lock.json",
+        "explanation": "依存の版を固定",
+        "id": "a"
+      },
+      {
+        "text": ".gitignore",
+        "explanation": "追跡対象を制御",
+        "id": "b"
+      },
+      {
+        "text": ".env",
+        "explanation": "Toolkitの参照する環境値を用意",
+        "id": "c"
+      },
+      {
+        "text": ".npmrc",
+        "explanation": "npmの動作設定",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "Toolkitの参照する環境値を用意。",
+    "references": [
+      {
+        "title": "GitHub · testing",
+        "url": "https://github.com/actions/javascript-action"
+      }
+    ],
+    "tags": [
+      "testing",
+      "custom-actions",
+      "l-"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0104",
+    "category": "custom-actions",
+    "subcategory": "testing",
+    "difficulty": "advanced",
+    "type": "boolean",
+    "question": "local-action で成功したので、リモートランナーの実際の権限や配布タグの取得まで検証済みとみなせる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "ローカル模擬には限界がある",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "Toolkitを代替する試験なので公開参照の統合試験は別途必要",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "Toolkitを代替する試験なので公開参照の統合試験は別途必要。",
+    "references": [
+      {
+        "title": "GitHub · testing",
+        "url": "https://github.com/actions/javascript-action"
+      }
+    ],
+    "tags": [
+      "testing",
+      "custom-actions",
+      "l-"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0105",
+    "category": "custom-actions",
+    "subcategory": "testing",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "公式JavaScriptテンプレートでソースの単体テストを追加する標準ディレクトリは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "__tests__/",
+        "explanation": "テンプレートが案内するテスト配置先",
+        "id": "a"
+      },
+      {
+        "text": "node_modules/",
+        "explanation": "インストール済み依存用",
+        "id": "b"
+      },
+      {
+        "text": "dist/",
+        "explanation": "配布コード用",
+        "id": "c"
+      },
+      {
+        "text": ".github/workflows/",
+        "explanation": "テスト起動の定義用",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "テンプレートが案内するテスト配置先。",
+    "references": [
+      {
+        "title": "GitHub · testing",
+        "url": "https://github.com/actions/javascript-action"
+      }
+    ],
+    "tags": [
+      "testing",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0106",
+    "category": "custom-actions",
+    "subcategory": "testing",
+    "difficulty": "exam",
+    "type": "single",
+    "question": "公式JavaScriptテンプレートの本処理を変更し配布前の整形、検証、再構築をまとめて行いたい。適した操作は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "npm run bundleのみ",
+        "explanation": "整形とテストを網羅しない",
+        "id": "a"
+      },
+      {
+        "text": "git tagのみ",
+        "explanation": "ソースから配布物を生成しない",
+        "id": "b"
+      },
+      {
+        "text": "npm run all",
+        "explanation": "テストを含む一連の処理とRollupによる再生成を行う",
+        "id": "c"
+      },
+      {
+        "text": "npm testのみ",
+        "explanation": "配布物の更新まで保証しない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "テストを含む一連の処理とRollupによる再生成を行う。",
+    "references": [
+      {
+        "title": "GitHub · testing",
+        "url": "https://github.com/actions/javascript-action"
+      }
+    ],
+    "tags": [
+      "testing",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0107",
+    "category": "custom-actions",
+    "subcategory": "Docker",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "コンテナアクションのメイン処理のあとだけ実行する清掃スクリプトは、どのキーで指定する？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "pre-entrypoint",
+        "explanation": "開始前処理",
+        "id": "a"
+      },
+      {
+        "text": "post-if",
+        "explanation": "条件の指定でパスではない",
+        "id": "b"
+      },
+      {
+        "text": "post",
+        "explanation": "JavaScript用",
+        "id": "c"
+      },
+      {
+        "text": "post-entrypoint",
+        "explanation": "Dockerの終了処理を定義",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "Dockerの終了処理を定義。",
+    "references": [
+      {
+        "title": "GitHub · Docker",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "Docker",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-CA-0108",
+    "category": "custom-actions",
+    "subcategory": "Docker",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "前処理をLinuxでのみ起動し、後処理を失敗時だけ起動する。各スクリプトは定義済み。指定する条件キーを2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "pre-if",
+        "explanation": "開始前の起動条件",
+        "id": "a"
+      },
+      {
+        "text": "args",
+        "explanation": "条件ではなく引数",
+        "id": "b"
+      },
+      {
+        "text": "entrypoint",
+        "explanation": "メイン処理を指定",
+        "id": "c"
+      },
+      {
+        "text": "post-if",
+        "explanation": "終了時の起動条件",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "d"
+    ],
+    "explanation": "開始前の起動条件。終了時の起動条件。",
+    "references": [
+      {
+        "title": "GitHub · Docker",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      }
+    ],
+    "tags": [
+      "Docker",
+      "custom-actions"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  }
+]

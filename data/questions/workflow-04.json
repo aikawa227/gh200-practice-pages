@@ -1,0 +1,3036 @@
+[
+  {
+    "id": "GH200-WF-0177",
+    "category": "workflow",
+    "subcategory": "summary",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "同じ bash ステップで概要の見出しを残しつつ表を追加したい。使う演算子は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "2>",
+        "explanation": "標準エラーをリダイレクトする"
+      },
+      {
+        "id": "a",
+        "text": ">>",
+        "explanation": "既存の概要の末尾へ追記する"
+      },
+      {
+        "id": "b",
+        "text": ">",
+        "explanation": "既存の内容を切り捨てる"
+      },
+      {
+        "id": "c",
+        "text": "<",
+        "explanation": "入力を読む向きになる"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": ">>。既存の概要の末尾へ追記する。",
+    "references": [
+      {
+        "title": "Workflow commands for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "summary",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0178",
+    "category": "workflow",
+    "subcategory": "summary",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "前のステップが書いた概要を次の手順で上書きしたい。同じ GITHUB_STEP_SUMMARY という名前なので可能である。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "正しい",
+        "explanation": "変数名が同じでも参照するファイルが異なる"
+      },
+      {
+        "id": "a",
+        "text": "誤り",
+        "explanation": "ファイルは手順ごとに分離され完了時にアップロードされる"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "誤り。ファイルは手順ごとに分離され完了時にアップロードされる。",
+    "references": [
+      {
+        "title": "Workflow commands for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "summary",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0179",
+    "category": "workflow",
+    "subcategory": "summary",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "並列の3ジョブが個別に概要を書いた。実行ページでまとめたジョブ概要の表示順の基準は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "マークダウンの分量",
+        "explanation": "長さは基準ではない"
+      },
+      {
+        "id": "a",
+        "text": "ジョブ完了時刻",
+        "explanation": "完了した順にまとめて表示する"
+      },
+      {
+        "id": "b",
+        "text": "YAML の行番号",
+        "explanation": "定義の並びには従わない"
+      },
+      {
+        "id": "c",
+        "text": "ジョブ ID の辞書順",
+        "explanation": "名前では並べない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "ジョブ完了時刻。完了した順にまとめて表示する。",
+    "references": [
+      {
+        "title": "Workflow commands for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "summary",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0180",
+    "category": "workflow",
+    "subcategory": "summary",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "1手順で2 MiB のレポートを概要に書き、コマンド自体は成功した。サイズ超過だけの影響は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "先頭1 MiB だけ自動掲載",
+        "explanation": "切り詰めではなく送信失敗"
+      },
+      {
+        "id": "d",
+        "text": "自動で別成果物に変換",
+        "explanation": "明示的な保存操作が必要"
+      },
+      {
+        "id": "a",
+        "text": "概要の送信に失敗し注釈が付く",
+        "explanation": "手順の成否は変わらない"
+      },
+      {
+        "id": "b",
+        "text": "ジョブ全体が必ず失敗",
+        "explanation": "概要の送信は成否に影響しない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "概要の送信に失敗し注釈が付く。手順の成否は変わらない。",
+    "references": [
+      {
+        "title": "Workflow commands for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "summary",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0181",
+    "category": "workflow",
+    "subcategory": "summary",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "単一ジョブで25手順がそれぞれ短い概要を生成する。表示対象の最大数は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "1",
+        "explanation": "複数手順の概要を集約できる"
+      },
+      {
+        "id": "a",
+        "text": "20",
+        "explanation": "ジョブ単位で表示数を制限している"
+      },
+      {
+        "id": "d",
+        "text": "10",
+        "explanation": "実際の表示上限より少ない"
+      },
+      {
+        "id": "b",
+        "text": "25",
+        "explanation": "すべて表示されるわけではない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "20。ジョブ単位で表示数を制限している。",
+    "references": [
+      {
+        "title": "Workflow commands for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "summary",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0182",
+    "category": "workflow",
+    "subcategory": "summary",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "検査レポートが5 MiB あり詳細を後日調べたい。概要上限を守り、失敗件数は画面にも残す設計を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "5 MiB を1手順の追記に分ける",
+        "explanation": "手順全体の上限は変わらない"
+      },
+      {
+        "id": "a",
+        "text": "概要には集計した少量の Markdown を書く",
+        "explanation": "1手順の1 MiB 上限を守れる"
+      },
+      {
+        "id": "d",
+        "text": "最後の手順が先行概要を書き換える",
+        "explanation": "アップロード済みの概要は変更できない"
+      },
+      {
+        "id": "b",
+        "text": "詳細は別途成果物として保存する",
+        "explanation": "概要に全文を埋め込む必要がなくなる"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "概要には集計した少量の Markdown を書く。1手順の1 MiB 上限を守れる。詳細は別途成果物として保存する。概要に全文を埋め込む必要がなくなる。",
+    "references": [
+      {
+        "title": "Workflow commands for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "summary",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0183",
+    "category": "workflow",
+    "subcategory": "annotations",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "ビルドを失敗させず、注意事項を黄色の警告注釈として示したい。使うコマンドは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "debug",
+        "explanation": "診断ログ用"
+      },
+      {
+        "id": "c",
+        "text": "error",
+        "explanation": "エラー扱いの注釈"
+      },
+      {
+        "id": "b",
+        "text": "notice",
+        "explanation": "通常の通知レベル"
+      },
+      {
+        "id": "a",
+        "text": "warning",
+        "explanation": "注意を促す警告を作る"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "warning。注意を促す警告を作る。",
+    "references": [
+      {
+        "title": "Workflow commands for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "annotations",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0184",
+    "category": "workflow",
+    "subcategory": "annotations",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "検査結果を src/a.js の12行目に関連付ける。注釈のパラメーターとして使う2つを選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "title",
+        "explanation": "注釈の見出しを指定する"
+      },
+      {
+        "id": "a",
+        "text": "file",
+        "explanation": "対象ファイルを指定する"
+      },
+      {
+        "id": "b",
+        "text": "line",
+        "explanation": "開始行を指定する"
+      },
+      {
+        "id": "d",
+        "text": "col",
+        "explanation": "列の位置を指定する"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "file。対象ファイルを指定する。",
+    "references": [
+      {
+        "title": "Workflow commands for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "annotations",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0185",
+    "category": "workflow",
+    "subcategory": "env-files",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "安全性の制約で GITHUB_ENV への追記からは設定できない Node.js 向けの変数は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "BUILD_NUMBER",
+        "explanation": "予約された禁止対象ではない"
+      },
+      {
+        "id": "b",
+        "text": "NODE_ENV",
+        "explanation": "同じ禁止の対象ではない"
+      },
+      {
+        "id": "a",
+        "text": "NODE_OPTIONS",
+        "explanation": "環境ファイル経由での設定が禁止されている"
+      },
+      {
+        "id": "c",
+        "text": "APP_MODE",
+        "explanation": "独自変数として使える"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "NODE_OPTIONS。環境ファイル経由での設定が禁止されている。",
+    "references": [
+      {
+        "title": "Workflow commands for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "env-files",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0186",
+    "category": "workflow",
+    "subcategory": "multiline",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "複数行の固定テキストを変数 BODY に渡す。内容に単独の END 行はない。正しい開始行は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "BODY=END",
+        "explanation": "値が END だけになる"
+      },
+      {
+        "id": "c",
+        "text": "END<<BODY",
+        "explanation": "変数名と区切りが逆"
+      },
+      {
+        "id": "a",
+        "text": "BODY<<END",
+        "explanation": "終端を単独の END 行で示す"
+      },
+      {
+        "id": "d",
+        "text": "BODY>>END",
+        "explanation": "複数行を始める構文ではない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "BODY<<END。終端を単独の END 行で示す。",
+    "references": [
+      {
+        "title": "Workflow commands for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "multiline",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0187",
+    "category": "workflow",
+    "subcategory": "multiline",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "外部から受け取った任意の複数行テキストを保持したい。固定デリミタと同じ行が含まれる可能性がある。推奨策は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ファイルに保存しパスを渡す",
+        "explanation": "区切り行の衝突を避けられる"
+      },
+      {
+        "id": "d",
+        "text": "文末だけ引用符で囲む",
+        "explanation": "中間の単独行を無効化できない"
+      },
+      {
+        "id": "c",
+        "text": "同じ終端を2回書く",
+        "explanation": "途中での誤終了は防げない"
+      },
+      {
+        "id": "b",
+        "text": "必ず EOF を使う",
+        "explanation": "本文にも出現し得る"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "ファイルに保存しパスを渡す。区切り行の衝突を避けられる。",
+    "references": [
+      {
+        "title": "Workflow commands for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "multiline",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0188",
+    "category": "workflow",
+    "subcategory": "path",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "ツールの旧版が PATH に既にある。新版のディレクトリを GITHUB_PATH に加えた。後続ステップでの探索順は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "旧版が先",
+        "explanation": "末尾への追加ではない"
+      },
+      {
+        "id": "a",
+        "text": "新版が先",
+        "explanation": "指定の場所が探索先の先頭に加わる"
+      },
+      {
+        "id": "c",
+        "text": "常にバージョン番号順",
+        "explanation": "ファイルの版を比較しない"
+      },
+      {
+        "id": "d",
+        "text": "作成日順",
+        "explanation": "更新日時も参照しない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "新版が先。指定の場所が探索先の先頭に加わる。",
+    "references": [
+      {
+        "title": "Workflow commands for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "path",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0189",
+    "category": "workflow",
+    "subcategory": "commands",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "シェルからカスタムタイトル付きの通知を送る。どの行がワークフローコマンドの構文に合う？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "::title=Lint notice::OK",
+        "explanation": "先頭はコマンド名が必要"
+      },
+      {
+        "id": "a",
+        "text": "::notice title=Lint::OK",
+        "explanation": "コマンドと引数の後にメッセージを置く"
+      },
+      {
+        "id": "b",
+        "text": "::notice::title=Lint OK",
+        "explanation": "タイトル部分も本文になる"
+      },
+      {
+        "id": "c",
+        "text": "notice title=Lint::OK",
+        "explanation": "先頭の区切りがない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "::notice title=Lint::OK。コマンドと引数の後にメッセージを置く。",
+    "references": [
+      {
+        "title": "Workflow commands for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "commands",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0190",
+    "category": "workflow",
+    "subcategory": "outputs",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "手順 probe で生成した url を同じジョブ内で使う。表示名が Probe site で id が probe の場合の式は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "steps.Probe.outputs.url",
+        "explanation": "表示名ではない"
+      },
+      {
+        "id": "d",
+        "text": "steps.outputs.probe.url",
+        "explanation": "階層が逆"
+      },
+      {
+        "id": "a",
+        "text": "steps.probe.outputs.url",
+        "explanation": "手順 ID をキーにする"
+      },
+      {
+        "id": "c",
+        "text": "jobs.probe.outputs.url",
+        "explanation": "手順とジョブが混ざっている"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "steps.probe.outputs.url。手順 ID をキーにする。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "outputs",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0191",
+    "category": "workflow",
+    "subcategory": "outputs",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "出力値に Secret が含まれ得るという警告をランナーが出した。下流にそのジョブ出力は届くか？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "届かない",
+        "explanation": "秘密値の可能性がある出力は送信をスキップする"
+      },
+      {
+        "id": "d",
+        "text": "書込権限があれば届く",
+        "explanation": "トークンの書込権限とは独立"
+      },
+      {
+        "id": "c",
+        "text": "暗号化した文字列で届く",
+        "explanation": "透過的な転送機能はない"
+      },
+      {
+        "id": "b",
+        "text": "伏せ字で届く",
+        "explanation": "ログマスクとは異なる処理"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "届かない。秘密値の可能性がある出力は送信をスキップする。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "outputs",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0192",
+    "category": "workflow",
+    "subcategory": "outputs",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "3つの Matrix ジョブが異なる非空 URL を同じ出力キーに設定する。全件を安定して残すための認識を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "fail-fast を切るだけで集約される",
+        "explanation": "失敗制御はキー衝突に関係しない"
+      },
+      {
+        "id": "a",
+        "text": "現在は最後に設定した組が上書きする",
+        "explanation": "同名出力は自動で配列にならない"
+      },
+      {
+        "id": "b",
+        "text": "組ごとに一意な出力名を割り当てる",
+        "explanation": "マージ時の競合を防ぐ"
+      },
+      {
+        "id": "c",
+        "text": "先頭の組の値が必ず残る",
+        "explanation": "実行順も上書きも保証に合わない"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "現在は最後に設定した組が上書きする。同名出力は自動で配列にならない。組ごとに一意な出力名を割り当てる。マージ時の競合を防ぐ。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "outputs",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0193",
+    "category": "workflow",
+    "subcategory": "outputs",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "下記で outputs の公開先として空欄に入るものは？",
+    "code": "jobs:\n  build:\n    runs-on: ubuntu-latest\n    outputs:\n      revision: ${{ ___ }}\n    steps:\n      - id: info\n        run: echo \"sha=$GITHUB_SHA\" >> \"$GITHUB_OUTPUT\"",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "id": "d",
+        "text": "env.sha",
+        "explanation": "環境変数に書いていない"
+      },
+      {
+        "id": "b",
+        "text": "needs.info.outputs.sha",
+        "explanation": "info は上流ジョブではない"
+      },
+      {
+        "id": "c",
+        "text": "job.info.sha",
+        "explanation": "手順結果の階層ではない"
+      },
+      {
+        "id": "a",
+        "text": "steps.info.outputs.sha",
+        "explanation": "ジョブ内の手順出力を公開する"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "steps.info.outputs.sha。ジョブ内の手順出力を公開する。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "outputs",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0194",
+    "category": "workflow",
+    "subcategory": "outputs",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "step の出力 count が文字列 '12'。別の出力 '9' と辞書順でなく数値で比較したい。両方に適用する処理は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "fromJSON",
+        "explanation": "妥当な数値文字列を数値に変える"
+      },
+      {
+        "id": "d",
+        "text": "join",
+        "explanation": "値を連結するだけ"
+      },
+      {
+        "id": "b",
+        "text": "toJSON",
+        "explanation": "文字列としてシリアライズする"
+      },
+      {
+        "id": "c",
+        "text": "format",
+        "explanation": "整形して文字列を返す"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "fromJSON。妥当な数値文字列を数値に変える。",
+    "references": [
+      {
+        "title": "Evaluate expressions in workflows and actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/expressions"
+      }
+    ],
+    "tags": [
+      "outputs",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0195",
+    "category": "workflow",
+    "subcategory": "contexts",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "後続の手順から結果を参照したい。表示用 name と区別して手順に付けるキーは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "with",
+        "explanation": "アクション入力用"
+      },
+      {
+        "id": "d",
+        "text": "uses",
+        "explanation": "アクションの呼び出し用"
+      },
+      {
+        "id": "b",
+        "text": "label",
+        "explanation": "手順識別のキーではない"
+      },
+      {
+        "id": "a",
+        "text": "id",
+        "explanation": "steps コンテキストの参照名になる"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "id。steps コンテキストの参照名になる。",
+    "references": [
+      {
+        "title": "Contexts reference - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      }
+    ],
+    "tags": [
+      "contexts",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0196",
+    "category": "workflow",
+    "subcategory": "summary",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "エラー検出時にだけ生成途中の概要を丸ごと破棄したい。まだ当該ステップの実行中である。適切な操作は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "GITHUB_STEP_SUMMARY の指すファイルを削除",
+        "explanation": "アップロード前にその手順分を破棄できる"
+      },
+      {
+        "id": "b",
+        "text": "変数名を echo する",
+        "explanation": "ファイルは残る"
+      },
+      {
+        "id": "d",
+        "text": "endgroup を送る",
+        "explanation": "表示のまとまりを閉じるだけ"
+      },
+      {
+        "id": "c",
+        "text": "GITHUB_OUTPUT を空にする",
+        "explanation": "対象が異なる"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "GITHUB_STEP_SUMMARY の指すファイルを削除。アップロード前にその手順分を破棄できる。",
+    "references": [
+      {
+        "title": "Workflow commands for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      }
+    ],
+    "tags": [
+      "summary",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0197",
+    "category": "workflow",
+    "subcategory": "artifacts",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "upload-artifact@v7 で ZIP 保存し name を省略した。後続で名前を指定して取得するなら何を使う？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "default",
+        "explanation": "予約された既定名ではない"
+      },
+      {
+        "id": "d",
+        "text": "入力ファイル名",
+        "explanation": "非アーカイブモードとは異なる"
+      },
+      {
+        "id": "a",
+        "text": "artifact",
+        "explanation": "既定の成果物名"
+      },
+      {
+        "id": "c",
+        "text": "ジョブ ID",
+        "explanation": "名前に自動反映されない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "artifact。既定の成果物名。",
+    "references": [
+      {
+        "title": "GitHub - actions/upload-artifact · GitHub",
+        "url": "https://github.com/actions/upload-artifact"
+      }
+    ],
+    "tags": [
+      "artifacts",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0198",
+    "category": "workflow",
+    "subcategory": "artifacts",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "テスト結果は必須。生成漏れを検知して upload-artifact を失敗させる入力は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "overwrite: true",
+        "explanation": "同名成果物の置換用"
+      },
+      {
+        "id": "a",
+        "text": "if-no-files-found: error",
+        "explanation": "対象ゼロをエラーにする"
+      },
+      {
+        "id": "b",
+        "text": "if-no-files-found: warn",
+        "explanation": "警告だけで成功する"
+      },
+      {
+        "id": "c",
+        "text": "if-no-files-found: ignore",
+        "explanation": "無警告で成功する"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "if-no-files-found: error。対象ゼロをエラーにする。",
+    "references": [
+      {
+        "title": "GitHub - actions/upload-artifact · GitHub",
+        "url": "https://github.com/actions/upload-artifact"
+      }
+    ],
+    "tags": [
+      "artifacts",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0199",
+    "category": "workflow",
+    "subcategory": "compression",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "圧縮済み動画を ZIP 成果物として送る。再圧縮の CPU を節約したい。compression-level は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "6",
+        "explanation": "通常の既定レベル"
+      },
+      {
+        "id": "b",
+        "text": "1",
+        "explanation": "高速だが圧縮は行う"
+      },
+      {
+        "id": "d",
+        "text": "9",
+        "explanation": "最大圧縮で負荷が高い"
+      },
+      {
+        "id": "a",
+        "text": "0",
+        "explanation": "圧縮処理を省略できる"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "0。圧縮処理を省略できる。",
+    "references": [
+      {
+        "title": "GitHub - actions/upload-artifact · GitHub",
+        "url": "https://github.com/actions/upload-artifact"
+      }
+    ],
+    "tags": [
+      "compression",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0200",
+    "category": "workflow",
+    "subcategory": "artifacts",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "upload-artifact@v7 の overwrite で同じ名前を置き換えた。以前の ID を保存した台帳はどう扱うか？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "新旧 ID の両方が有効",
+        "explanation": "以前の成果物は削除される"
+      },
+      {
+        "id": "b",
+        "text": "以前の ID を維持",
+        "explanation": "同名でも識別子は変わる"
+      },
+      {
+        "id": "c",
+        "text": "ID 末尾に1を足す",
+        "explanation": "番号の連続性は保証されない"
+      },
+      {
+        "id": "a",
+        "text": "新しい ID に更新",
+        "explanation": "削除後の作成で別の ID になる"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "新しい ID に更新。削除後の作成で別の ID になる。",
+    "references": [
+      {
+        "title": "GitHub - actions/upload-artifact · GitHub",
+        "url": "https://github.com/actions/upload-artifact"
+      }
+    ],
+    "tags": [
+      "artifacts",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0201",
+    "category": "workflow",
+    "subcategory": "artifacts",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "静的サイトの .well-known を含めつつ .env は公開したくない。現行の upload-artifact で必要な対策を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "内容を点検し .env を除外指定する",
+        "explanation": "不要な機密ファイルの混入を防ぐ"
+      },
+      {
+        "id": "c",
+        "text": "既定の隠しファイル除外に任せる",
+        "explanation": "必要な .well-known まで除外される"
+      },
+      {
+        "id": "d",
+        "text": "圧縮レベルを下げる",
+        "explanation": "ファイル選択に影響しない"
+      },
+      {
+        "id": "a",
+        "text": "include-hidden-files を有効にする",
+        "explanation": "ドットで始まるディレクトリも対象にする"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "include-hidden-files を有効にする。ドットで始まるディレクトリも対象にする。内容を点検し .env を除外指定する。不要な機密ファイルの混入を防ぐ。",
+    "references": [
+      {
+        "title": "GitHub - actions/upload-artifact · GitHub",
+        "url": "https://github.com/actions/upload-artifact"
+      }
+    ],
+    "tags": [
+      "artifacts",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0202",
+    "category": "workflow",
+    "subcategory": "artifacts",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "build/bin と build/docs を upload-artifact にまとめ、!build/docs/tmp を除いた。ZIP 内のルートの基準は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "build/docs",
+        "explanation": "除外指定で基準は変わらない"
+      },
+      {
+        "id": "d",
+        "text": "build/docs/tmp",
+        "explanation": "除外先はルートにならない"
+      },
+      {
+        "id": "a",
+        "text": "build",
+        "explanation": "含めるパスの最も近い共通祖先を使う"
+      },
+      {
+        "id": "b",
+        "text": "build/bin",
+        "explanation": "最初の指定だけでは決まらない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "build。含めるパスの最も近い共通祖先を使う。",
+    "references": [
+      {
+        "title": "GitHub - actions/upload-artifact · GitHub",
+        "url": "https://github.com/actions/upload-artifact"
+      }
+    ],
+    "tags": [
+      "artifacts",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0203",
+    "category": "workflow",
+    "subcategory": "artifacts",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "path に dist/*/bin/cli を指定し dist/linux/bin/cli が一致。ZIP 内のパスは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "cli",
+        "explanation": "すべてが平坦化されるわけではない"
+      },
+      {
+        "id": "b",
+        "text": "dist/linux/bin/cli",
+        "explanation": "固定の接頭辞は除かれる"
+      },
+      {
+        "id": "a",
+        "text": "linux/bin/cli",
+        "explanation": "最初のワイルドカードからの階層が残る"
+      },
+      {
+        "id": "c",
+        "text": "bin/cli",
+        "explanation": "linux の部分も保持される"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "linux/bin/cli。最初のワイルドカードからの階層が残る。",
+    "references": [
+      {
+        "title": "GitHub - actions/upload-artifact · GitHub",
+        "url": "https://github.com/actions/upload-artifact"
+      }
+    ],
+    "tags": [
+      "artifacts",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0204",
+    "category": "workflow",
+    "subcategory": "artifacts",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "Matrix の OS 2種 × ブラウザ3種で各組の結果を独立保存する。現行の upload-artifact の方針として正しいものを2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "組ごとに別の成果物を作る",
+        "explanation": "同じ成果物への並列追記はできない"
+      },
+      {
+        "id": "d",
+        "text": "同名で overwrite を有効化する",
+        "explanation": "先に保存した組の結果が失われる"
+      },
+      {
+        "id": "c",
+        "text": "OS だけで命名する",
+        "explanation": "同じ OS の3件が衝突する"
+      },
+      {
+        "id": "a",
+        "text": "両軸を含む成果物名にする",
+        "explanation": "6組の名前の衝突を防ぐ"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "両軸を含む成果物名にする。6組の名前の衝突を防ぐ。組ごとに別の成果物を作る。同じ成果物への並列追記はできない。",
+    "references": [
+      {
+        "title": "GitHub - actions/upload-artifact · GitHub",
+        "url": "https://github.com/actions/upload-artifact"
+      }
+    ],
+    "tags": [
+      "artifacts",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0205",
+    "category": "workflow",
+    "subcategory": "artifacts",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "upload-artifact@v7 の archive: false にして1個の data.csv を直接送る。name: export の効果は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "export になる",
+        "explanation": "ZIP 時と同じ規則ではない"
+      },
+      {
+        "id": "d",
+        "text": "export.csv に変わる",
+        "explanation": "拡張子を合成しない"
+      },
+      {
+        "id": "c",
+        "text": "export.zip になる",
+        "explanation": "ZIP 化を無効にしている"
+      },
+      {
+        "id": "a",
+        "text": "無視され data.csv になる",
+        "explanation": "単一ファイルの元の名前を使う"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "無視され data.csv になる。単一ファイルの元の名前を使う。",
+    "references": [
+      {
+        "title": "GitHub - actions/upload-artifact · GitHub",
+        "url": "https://github.com/actions/upload-artifact"
+      }
+    ],
+    "tags": [
+      "artifacts",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0206",
+    "category": "workflow",
+    "subcategory": "artifacts",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "PR のコメントに成果物へのダウンロードリンクを貼る。upload-artifact の出力名は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "artifact-url",
+        "explanation": "ログイン済みの利用者向けリンク"
+      },
+      {
+        "id": "c",
+        "text": "artifact-digest",
+        "explanation": "整合性の確認用"
+      },
+      {
+        "id": "b",
+        "text": "artifact-id",
+        "explanation": "API に使う識別子"
+      },
+      {
+        "id": "d",
+        "text": "download-path",
+        "explanation": "ダウンロード側の保存先"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "artifact-url。ログイン済みの利用者向けリンク。",
+    "references": [
+      {
+        "title": "GitHub - actions/upload-artifact · GitHub",
+        "url": "https://github.com/actions/upload-artifact"
+      }
+    ],
+    "tags": [
+      "artifacts",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0207",
+    "category": "workflow",
+    "subcategory": "artifacts",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "同じジョブ内で600個の小さなファイルを1つずつ別成果物として作る。容量は十分なら上限に達しない。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "誤り",
+        "explanation": "ジョブ内の成果物数は500まででまとめる必要がある"
+      },
+      {
+        "id": "b",
+        "text": "正しい",
+        "explanation": "ストレージとは独立の個数制限がある"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "誤り。ジョブ内の成果物数は500まででまとめる必要がある。",
+    "references": [
+      {
+        "title": "GitHub - actions/upload-artifact · GitHub",
+        "url": "https://github.com/actions/upload-artifact"
+      }
+    ],
+    "tags": [
+      "artifacts",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0208",
+    "category": "workflow",
+    "subcategory": "artifacts",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "Linux の実行権限も含めて別ジョブへ渡したい。upload-artifact@v7 の推奨手段は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "tar にまとめて直接送る",
+        "explanation": "アーカイブ内部に権限情報を保てる"
+      },
+      {
+        "id": "b",
+        "text": "ファイルをそのまま ZIP 化",
+        "explanation": "ファイルの権限が644になる"
+      },
+      {
+        "id": "d",
+        "text": "ZIP の圧縮を最大にする",
+        "explanation": "権限保持には関係しない"
+      },
+      {
+        "id": "c",
+        "text": "元に chmod +x して ZIP 化",
+        "explanation": "元のモードが残る保証はない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "tar にまとめて直接送る。アーカイブ内部に権限情報を保てる。",
+    "references": [
+      {
+        "title": "GitHub - actions/upload-artifact · GitHub",
+        "url": "https://github.com/actions/upload-artifact"
+      }
+    ],
+    "tags": [
+      "artifacts",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0209",
+    "category": "workflow",
+    "subcategory": "artifacts",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "download-artifact@v8 で複数の成果物を同じディレクトリへ展開する。ファイル名は互いに異なる。どの入力を有効にする？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "overwrite",
+        "explanation": "アップロードの置換に使う"
+      },
+      {
+        "id": "a",
+        "text": "merge-multiple",
+        "explanation": "成果物ごとのサブディレクトリを作らずまとめる"
+      },
+      {
+        "id": "d",
+        "text": "archive",
+        "explanation": "アップロード時の形式指定"
+      },
+      {
+        "id": "b",
+        "text": "skip-decompress",
+        "explanation": "展開自体が行われなくなる"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "merge-multiple。成果物ごとのサブディレクトリを作らずまとめる。",
+    "references": [
+      {
+        "title": "GitHub - actions/download-artifact · GitHub",
+        "url": "https://github.com/actions/download-artifact"
+      }
+    ],
+    "tags": [
+      "artifacts",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0210",
+    "category": "workflow",
+    "subcategory": "artifacts",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "別リポジトリの run 912 から成果物を取得する。download-artifact で repository に加えて必要な入力を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "path に対象リポジトリ名",
+        "explanation": "取得先のローカルディレクトリにすぎない"
+      },
+      {
+        "id": "b",
+        "text": "github-token に対象を読めるトークン",
+        "explanation": "実行境界を越えるアクセスを許可する"
+      },
+      {
+        "id": "a",
+        "text": "run-id に912",
+        "explanation": "対象の実行を指定する"
+      },
+      {
+        "id": "c",
+        "text": "artifact-ids に912",
+        "explanation": "実行と成果物の ID は異なる"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "run-id に912。対象の実行を指定する。github-token に対象を読めるトークン。実行境界を越えるアクセスを許可する。",
+    "references": [
+      {
+        "title": "GitHub - actions/download-artifact · GitHub",
+        "url": "https://github.com/actions/download-artifact"
+      }
+    ],
+    "tags": [
+      "artifacts",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0211",
+    "category": "workflow",
+    "subcategory": "artifacts",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "download-artifact に name: report と pattern: 'logs-*' の両方を指定した。両方に該当する別々の成果物が存在する。選択は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "両者の和集合",
+        "explanation": "和集合ではない"
+      },
+      {
+        "id": "a",
+        "text": "report のみ",
+        "explanation": "name 指定時は pattern を無視する"
+      },
+      {
+        "id": "d",
+        "text": "両者の共通部分",
+        "explanation": "AND 条件ではない"
+      },
+      {
+        "id": "b",
+        "text": "logs-* のみ",
+        "explanation": "名前指定が優先される"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "report のみ。name 指定時は pattern を無視する。",
+    "references": [
+      {
+        "title": "GitHub - actions/download-artifact · GitHub",
+        "url": "https://github.com/actions/download-artifact"
+      }
+    ],
+    "tags": [
+      "artifacts",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0212",
+    "category": "workflow",
+    "subcategory": "artifacts",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "ID 30 と 41 の成果物だけを download-artifact で取得する。有効な指定は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "name と artifact-ids を併記",
+        "explanation": "両者は同時指定できない"
+      },
+      {
+        "id": "c",
+        "text": "run-id に '30,41'",
+        "explanation": "別の識別子で複数 ID 用ではない"
+      },
+      {
+        "id": "a",
+        "text": "artifact-ids に '30,41'",
+        "explanation": "カンマ区切りで複数の ID を指定できる"
+      },
+      {
+        "id": "b",
+        "text": "name に '30,41'",
+        "explanation": "名前の検索になる"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "artifact-ids に '30,41'。カンマ区切りで複数の ID を指定できる。",
+    "references": [
+      {
+        "title": "GitHub - actions/download-artifact · GitHub",
+        "url": "https://github.com/actions/download-artifact"
+      }
+    ],
+    "tags": [
+      "artifacts",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0213",
+    "category": "workflow",
+    "subcategory": "artifacts",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "ダウンロード後にスクリプトへ展開場所の絶対パスを渡す。download-artifact の出力は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "github-token",
+        "explanation": "認証の入力"
+      },
+      {
+        "id": "a",
+        "text": "download-path",
+        "explanation": "実際の保存先を示す"
+      },
+      {
+        "id": "b",
+        "text": "artifact-url",
+        "explanation": "アップロード側の URL"
+      },
+      {
+        "id": "d",
+        "text": "repository",
+        "explanation": "取得元の入力"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "download-path。実際の保存先を示す。",
+    "references": [
+      {
+        "title": "GitHub - actions/download-artifact · GitHub",
+        "url": "https://github.com/actions/download-artifact"
+      }
+    ],
+    "tags": [
+      "artifacts",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0214",
+    "category": "workflow",
+    "subcategory": "artifacts",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "署名検証に渡すため ZIP を展開せず取得したい。download-artifact@v8 の入力は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "compression-level: 0",
+        "explanation": "アップロード側で圧縮を省く"
+      },
+      {
+        "id": "b",
+        "text": "merge-multiple: false",
+        "explanation": "ディレクトリの分け方を指定"
+      },
+      {
+        "id": "d",
+        "text": "pattern: '*.zip'",
+        "explanation": "成果物名を絞るだけ"
+      },
+      {
+        "id": "a",
+        "text": "skip-decompress: true",
+        "explanation": "自動展開を抑止する"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "skip-decompress: true。自動展開を抑止する。",
+    "references": [
+      {
+        "title": "GitHub - actions/download-artifact · GitHub",
+        "url": "https://github.com/actions/download-artifact"
+      }
+    ],
+    "tags": [
+      "artifacts",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0215",
+    "category": "workflow",
+    "subcategory": "badge",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "README で ci.yml の実行状態を画像表示する。/actions/workflows/ に続くパスは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ci.yml/badge.svg",
+        "explanation": "定義ファイル名にバッジ画像を続ける"
+      },
+      {
+        "id": "c",
+        "text": "ci/badge.svg",
+        "explanation": "拡張子を含むファイル名が必要"
+      },
+      {
+        "id": "d",
+        "text": "runs/ci.yml",
+        "explanation": "実行一覧とは別の URL"
+      },
+      {
+        "id": "b",
+        "text": "ci.yml/status.json",
+        "explanation": "画像用のパスではない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "ci.yml/badge.svg。定義ファイル名にバッジ画像を続ける。",
+    "references": [
+      {
+        "title": "Adding a workflow status badge - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge"
+      }
+    ],
+    "tags": [
+      "badge",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0216",
+    "category": "workflow",
+    "subcategory": "badge",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "ブランチ指定なしのバッジで既定ブランチだけ実行実績がない。ほかのブランチには履歴がある。何を表示する？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "失敗だけを優先",
+        "explanation": "成否で優先しない"
+      },
+      {
+        "id": "b",
+        "text": "必ず空欄",
+        "explanation": "他ブランチへフォールバックする"
+      },
+      {
+        "id": "c",
+        "text": "最も古い履歴",
+        "explanation": "直近の実行が対象"
+      },
+      {
+        "id": "a",
+        "text": "全ブランチで最新の実行結果",
+        "explanation": "既定に履歴がないときの代替表示"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "全ブランチで最新の実行結果。既定に履歴がないときの代替表示。",
+    "references": [
+      {
+        "title": "Adding a workflow status badge - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge"
+      }
+    ],
+    "tags": [
+      "badge",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0217",
+    "category": "workflow",
+    "subcategory": "badge",
+    "difficulty": "beginner",
+    "type": "boolean",
+    "question": "非公開リポジトリの状態バッジをそのまま外部の公開ページで匿名ユーザーに表示できる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "正しい",
+        "explanation": "URL を作るだけでは可視性は変わらない"
+      },
+      {
+        "id": "a",
+        "text": "誤り",
+        "explanation": "非公開のバッジは外部からアクセスできない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "誤り。非公開のバッジは外部からアクセスできない。",
+    "references": [
+      {
+        "title": "Adding a workflow status badge - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge"
+      }
+    ],
+    "tags": [
+      "badge",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0218",
+    "category": "workflow",
+    "subcategory": "retention",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "リポジトリで許容する成果物保持の上限が14日。特定のアップロードだけ retention-days を30にすれば30日保存できる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "正しい",
+        "explanation": "個別設定に上限緩和の効力はない"
+      },
+      {
+        "id": "a",
+        "text": "誤り",
+        "explanation": "個別指定でも上位の保持上限を超えることはできない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "誤り。個別指定でも上位の保持上限を超えることはできない。",
+    "references": [
+      {
+        "title": "Store and share data with workflow artifacts - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/writing-workflows/choosing-what-your-workflow-does/storing-and-sharing-data-from-a-workflow"
+      }
+    ],
+    "tags": [
+      "retention",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0219",
+    "category": "workflow",
+    "subcategory": "reuse",
+    "difficulty": "beginner",
+    "type": "boolean",
+    "question": "共通の CI を別リポジトリの再利用ワークフローとして実行する。呼び出すジョブに通常の steps を追加して後処理できる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "誤り",
+        "explanation": "呼び出し専用のジョブなので後処理は別の依存ジョブにする"
+      },
+      {
+        "id": "b",
+        "text": "正しい",
+        "explanation": "呼び出しジョブで steps はサポートされない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "誤り。呼び出し専用のジョブなので後処理は別の依存ジョブにする。",
+    "references": [
+      {
+        "title": "Reusing workflow configurations - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "reuse",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0220",
+    "category": "workflow",
+    "subcategory": "reuse",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "複数のワークフローで組織共通の非機密値を使いたい。呼び出し元のトップレベル env は自動伝播するか？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "呼び出し元の env が常に優先",
+        "explanation": "呼び出し境界を越えて複製されない"
+      },
+      {
+        "id": "c",
+        "text": "名前が大文字なら伝播",
+        "explanation": "表記は伝播条件ではない"
+      },
+      {
+        "id": "a",
+        "text": "伝播しないので vars を使う",
+        "explanation": "組織などに共通値を設定できる"
+      },
+      {
+        "id": "d",
+        "text": "同じ組織なら伝播",
+        "explanation": "所有者が共通でも自動伝播しない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "伝播しないので vars を使う。組織などに共通値を設定できる。",
+    "references": [
+      {
+        "title": "Reusing workflow configurations - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "reuse",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0221",
+    "category": "workflow",
+    "subcategory": "reuse",
+    "difficulty": "advanced",
+    "type": "boolean",
+    "question": "トップレベルの呼び出し元1つに加えて、再利用ワークフローを直列で10個ネストする。ループはない。許可されるか？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "不可",
+        "explanation": "呼び出し元を含めると11階層で上限10を超える"
+      },
+      {
+        "id": "b",
+        "text": "可能",
+        "explanation": "最上位を除外して数えない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "不可。呼び出し元を含めると11階層で上限10を超える。",
+    "references": [
+      {
+        "title": "Reusing workflow configurations - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "reuse",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0222",
+    "category": "workflow",
+    "subcategory": "reuse",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "トップレベルから直接30種類、さらにその先で重複なしの別の25種類の再利用ワークフローを呼ぶ。深さは十分浅い。問題は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "直接30種類なので問題なし",
+        "explanation": "間接呼び出しも数える"
+      },
+      {
+        "id": "c",
+        "text": "並列度を下げれば解決",
+        "explanation": "種類数は変わらない"
+      },
+      {
+        "id": "a",
+        "text": "合計55種類が上限を超える",
+        "explanation": "入れ子を含め50種類まで"
+      },
+      {
+        "id": "d",
+        "text": "同一組織なら無制限",
+        "explanation": "アクセス権と数の上限は別"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "合計55種類が上限を超える。入れ子を含め50種類まで。",
+    "references": [
+      {
+        "title": "Reusing workflow configurations - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "reuse",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0223",
+    "category": "workflow",
+    "subcategory": "reuse",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "別組織が公開する再利用ワークフローで通常の GitHub-hosted ランナーを使う。利用分はどちらのコンテキストに課されるか？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "最後のコミット作成者",
+        "explanation": "作者個人を基準にしない"
+      },
+      {
+        "id": "b",
+        "text": "呼び出し先",
+        "explanation": "定義を置くだけで費用を引き受けない"
+      },
+      {
+        "id": "a",
+        "text": "呼び出し元",
+        "explanation": "割当と課金は呼び出し側に結び付く"
+      },
+      {
+        "id": "c",
+        "text": "両者で均等割り",
+        "explanation": "定義の共有による分割はない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "呼び出し元。割当と課金は呼び出し側に結び付く。",
+    "references": [
+      {
+        "title": "Reusing workflow configurations - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "reuse",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0224",
+    "category": "workflow",
+    "subcategory": "reuse",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "再利用開始時に呼び出し元が中止される。両方で concurrency.group が github.workflow、cancel-in-progress が true。説明と対策を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "呼び出し先に固有の接頭辞を付ける",
+        "explanation": "グループ衝突を避けられる"
+      },
+      {
+        "id": "c",
+        "text": "呼び出し先の name だけ変える",
+        "explanation": "github.workflow は呼び出し元を指す"
+      },
+      {
+        "id": "d",
+        "text": "権限を write-all にする",
+        "explanation": "並行制御はトークン権限に依存しない"
+      },
+      {
+        "id": "a",
+        "text": "呼び出し先でも呼び出し元の名前を参照する",
+        "explanation": "同じグループが生成される"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "呼び出し先でも呼び出し元の名前を参照する。同じグループが生成される。呼び出し先に固有の接頭辞を付ける。グループ衝突を避けられる。",
+    "references": [
+      {
+        "title": "Reusing workflow configurations - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "reuse",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0225",
+    "category": "workflow",
+    "subcategory": "permissions",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "呼び出し側の GITHUB_TOKEN は contents: read。さらにネストした呼び出し先の permissions で contents: write に拡大できる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "正しい",
+        "explanation": "下位での再宣言で上位を超えることはできない"
+      },
+      {
+        "id": "a",
+        "text": "誤り",
+        "explanation": "入れ子で維持または縮小はできても拡大できない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "誤り。入れ子で維持または縮小はできても拡大できない。",
+    "references": [
+      {
+        "title": "Reusing workflow configurations - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "permissions",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0226",
+    "category": "workflow",
+    "subcategory": "reuse",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "呼び出し元で Matrix の環境ごとに共通デプロイを実行する。現在の組の値の渡し先は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "呼び出し先の triggers",
+        "explanation": "入力を受けるためのキーではない"
+      },
+      {
+        "id": "c",
+        "text": "workflow_call.outputs.target",
+        "explanation": "値を返す向きになる"
+      },
+      {
+        "id": "a",
+        "text": "呼び出しジョブの with.target",
+        "explanation": "宣言された入力へ matrix の値を渡せる"
+      },
+      {
+        "id": "b",
+        "text": "呼び出しジョブの steps.env",
+        "explanation": "そのジョブに steps は置けない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "呼び出しジョブの with.target。宣言された入力へ matrix の値を渡せる。",
+    "references": [
+      {
+        "title": "Reuse workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows"
+      }
+    ],
+    "tags": [
+      "reuse",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0227",
+    "category": "workflow",
+    "subcategory": "reuse",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "再利用ワークフローを Matrix で呼び出し、完了順に成功して出力が A、B、空文字列となった。呼び出し後の値は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "配列 [A,B]",
+        "explanation": "自動的には配列にならない"
+      },
+      {
+        "id": "a",
+        "text": "B",
+        "explanation": "値を実際に設定した最後の成功結果が残る"
+      },
+      {
+        "id": "b",
+        "text": "A",
+        "explanation": "最初の成功だけを採用しない"
+      },
+      {
+        "id": "c",
+        "text": "空文字列",
+        "explanation": "後の空文字列は値を上書きしない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "B。値を実際に設定した最後の成功結果が残る。",
+    "references": [
+      {
+        "title": "Reuse workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows"
+      }
+    ],
+    "tags": [
+      "reuse",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0228",
+    "category": "workflow",
+    "subcategory": "secrets",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "同じ組織内で、呼び出し側が利用できる Secret 一式を明示列挙せず再利用側に渡す設定は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "with: inherit",
+        "explanation": "通常入力は秘密値マップではない"
+      },
+      {
+        "id": "d",
+        "text": "env: inherit",
+        "explanation": "env にはマップが必要"
+      },
+      {
+        "id": "a",
+        "text": "secrets: inherit",
+        "explanation": "利用可能な秘密値を継承させる"
+      },
+      {
+        "id": "c",
+        "text": "permissions: write-all",
+        "explanation": "トークンの権限を増やすだけ"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "secrets: inherit。利用可能な秘密値を継承させる。",
+    "references": [
+      {
+        "title": "Reuse workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows"
+      }
+    ],
+    "tags": [
+      "secrets",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0229",
+    "category": "workflow",
+    "subcategory": "environment",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "共通の再利用ワークフロー内で production の環境 Secret を使いたい。正しい実装を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "呼び出し専用ジョブに environment を置く",
+        "explanation": "その階層では非対応"
+      },
+      {
+        "id": "d",
+        "text": "on.workflow_call の environment で秘密値を指定する",
+        "explanation": "環境指定の場所ではない"
+      },
+      {
+        "id": "b",
+        "text": "同じ名前のリポジトリ Secret と区別する",
+        "explanation": "環境側の値が優先される"
+      },
+      {
+        "id": "a",
+        "text": "再利用先の配備ジョブで environment を設定する",
+        "explanation": "環境に関連付けて値を使う"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "再利用先の配備ジョブで environment を設定する。環境に関連付けて値を使う。同じ名前のリポジトリ Secret と区別する。環境側の値が優先される。",
+    "references": [
+      {
+        "title": "Reuse workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows"
+      }
+    ],
+    "tags": [
+      "environment",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0230",
+    "category": "workflow",
+    "subcategory": "secrets",
+    "difficulty": "advanced",
+    "type": "boolean",
+    "question": "再利用側の Secret 宣言が required: true。呼び出し側はそのキーを渡したが値が空。この宣言だけで空値を防げるか？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "防げない",
+        "explanation": "渡されたかを検査するだけなので空値は別途確認する"
+      },
+      {
+        "id": "b",
+        "text": "防げる",
+        "explanation": "値の有無や形式まで検証するわけではない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "防げない。渡されたかを検査するだけなので空値は別途確認する。",
+    "references": [
+      {
+        "title": "Reuse workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows"
+      }
+    ],
+    "tags": [
+      "secrets",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0231",
+    "category": "workflow",
+    "subcategory": "reuse",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "共通ワークフローの uses の @ 以降を入力式で動的に決めたい。サポートされるか？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "できない",
+        "explanation": "uses の対象に式やコンテキストは使えない"
+      },
+      {
+        "id": "b",
+        "text": "できる",
+        "explanation": "入力を受けられる with とは評価規則が異なる"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "できない。uses の対象に式やコンテキストは使えない。",
+    "references": [
+      {
+        "title": "Reuse workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows"
+      }
+    ],
+    "tags": [
+      "reuse",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0232",
+    "category": "workflow",
+    "subcategory": "cache-mode",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "呼び出し側が明示的に cache-mode: read を適用。共通ワークフローが write を要求する。結果と対処を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "暗黙に write が許可される",
+        "explanation": "明示上限を超えられない"
+      },
+      {
+        "id": "a",
+        "text": "実行開始前の検証で失敗する",
+        "explanation": "明示された上限を超える"
+      },
+      {
+        "id": "b",
+        "text": "呼び出し先を read に制限する",
+        "explanation": "許容されるアクセス範囲に収まる"
+      },
+      {
+        "id": "d",
+        "text": "contents: write を足すだけで直る",
+        "explanation": "キャッシュの制御とは別"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "実行開始前の検証で失敗する。明示された上限を超える。呼び出し先を read に制限する。許容されるアクセス範囲に収まる。",
+    "references": [
+      {
+        "title": "Reuse workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows"
+      }
+    ],
+    "tags": [
+      "cache-mode",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0233",
+    "category": "workflow",
+    "subcategory": "reusable-access",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "A → B → C と再利用を連鎖する。A は B を、B は C を参照できるが A に C のアクセス権はない。実行できるか？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "不可",
+        "explanation": "最上位から連鎖内の全ワークフローへアクセスできる必要がある"
+      },
+      {
+        "id": "b",
+        "text": "可能",
+        "explanation": "隣接する組だけの確認では足りない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "不可。最上位から連鎖内の全ワークフローへアクセスできる必要がある。",
+    "references": [
+      {
+        "title": "Reuse workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows"
+      }
+    ],
+    "tags": [
+      "reusable-access",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0234",
+    "category": "workflow",
+    "subcategory": "runner-image",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Windows の依存ツールを確認したい。実際の実行で使ったホスト型イメージのバージョンを調べるログは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "コミットの変更履歴",
+        "explanation": "ホストの更新情報とは別"
+      },
+      {
+        "id": "b",
+        "text": "Post checkout",
+        "explanation": "コード取得の後処理が中心"
+      },
+      {
+        "id": "c",
+        "text": "Complete job の成果物欄",
+        "explanation": "利用イメージ情報の標準確認先ではない"
+      },
+      {
+        "id": "a",
+        "text": "Set up job",
+        "explanation": "当該ビルドのイメージ情報が記録される"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "Set up job。当該ビルドのイメージ情報が記録される。",
+    "references": [
+      {
+        "title": "GitHub - actions/runner-images: GitHub Actions runner images · GitHub",
+        "url": "https://github.com/actions/runner-images"
+      }
+    ],
+    "tags": [
+      "runner-image",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0235",
+    "category": "workflow",
+    "subcategory": "runner-image",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "GitHub-hosted の現在の対応表で windows-latest に対応する Windows Server 系列は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "2019",
+        "explanation": "現行の latest ではない"
+      },
+      {
+        "id": "a",
+        "text": "2025",
+        "explanation": "公式の runner-images 対応表で同じ系列を指す"
+      },
+      {
+        "id": "b",
+        "text": "2022",
+        "explanation": "別の固定ラベルがある"
+      },
+      {
+        "id": "d",
+        "text": "2016",
+        "explanation": "現行の配布系列ではない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "2025。公式の runner-images 対応表で同じ系列を指す。",
+    "references": [
+      {
+        "title": "GitHub - actions/runner-images: GitHub Actions runner images · GitHub",
+        "url": "https://github.com/actions/runner-images"
+      }
+    ],
+    "tags": [
+      "runner-image",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0236",
+    "category": "workflow",
+    "subcategory": "skip",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "コミット本文で push の自動テストを1回だけ抑えたい。認識される文字列は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "[ignore tests]",
+        "explanation": "テスト名による指示ではない"
+      },
+      {
+        "id": "b",
+        "text": "[disable actions]",
+        "explanation": "認識対象の書式ではない"
+      },
+      {
+        "id": "a",
+        "text": "[skip actions]",
+        "explanation": "サポートされるスキップ指示"
+      },
+      {
+        "id": "d",
+        "text": "[no workflow]",
+        "explanation": "用意されたキーワードではない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "[skip actions]。サポートされるスキップ指示。",
+    "references": [
+      {
+        "title": "Skipping workflow runs - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs"
+      }
+    ],
+    "tags": [
+      "skip",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0237",
+    "category": "workflow",
+    "subcategory": "skip",
+    "difficulty": "advanced",
+    "type": "boolean",
+    "question": "同じコミットで push と pull_request_target が起動対象。コミットの [skip ci] でどちらも抑止できる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "正しい",
+        "explanation": "pull_request_target は例外になる"
+      },
+      {
+        "id": "a",
+        "text": "誤り",
+        "explanation": "この指示が適用されるのは push と pull_request だけ"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "誤り。この指示が適用されるのは push と pull_request だけ。",
+    "references": [
+      {
+        "title": "Skipping workflow runs - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs"
+      }
+    ],
+    "tags": [
+      "skip",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0238",
+    "category": "workflow",
+    "subcategory": "trailer",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "コミット末尾に複数のトレーラーを付ける。スキップ指示の位置はどこか？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "タイトルの先頭",
+        "explanation": "トレーラーは本文の末尾に書く"
+      },
+      {
+        "id": "d",
+        "text": "差分のコメント内",
+        "explanation": "コミットメッセージを参照する機能"
+      },
+      {
+        "id": "b",
+        "text": "先頭のトレーラー",
+        "explanation": "ほかの項目の後に置く"
+      },
+      {
+        "id": "a",
+        "text": "最後のトレーラー",
+        "explanation": "skip-checks: true を末尾にする"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "最後のトレーラー。skip-checks: true を末尾にする。",
+    "references": [
+      {
+        "title": "Skipping workflow runs - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs"
+      }
+    ],
+    "tags": [
+      "trailer",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0239",
+    "category": "workflow",
+    "subcategory": "editor",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "VS Code でチームの再利用ワークフローを呼び出す際、公式拡張が呼び出し先の情報を読み込む利点は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "入力名などの候補と検証を得られる",
+        "explanation": "定義に沿って誤りを減らせる"
+      },
+      {
+        "id": "c",
+        "text": "有料ランナーの枠が増える",
+        "explanation": "エディターでは変わらない"
+      },
+      {
+        "id": "d",
+        "text": "本番の秘密値が表示される",
+        "explanation": "メタデータと秘密値は異なる"
+      },
+      {
+        "id": "b",
+        "text": "PR のマージが自動承認される",
+        "explanation": "入力補助の範囲外"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "入力名などの候補と検証を得られる。定義に沿って誤りを減らせる。",
+    "references": [
+      {
+        "title": "GitHub - github/vscode-github-actions: GitHub Actions extension for VS Code · GitHub",
+        "url": "https://github.com/github/vscode-github-actions"
+      }
+    ],
+    "tags": [
+      "editor",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-WF-0240",
+    "category": "workflow",
+    "subcategory": "patterns",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "push の branches パターン feature/* で feature/ui/dialog が対象外になる。階層をまたいで任意の深さを許す修正は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "feature/**",
+        "explanation": "二重の星はスラッシュを含んで照合する"
+      },
+      {
+        "id": "c",
+        "text": "feature/*/*",
+        "explanation": "深さを限定してしまう"
+      },
+      {
+        "id": "d",
+        "text": "feature/",
+        "explanation": "後続の文字列を許可していない"
+      },
+      {
+        "id": "b",
+        "text": "feature/?",
+        "explanation": "階層を任意にまたげない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "feature/**。二重の星はスラッシュを含んで照合する。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "patterns",
+      "workflow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  }
+]

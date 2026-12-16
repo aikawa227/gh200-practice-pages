@@ -1,0 +1,2343 @@
+[
+  {
+    "id": "GH200-TS-0037",
+    "category": "troubleshooting",
+    "subcategory": "履歴検索",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "無効化済みの CI を名前で gh run list -w CI と指定しても履歴が空。過去分を含めるには？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "--limit 100",
+        "explanation": "取得件数のみ増える。"
+      },
+      {
+        "id": "b",
+        "text": "--all",
+        "explanation": "無効な定義も名前解決の対象にする。"
+      },
+      {
+        "id": "c",
+        "text": "--status completed",
+        "explanation": "完了状態の指定。"
+      },
+      {
+        "id": "d",
+        "text": "--event push",
+        "explanation": "契機を限定する。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "--all。無効な定義も名前解決の対象にする。",
+    "references": [
+      {
+        "title": "gh run list",
+        "url": "https://cli.github.com/manual/gh_run_list"
+      }
+    ],
+    "tags": [
+      "履歴検索",
+      "gh_run_list"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0038",
+    "category": "troubleshooting",
+    "subcategory": "SHA追跡",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "ブランチを削除後、特定コミットで起動した実行を一覧から探す。gh run list の検索条件は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "--workflow",
+        "explanation": "定義ごとの抽出。"
+      },
+      {
+        "id": "b",
+        "text": "--commit",
+        "explanation": "対象のSHAに一致する履歴を抽出。"
+      },
+      {
+        "id": "c",
+        "text": "--branch",
+        "explanation": "ブランチ名を要求。"
+      },
+      {
+        "id": "d",
+        "text": "--user",
+        "explanation": "起動者を限定。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "--commit。対象のSHAに一致する履歴を抽出。",
+    "references": [
+      {
+        "title": "gh run list",
+        "url": "https://cli.github.com/manual/gh_run_list"
+      }
+    ],
+    "tags": [
+      "SHA追跡",
+      "gh_run_list"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0039",
+    "category": "troubleshooting",
+    "subcategory": "監査",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "組織のルールセットにより起動した run が gh run list で名前だけ空欄になる。まず考慮すべき既知の制約は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "APIでワークフロー名が表示されない",
+        "explanation": "組織や企業のルールセット由来の実行で生じる。"
+      },
+      {
+        "id": "b",
+        "text": "ブランチ指定漏れ",
+        "explanation": "対象範囲が広がる。"
+      },
+      {
+        "id": "c",
+        "text": "ログ保存期限",
+        "explanation": "ログの可用性に関係する。"
+      },
+      {
+        "id": "d",
+        "text": "既定の取得件数",
+        "explanation": "行数を制限する。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "APIでワークフロー名が表示されない。組織や企業のルールセット由来の実行で生じる。",
+    "references": [
+      {
+        "title": "gh run list",
+        "url": "https://cli.github.com/manual/gh_run_list"
+      }
+    ],
+    "tags": [
+      "監査",
+      "gh_run_list"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0040",
+    "category": "troubleshooting",
+    "subcategory": "期間指定",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "障害調査で作成日を絞ったのに20件しか返らない。gh run list で併用する条件を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "--template",
+        "explanation": "結果の整形用。"
+      },
+      {
+        "id": "b",
+        "text": "--limit",
+        "explanation": "既定の最大20件を増やせる。"
+      },
+      {
+        "id": "c",
+        "text": "--created",
+        "explanation": "実行の作成日を指定する。"
+      },
+      {
+        "id": "d",
+        "text": "--status",
+        "explanation": "状態による抽出。"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "c"
+    ],
+    "explanation": "--created。実行の作成日を指定する。--limit。既定の最大20件を増やせる。",
+    "references": [
+      {
+        "title": "gh run list",
+        "url": "https://cli.github.com/manual/gh_run_list"
+      }
+    ],
+    "tags": [
+      "期間指定",
+      "gh_run_list"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0041",
+    "category": "troubleshooting",
+    "subcategory": "試行番号",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "run 91 は3回目で成功。初回だけのログを gh run view 91 --log で読みたい。何を足す？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "--job 1",
+        "explanation": "ジョブIDを指定する。"
+      },
+      {
+        "id": "b",
+        "text": "--verbose",
+        "explanation": "詳細表示を追加。"
+      },
+      {
+        "id": "c",
+        "text": "--attempt 1",
+        "explanation": "同じrunの初回を選ぶ。"
+      },
+      {
+        "id": "d",
+        "text": "--web",
+        "explanation": "ブラウザで開く。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "--attempt 1。同じrunの初回を選ぶ。",
+    "references": [
+      {
+        "title": "gh run view",
+        "url": "https://cli.github.com/manual/gh_run_view"
+      }
+    ],
+    "tags": [
+      "試行番号",
+      "gh_run_view"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0042",
+    "category": "troubleshooting",
+    "subcategory": "終了コード",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "完了した run を gh run view で照会した。失敗時にシェルの後続処理を止めるため、コマンドの終了コードに結果を反映させるには？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "--exit-status",
+        "explanation": "実行失敗時に非ゼロを返す。"
+      },
+      {
+        "id": "b",
+        "text": "--json conclusion",
+        "explanation": "値を出力するだけ。"
+      },
+      {
+        "id": "c",
+        "text": "--verbose",
+        "explanation": "ステップを表示。"
+      },
+      {
+        "id": "d",
+        "text": "--log-failed",
+        "explanation": "失敗ログを表示。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "--exit-status。実行失敗時に非ゼロを返す。",
+    "references": [
+      {
+        "title": "gh run view",
+        "url": "https://cli.github.com/manual/gh_run_view"
+      }
+    ],
+    "tags": [
+      "終了コード",
+      "gh_run_view"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0043",
+    "category": "troubleshooting",
+    "subcategory": "ログ欠落",
+    "difficulty": "advanced",
+    "type": "boolean",
+    "question": "gh run view --log の UNKNOWN STEP は、必ずYAMLに未定義のステップが存在することを示す。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "誤り",
+        "explanation": "プラットフォーム上で行とステップを関連付けられないことがある。"
+      },
+      {
+        "id": "b",
+        "text": "正しい",
+        "explanation": "表示だけでは定義ミスとは判断できない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "誤り。プラットフォーム上で行とステップを関連付けられないことがある。",
+    "references": [
+      {
+        "title": "gh run view",
+        "url": "https://cli.github.com/manual/gh_run_view"
+      }
+    ],
+    "tags": [
+      "ログ欠落",
+      "gh_run_view"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0044",
+    "category": "troubleshooting",
+    "subcategory": "大規模ログ",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "大規模な実行でCLIのZIP取得後、26ジョブ分のログ対応付けに失敗した。gh run view の動作を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "未対応分を常に黙って省略",
+        "explanation": "上限超過時は失敗する。"
+      },
+      {
+        "id": "b",
+        "text": "成果物として自動再作成",
+        "explanation": "既存ログを利用する仕組み。"
+      },
+      {
+        "id": "c",
+        "text": "今回は補完の上限を超える",
+        "explanation": "欠落が25件を超えるとエラーになる。"
+      },
+      {
+        "id": "d",
+        "text": "通常は個別APIで補完する",
+        "explanation": "ZIPで紐付かなければ個別取得を試みる。"
+      }
+    ],
+    "correctAnswers": [
+      "c",
+      "d"
+    ],
+    "explanation": "通常は個別APIで補完する。ZIPで紐付かなければ個別取得を試みる。今回は補完の上限を超える。欠落が25件を超えるとエラーになる。",
+    "references": [
+      {
+        "title": "gh run view",
+        "url": "https://cli.github.com/manual/gh_run_view"
+      }
+    ],
+    "tags": [
+      "大規模ログ",
+      "gh_run_view"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0045",
+    "category": "troubleshooting",
+    "subcategory": "実行監視",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "実行中の run 70 が完了するまで端末で推移を追うコマンドは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "gh workflow view 70",
+        "explanation": "定義の閲覧。"
+      },
+      {
+        "id": "b",
+        "text": "gh run watch 70",
+        "explanation": "完了までポーリングする。"
+      },
+      {
+        "id": "c",
+        "text": "gh run list",
+        "explanation": "実行一覧の取得。"
+      },
+      {
+        "id": "d",
+        "text": "gh run view 70",
+        "explanation": "その時点の状態を表示。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "gh run watch 70。完了までポーリングする。",
+    "references": [
+      {
+        "title": "gh run watch",
+        "url": "https://cli.github.com/manual/gh_run_watch"
+      }
+    ],
+    "tags": [
+      "実行監視",
+      "gh_run_watch"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0046",
+    "category": "troubleshooting",
+    "subcategory": "表示制御",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "監視の問い合わせ頻度を下げ、重要なステップに表示を絞りたい。gh run watch に指定するものを2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "--exit-status",
+        "explanation": "終了値の制御。"
+      },
+      {
+        "id": "b",
+        "text": "--interval 20",
+        "explanation": "既定3秒より間隔を広げる。"
+      },
+      {
+        "id": "c",
+        "text": "--repo",
+        "explanation": "対象リポジトリを変更。"
+      },
+      {
+        "id": "d",
+        "text": "--compact",
+        "explanation": "関連ステップや失敗に表示を絞る。"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "d"
+    ],
+    "explanation": "--interval 20。既定3秒より間隔を広げる。--compact。関連ステップや失敗に表示を絞る。",
+    "references": [
+      {
+        "title": "gh run watch",
+        "url": "https://cli.github.com/manual/gh_run_watch"
+      }
+    ],
+    "tags": [
+      "表示制御",
+      "gh_run_watch"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0047",
+    "category": "troubleshooting",
+    "subcategory": "CLI認証",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "Actionsの読み取りを付けたfine-grained PATで gh run watch を使えない。CLIマニュアルが挙げる原因は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "actions:writeが必須",
+        "explanation": "状態監視と再実行権限を混同。"
+      },
+      {
+        "id": "b",
+        "text": "packages:readが必須",
+        "explanation": "パッケージ取得ではない。"
+      },
+      {
+        "id": "c",
+        "text": "ポーリング間隔の不足",
+        "explanation": "認証要件とは別。"
+      },
+      {
+        "id": "d",
+        "text": "必要なchecks:readに関する制約でこの認証に未対応",
+        "explanation": "監視コマンド固有の認証制約がある。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "必要なchecks:readに関する制約でこの認証に未対応。監視コマンド固有の認証制約がある。",
+    "references": [
+      {
+        "title": "gh run watch",
+        "url": "https://cli.github.com/manual/gh_run_watch"
+      }
+    ],
+    "tags": [
+      "CLI認証",
+      "gh_run_watch"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0048",
+    "category": "troubleshooting",
+    "subcategory": "再実行",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "設定変数を変更せず、次の再実行だけ診断用ログを増やしたい。gh run rerun の指定は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "--failed",
+        "explanation": "対象ジョブを限定。"
+      },
+      {
+        "id": "b",
+        "text": "--debug",
+        "explanation": "再実行でデバッグログを有効化する。"
+      },
+      {
+        "id": "c",
+        "text": "--job",
+        "explanation": "個別の開始点を指定。"
+      },
+      {
+        "id": "d",
+        "text": "--repo",
+        "explanation": "別リポジトリを指定。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "--debug。再実行でデバッグログを有効化する。",
+    "references": [
+      {
+        "title": "gh run rerun",
+        "url": "https://cli.github.com/manual/gh_run_rerun"
+      }
+    ],
+    "tags": [
+      "再実行",
+      "gh_run_rerun"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0049",
+    "category": "troubleshooting",
+    "subcategory": "展開先",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "gh run download 8 で名前の異なる成果物を3つまとめて取得する。既定の展開先は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ジョブ名ごと",
+        "explanation": "分割単位は成果物名。"
+      },
+      {
+        "id": "b",
+        "text": "全ファイルを直下に混在",
+        "explanation": "単一指定時の動作と混同。"
+      },
+      {
+        "id": "c",
+        "text": "成果物名ごとのディレクトリ",
+        "explanation": "複数の内容を分けて展開する。"
+      },
+      {
+        "id": "d",
+        "text": "run IDごとにZIPのまま",
+        "explanation": "CLIは展開まで実施。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "成果物名ごとのディレクトリ。複数の内容を分けて展開する。",
+    "references": [
+      {
+        "title": "gh run download",
+        "url": "https://cli.github.com/manual/gh_run_download"
+      }
+    ],
+    "tags": [
+      "展開先",
+      "gh_run_download"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0050",
+    "category": "troubleshooting",
+    "subcategory": "成果物選択",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "同じ名前の成果物が毎晩更新される。昨日のrun 810だけから report-* をローカルの tmp に復元する gh run download の引数は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "810 -p 'tmp' -D report",
+        "explanation": "保存先と検索条件が逆。"
+      },
+      {
+        "id": "b",
+        "text": "810 -p 'report-*' -D tmp",
+        "explanation": "実行IDとglobと保存先を指定。"
+      },
+      {
+        "id": "c",
+        "text": "-p 'report-*' -D tmp",
+        "explanation": "昨日の実行に固定されない。"
+      },
+      {
+        "id": "d",
+        "text": "810 -n 'report-*' -D tmp",
+        "explanation": "名前指定はglob検索ではない。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "810 -p 'report-*' -D tmp。実行IDとglobと保存先を指定。",
+    "references": [
+      {
+        "title": "gh run download",
+        "url": "https://cli.github.com/manual/gh_run_download"
+      }
+    ],
+    "tags": [
+      "成果物選択",
+      "gh_run_download"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0051",
+    "category": "troubleshooting",
+    "subcategory": "停止",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "通常の gh run cancel で止まらない実行だけを強制終了するCLIオプションは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "--disable",
+        "explanation": "定義の無効化とは異なる。"
+      },
+      {
+        "id": "b",
+        "text": "--exit-status",
+        "explanation": "終了コードの制御。"
+      },
+      {
+        "id": "c",
+        "text": "--failed",
+        "explanation": "再実行対象の限定。"
+      },
+      {
+        "id": "d",
+        "text": "--force",
+        "explanation": "通常のキャンセルが効かない場合の強制操作。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "--force。通常のキャンセルが効かない場合の強制操作。",
+    "references": [
+      {
+        "title": "gh run cancel",
+        "url": "https://cli.github.com/manual/gh_run_cancel"
+      }
+    ],
+    "tags": [
+      "停止",
+      "gh_run_cancel"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0052",
+    "category": "troubleshooting",
+    "subcategory": "履歴削除",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "テスト用 run 420 の記録をCLIで削除し、同じ定義の次回起動は残したい。適切な操作は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "gh run rerun 420",
+        "explanation": "再試行が増える。"
+      },
+      {
+        "id": "b",
+        "text": "gh workflow disable 420",
+        "explanation": "定義の将来の起動を抑止。"
+      },
+      {
+        "id": "c",
+        "text": "gh run cancel 420",
+        "explanation": "進行中の処理を中止。"
+      },
+      {
+        "id": "d",
+        "text": "gh run delete 420",
+        "explanation": "指定した実行記録を削除する。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "gh run delete 420。指定した実行記録を削除する。",
+    "references": [
+      {
+        "title": "gh run delete",
+        "url": "https://cli.github.com/manual/gh_run_delete"
+      }
+    ],
+    "tags": [
+      "履歴削除",
+      "gh_run_delete"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0053",
+    "category": "troubleshooting",
+    "subcategory": "定義一覧",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "監査で定義が70件あり、一時停止中も含む。gh workflow list で既定の取得漏れを防ぐ指定は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "--all",
+        "explanation": "件数上限が残る。"
+      },
+      {
+        "id": "b",
+        "text": "--json state",
+        "explanation": "表示フィールドを変えるだけ。"
+      },
+      {
+        "id": "c",
+        "text": "--limit 100",
+        "explanation": "無効な定義が除外される。"
+      },
+      {
+        "id": "d",
+        "text": "--all --limit 100",
+        "explanation": "無効分を含め最大50件の既定上限も広げる。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "--all --limit 100。無効分を含め最大50件の既定上限も広げる。",
+    "references": [
+      {
+        "title": "gh workflow list",
+        "url": "https://cli.github.com/manual/gh_workflow_list"
+      }
+    ],
+    "tags": [
+      "定義一覧",
+      "gh_workflow_list"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0054",
+    "category": "troubleshooting",
+    "subcategory": "定義比較",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "実行せずにタグ v2 にある ci.yml の内容を端末で確認する。gh workflow view ci.yml の追加指定を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "--yaml",
+        "explanation": "定義ソースを表示。"
+      },
+      {
+        "id": "b",
+        "text": "--repo v2",
+        "explanation": "リポジトリ指定で版ではない。"
+      },
+      {
+        "id": "c",
+        "text": "--web",
+        "explanation": "ブラウザへ移動。"
+      },
+      {
+        "id": "d",
+        "text": "--ref v2",
+        "explanation": "読む版をタグで指定。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "d"
+    ],
+    "explanation": "--ref v2。読む版をタグで指定。--yaml。定義ソースを表示。",
+    "references": [
+      {
+        "title": "gh workflow view",
+        "url": "https://cli.github.com/manual/gh_workflow_view"
+      }
+    ],
+    "tags": [
+      "定義比較",
+      "gh_workflow_view"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0055",
+    "category": "troubleshooting",
+    "subcategory": "手動実行",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "push のみで動く検証を gh workflow run でも起動できるようにする。追加するイベントは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "workflow_dispatch",
+        "explanation": "CLIの手動起動が送るイベント。"
+      },
+      {
+        "id": "b",
+        "text": "repository_dispatch",
+        "explanation": "外部の独自イベント用。"
+      },
+      {
+        "id": "c",
+        "text": "workflow_call",
+        "explanation": "別のワークフローから呼ぶ。"
+      },
+      {
+        "id": "d",
+        "text": "workflow_run",
+        "explanation": "別の実行を契機とする。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "workflow_dispatch。CLIの手動起動が送るイベント。",
+    "references": [
+      {
+        "title": "gh workflow run",
+        "url": "https://cli.github.com/manual/gh_workflow_run"
+      }
+    ],
+    "tags": [
+      "手動実行",
+      "gh_workflow_run"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0056",
+    "category": "troubleshooting",
+    "subcategory": "入力",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "gh workflow run ci.yml に標準入力から複数の入力値をJSONオブジェクトで渡すには？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "--json",
+        "explanation": "標準入力をJSONとして解釈。"
+      },
+      {
+        "id": "b",
+        "text": "--field",
+        "explanation": "キーと値を引数で渡す。"
+      },
+      {
+        "id": "c",
+        "text": "--ref",
+        "explanation": "定義の版を選ぶ。"
+      },
+      {
+        "id": "d",
+        "text": "--raw-field",
+        "explanation": "文字列の引数を指定。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "--json。標準入力をJSONとして解釈。",
+    "references": [
+      {
+        "title": "gh workflow run",
+        "url": "https://cli.github.com/manual/gh_workflow_run"
+      }
+    ],
+    "tags": [
+      "入力",
+      "gh_workflow_run"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0057",
+    "category": "troubleshooting",
+    "subcategory": "ファイル入力",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "ローカルの note.txt の内容を手動実行の message 入力にしたい。gh workflow run の引数は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "--json note.txt",
+        "explanation": "JSONは標準入力から読む。"
+      },
+      {
+        "id": "b",
+        "text": "-F message=@note.txt",
+        "explanation": "fieldは@のファイル参照を解釈。"
+      },
+      {
+        "id": "c",
+        "text": "-r note.txt",
+        "explanation": "ブランチかタグの指定。"
+      },
+      {
+        "id": "d",
+        "text": "-f message=@note.txt",
+        "explanation": "raw-fieldは文字通りの値。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "-F message=@note.txt。fieldは@のファイル参照を解釈。",
+    "references": [
+      {
+        "title": "gh workflow run",
+        "url": "https://cli.github.com/manual/gh_workflow_run"
+      }
+    ],
+    "tags": [
+      "ファイル入力",
+      "gh_workflow_run"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0058",
+    "category": "troubleshooting",
+    "subcategory": "再有効化",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "一時停止していた nightly.yml の定期実行を再開可能にするCLIは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "gh workflow run nightly.yml",
+        "explanation": "手動イベントを送る。"
+      },
+      {
+        "id": "b",
+        "text": "gh run rerun nightly.yml",
+        "explanation": "過去の実行ID等が必要。"
+      },
+      {
+        "id": "c",
+        "text": "gh workflow view nightly.yml",
+        "explanation": "閲覧だけを行う。"
+      },
+      {
+        "id": "d",
+        "text": "gh workflow enable nightly.yml",
+        "explanation": "無効な定義を有効化する。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "gh workflow enable nightly.yml。無効な定義を有効化する。",
+    "references": [
+      {
+        "title": "gh workflow enable",
+        "url": "https://cli.github.com/manual/gh_workflow_enable"
+      }
+    ],
+    "tags": [
+      "再有効化",
+      "gh_workflow_enable"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0059",
+    "category": "troubleshooting",
+    "subcategory": "APIメソッド",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "gh api で実行一覧に -f branch=main を追加したら POST になった。クエリ付きGETに戻すには？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "-X GET",
+        "explanation": "フィールド指定時に変わる既定メソッドを上書きする。"
+      },
+      {
+        "id": "b",
+        "text": "--paginate",
+        "explanation": "複数ページ取得の指定。"
+      },
+      {
+        "id": "c",
+        "text": "--silent",
+        "explanation": "本文の表示を抑制。"
+      },
+      {
+        "id": "d",
+        "text": "--include",
+        "explanation": "応答ヘッダーを含める。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "-X GET。フィールド指定時に変わる既定メソッドを上書きする。",
+    "references": [
+      {
+        "title": "gh api",
+        "url": "https://cli.github.com/manual/gh_api"
+      }
+    ],
+    "tags": [
+      "APIメソッド",
+      "gh_api"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0060",
+    "category": "troubleshooting",
+    "subcategory": "ページ処理",
+    "difficulty": "advanced",
+    "type": "multiple",
+    "question": "gh api でActionsの履歴を最後のページまでたどり、各ページの応答を外側の配列にまとめる指定を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "--paginate",
+        "explanation": "次のページを順にリクエスト。"
+      },
+      {
+        "id": "b",
+        "text": "--include",
+        "explanation": "HTTPヘッダーも表示。"
+      },
+      {
+        "id": "c",
+        "text": "--cache 1h",
+        "explanation": "応答を一時保存。"
+      },
+      {
+        "id": "d",
+        "text": "--slurp",
+        "explanation": "ページ単位の結果を配列にまとめる。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "d"
+    ],
+    "explanation": "--paginate。次のページを順にリクエスト。--slurp。ページ単位の結果を配列にまとめる。",
+    "references": [
+      {
+        "title": "gh api",
+        "url": "https://cli.github.com/manual/gh_api"
+      }
+    ],
+    "tags": [
+      "ページ処理",
+      "gh_api"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0061",
+    "category": "troubleshooting",
+    "subcategory": "API本文",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "手動起動APIに、生成済みのJSON本文を文字列化せずファイルから送り、応答ヘッダーも記録する。gh api -X POST の指定を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "--include",
+        "explanation": "応答ステータスとヘッダーも表示する。"
+      },
+      {
+        "id": "b",
+        "text": "--silent",
+        "explanation": "応答本文の表示を抑える。"
+      },
+      {
+        "id": "c",
+        "text": "-f data=@payload.json",
+        "explanation": "文字列フィールドになる。"
+      },
+      {
+        "id": "d",
+        "text": "--input payload.json",
+        "explanation": "リクエスト本文としてファイルを読む。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "d"
+    ],
+    "explanation": "--input payload.json。リクエスト本文としてファイルを読む。--include。応答ステータスとヘッダーも表示する。",
+    "references": [
+      {
+        "title": "gh api",
+        "url": "https://cli.github.com/manual/gh_api"
+      }
+    ],
+    "tags": [
+      "API本文",
+      "gh_api"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0062",
+    "category": "troubleshooting",
+    "subcategory": "JSON型",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "再実行APIに真偽値の enable_debug_logging を送りたい。gh api が自動変換する引数は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "--jq true",
+        "explanation": "出力を加工する。"
+      },
+      {
+        "id": "b",
+        "text": "-f enable_debug_logging=true",
+        "explanation": "文字列として送信。"
+      },
+      {
+        "id": "c",
+        "text": "--template true",
+        "explanation": "表示書式の指定。"
+      },
+      {
+        "id": "d",
+        "text": "-F enable_debug_logging=true",
+        "explanation": "型変換で真偽値になる。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "-F enable_debug_logging=true。型変換で真偽値になる。",
+    "references": [
+      {
+        "title": "gh api",
+        "url": "https://cli.github.com/manual/gh_api"
+      }
+    ],
+    "tags": [
+      "JSON型",
+      "gh_api"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0063",
+    "category": "troubleshooting",
+    "subcategory": "再実行範囲",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "APIで test ジョブだけを起点に再実行した。build → test → publish と独立した lint がある。再実行対象を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "lint",
+        "explanation": "依存関係がない。"
+      },
+      {
+        "id": "b",
+        "text": "build",
+        "explanation": "上流の前提ジョブ。"
+      },
+      {
+        "id": "c",
+        "text": "publish",
+        "explanation": "testに依存する後続ジョブも対象。"
+      },
+      {
+        "id": "d",
+        "text": "test",
+        "explanation": "指定した起点。"
+      }
+    ],
+    "correctAnswers": [
+      "c",
+      "d"
+    ],
+    "explanation": "test。指定した起点。publish。testに依存する後続ジョブも対象。",
+    "references": [
+      {
+        "title": "workflow-runs",
+        "url": "https://docs.github.com/en/rest/actions/workflow-runs"
+      }
+    ],
+    "tags": [
+      "再実行範囲",
+      "workflow-runs"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0064",
+    "category": "troubleshooting",
+    "subcategory": "件数制限",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "branch 指定の実行一覧APIで過去2年分を取得すると、ページをたどっても1000件までしか集まらない。適切な対処は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "page=0から開始",
+        "explanation": "最初は1ページ目。"
+      },
+      {
+        "id": "b",
+        "text": "per_page=2000にする",
+        "explanation": "1ページは最大100件。"
+      },
+      {
+        "id": "c",
+        "text": "トークンを管理者に変更",
+        "explanation": "検索上限は権限では増えない。"
+      },
+      {
+        "id": "d",
+        "text": "created で期間を分割して各検索をページ処理",
+        "explanation": "フィルター検索ごとに1000件の上限がある。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "created で期間を分割して各検索をページ処理。フィルター検索ごとに1000件の上限がある。",
+    "references": [
+      {
+        "title": "workflow-runs",
+        "url": "https://docs.github.com/en/rest/actions/workflow-runs"
+      }
+    ],
+    "tags": [
+      "件数制限",
+      "workflow-runs"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0065",
+    "category": "troubleshooting",
+    "subcategory": "PR情報",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "PR実行は返るのに pull_requests が空配列になる。RESTの実行一覧でまず確認するパラメーターは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "exclude_pull_requests",
+        "explanation": "真なら関連PRを空配列で返す。"
+      },
+      {
+        "id": "b",
+        "text": "status",
+        "explanation": "状態による絞り込み。"
+      },
+      {
+        "id": "c",
+        "text": "actor",
+        "explanation": "実行者を限定。"
+      },
+      {
+        "id": "d",
+        "text": "event",
+        "explanation": "イベント種別で行を限定。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "exclude_pull_requests。真なら関連PRを空配列で返す。",
+    "references": [
+      {
+        "title": "workflow-runs",
+        "url": "https://docs.github.com/en/rest/actions/workflow-runs"
+      }
+    ],
+    "tags": [
+      "PR情報",
+      "workflow-runs"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0066",
+    "category": "troubleshooting",
+    "subcategory": "相関調査",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "外部監視からチェック一式のIDだけを受け取った。workflow runs の検索で直接照合できるキーは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "check_suite_id",
+        "explanation": "チェック一式に対応する実行で絞る。"
+      },
+      {
+        "id": "b",
+        "text": "actor",
+        "explanation": "アカウント名が必要。"
+      },
+      {
+        "id": "c",
+        "text": "head_sha",
+        "explanation": "コミットのハッシュが必要。"
+      },
+      {
+        "id": "d",
+        "text": "branch",
+        "explanation": "ブランチ名が必要。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "check_suite_id。チェック一式に対応する実行で絞る。",
+    "references": [
+      {
+        "title": "workflow-runs",
+        "url": "https://docs.github.com/en/rest/actions/workflow-runs"
+      }
+    ],
+    "tags": [
+      "相関調査",
+      "workflow-runs"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0067",
+    "category": "troubleshooting",
+    "subcategory": "状態判定",
+    "difficulty": "beginner",
+    "type": "boolean",
+    "question": "RESTでキャンセル要求に202が返った。その瞬間に全プロセスの終了が確定したと記録してよい。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "誤り",
+        "explanation": "Acceptedは要求の受理であり終了状態は別途確認する。"
+      },
+      {
+        "id": "b",
+        "text": "正しい",
+        "explanation": "終了済みを保証する応答ではない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "誤り。Acceptedは要求の受理であり終了状態は別途確認する。",
+    "references": [
+      {
+        "title": "workflow-runs",
+        "url": "https://docs.github.com/en/rest/actions/workflow-runs"
+      }
+    ],
+    "tags": [
+      "状態判定",
+      "workflow-runs"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0068",
+    "category": "troubleshooting",
+    "subcategory": "ログ削除",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "run 90 のログのみを削除したい。DELETE /repos/O/R/actions/ に続けるパスは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "artifacts/90",
+        "explanation": "成果物IDを対象とする。"
+      },
+      {
+        "id": "b",
+        "text": "workflows/90",
+        "explanation": "定義IDと実行IDを混同。"
+      },
+      {
+        "id": "c",
+        "text": "runs/90/logs",
+        "explanation": "対象の実行ログだけを削除。"
+      },
+      {
+        "id": "d",
+        "text": "runs/90",
+        "explanation": "実行自体の削除。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "runs/90/logs。対象の実行ログだけを削除。",
+    "references": [
+      {
+        "title": "workflow-runs",
+        "url": "https://docs.github.com/en/rest/actions/workflow-runs"
+      }
+    ],
+    "tags": [
+      "ログ削除",
+      "workflow-runs"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0069",
+    "category": "troubleshooting",
+    "subcategory": "証跡復元",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "再試行後に消えたように見える障害を調査する。run 81 の2回目のログ一式をAPI経由で取得する操作を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "応答をそのままZIPとみなす",
+        "explanation": "リダイレクト段階の応答。"
+      },
+      {
+        "id": "b",
+        "text": "runs/81/attempts/2/logs にGET",
+        "explanation": "対象の試行番号まで指定できる。"
+      },
+      {
+        "id": "c",
+        "text": "応答のLocationを直ちにたどる",
+        "explanation": "一時URLは1分で失効する。"
+      },
+      {
+        "id": "d",
+        "text": "runs/2/logs にGET",
+        "explanation": "2を実行IDとして扱ってしまう。"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "c"
+    ],
+    "explanation": "runs/81/attempts/2/logs にGET。対象の試行番号まで指定できる。応答のLocationを直ちにたどる。一時URLは1分で失効する。",
+    "references": [
+      {
+        "title": "workflow-runs",
+        "url": "https://docs.github.com/en/rest/actions/workflow-runs"
+      }
+    ],
+    "tags": [
+      "証跡復元",
+      "workflow-runs"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0070",
+    "category": "troubleshooting",
+    "subcategory": "ジョブ診断",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "単一ジョブのログをRESTで取得し、転送先までたどった。ZIP展開に失敗した原因は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "必ずBase64で符号化",
+        "explanation": "転送先はテキストファイル。"
+      },
+      {
+        "id": "b",
+        "text": "JSONのsteps内に格納",
+        "explanation": "ジョブ情報とログは別。"
+      },
+      {
+        "id": "c",
+        "text": "ジョブ単位ではプレーンテキスト",
+        "explanation": "実行全体のログアーカイブと形式が異なる。"
+      },
+      {
+        "id": "d",
+        "text": "常にtar形式",
+        "explanation": "ジョブログに圧縮展開は不要。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "ジョブ単位ではプレーンテキスト。実行全体のログアーカイブと形式が異なる。",
+    "references": [
+      {
+        "title": "workflow-jobs",
+        "url": "https://docs.github.com/en/rest/actions/workflow-jobs"
+      }
+    ],
+    "tags": [
+      "ジョブ診断",
+      "workflow-jobs"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0071",
+    "category": "troubleshooting",
+    "subcategory": "ステップログ",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "GitHub.comのREST API 2026-03-10で steps/{step_number}/logs を利用する。番号はどこから取得する？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "配列のゼロ始まり位置",
+        "explanation": "API上の番号とは別。"
+      },
+      {
+        "id": "b",
+        "text": "YAMLのid",
+        "explanation": "文字列による参照名。"
+      },
+      {
+        "id": "c",
+        "text": "ジョブ情報のsteps配列内のnumber",
+        "explanation": "各ステップに割り当てられた番号を使う。"
+      },
+      {
+        "id": "d",
+        "text": "run_attempt",
+        "explanation": "実行の試行回数。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "ジョブ情報のsteps配列内のnumber。各ステップに割り当てられた番号を使う。",
+    "references": [
+      {
+        "title": "workflow-jobs",
+        "url": "https://docs.github.com/en/rest/actions/workflow-jobs"
+      }
+    ],
+    "tags": [
+      "ステップログ",
+      "workflow-jobs"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0072",
+    "category": "troubleshooting",
+    "subcategory": "ジョブ一覧",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "run 36の初回にだけ存在したジョブを一覧にしたい。actions/ 以下のGETパスは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "runs/36/attempts/1/logs",
+        "explanation": "ログの取得先。"
+      },
+      {
+        "id": "b",
+        "text": "runs/36/jobs?page=1",
+        "explanation": "ページ番号は試行番号ではない。"
+      },
+      {
+        "id": "c",
+        "text": "jobs/36",
+        "explanation": "ジョブIDによる単体取得。"
+      },
+      {
+        "id": "d",
+        "text": "runs/36/attempts/1/jobs",
+        "explanation": "初回試行を明示できる。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "runs/36/attempts/1/jobs。初回試行を明示できる。",
+    "references": [
+      {
+        "title": "workflow-jobs",
+        "url": "https://docs.github.com/en/rest/actions/workflow-jobs"
+      }
+    ],
+    "tags": [
+      "ジョブ一覧",
+      "workflow-jobs"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0073",
+    "category": "troubleshooting",
+    "subcategory": "ページ欠落",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "ある試行のジョブ一覧に総数205とある。per_pageを最大にし、内容が変わらない場合、全ジョブ取得に必要な最少のGET回数は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "3回",
+        "explanation": "上限100件なので100、100、5に分かれる。"
+      },
+      {
+        "id": "b",
+        "text": "2回",
+        "explanation": "最大200件にとどまる。"
+      },
+      {
+        "id": "c",
+        "text": "1回",
+        "explanation": "全件を一括指定できない。"
+      },
+      {
+        "id": "d",
+        "text": "7回",
+        "explanation": "既定30件のままなら必要。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "3回。上限100件なので100、100、5に分かれる。",
+    "references": [
+      {
+        "title": "workflow-jobs",
+        "url": "https://docs.github.com/en/rest/actions/workflow-jobs"
+      }
+    ],
+    "tags": [
+      "ページ欠落",
+      "workflow-jobs"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0074",
+    "category": "troubleshooting",
+    "subcategory": "定義状態",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "APIで一時無効化したワークフローを調査する。実行履歴を列挙せず定義一覧を取得するパスは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "GET /repos/O/R/actions/workflows",
+        "explanation": "現在の定義と状態を取得する。"
+      },
+      {
+        "id": "b",
+        "text": "GET /repos/O/R/actions/caches",
+        "explanation": "キャッシュの一覧。"
+      },
+      {
+        "id": "c",
+        "text": "GET /repos/O/R/actions/artifacts",
+        "explanation": "保存ファイルの一覧。"
+      },
+      {
+        "id": "d",
+        "text": "GET /repos/O/R/actions/runs",
+        "explanation": "過去の実行が単位。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "GET /repos/O/R/actions/workflows。現在の定義と状態を取得する。",
+    "references": [
+      {
+        "title": "workflows",
+        "url": "https://docs.github.com/en/rest/actions/workflows"
+      }
+    ],
+    "tags": [
+      "定義状態",
+      "workflows"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0075",
+    "category": "troubleshooting",
+    "subcategory": "無効化",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "管理ツールが PUT .../workflows/123/disable の成功応答をJSONとして読もうとして例外になった。原因は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "正常時は204で本文がない",
+        "explanation": "成功判定にステータスを使う。"
+      },
+      {
+        "id": "b",
+        "text": "302の転送先が必須",
+        "explanation": "ダウンロード用の挙動。"
+      },
+      {
+        "id": "c",
+        "text": "必ず401を返す",
+        "explanation": "権限があれば成功する。"
+      },
+      {
+        "id": "d",
+        "text": "ZIPで返る",
+        "explanation": "ログ取得との混同。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "正常時は204で本文がない。成功判定にステータスを使う。",
+    "references": [
+      {
+        "title": "workflows",
+        "url": "https://docs.github.com/en/rest/actions/workflows"
+      }
+    ],
+    "tags": [
+      "無効化",
+      "workflows"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0076",
+    "category": "troubleshooting",
+    "subcategory": "dispatch",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "RESTで手動起動時に inputs は送ったが必須の実行対象が欠けていた。本文に必要な値は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "event_type",
+        "explanation": "repository_dispatch 側の指定。"
+      },
+      {
+        "id": "b",
+        "text": "run_id",
+        "explanation": "実行生成後の識別子。"
+      },
+      {
+        "id": "c",
+        "text": "workflow_id",
+        "explanation": "パス部分に指定する。"
+      },
+      {
+        "id": "d",
+        "text": "ref",
+        "explanation": "実行に使うブランチ名かタグ名を指定。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "ref。実行に使うブランチ名かタグ名を指定。",
+    "references": [
+      {
+        "title": "workflows",
+        "url": "https://docs.github.com/en/rest/actions/workflows"
+      }
+    ],
+    "tags": [
+      "dispatch",
+      "workflows"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0077",
+    "category": "troubleshooting",
+    "subcategory": "入力上限",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "GitHub.comの現行RESTでworkflow dispatchに26個の独立したinputsプロパティを渡す設計をレビューする。どの制約に触れる？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "最大25個",
+        "explanation": "inputsのプロパティ数を超えている。"
+      },
+      {
+        "id": "b",
+        "text": "最大100個",
+        "explanation": "ページサイズの上限と混同。"
+      },
+      {
+        "id": "c",
+        "text": "最大20個",
+        "explanation": "CLIの実行一覧の既定件数と混同。"
+      },
+      {
+        "id": "d",
+        "text": "最大10個",
+        "explanation": "現行ドキュメントの値と異なる。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "最大25個。inputsのプロパティ数を超えている。",
+    "references": [
+      {
+        "title": "workflows",
+        "url": "https://docs.github.com/en/rest/actions/workflows"
+      }
+    ],
+    "tags": [
+      "入力上限",
+      "workflows"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0078",
+    "category": "troubleshooting",
+    "subcategory": "既定値",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "手動起動のREST本文でrefだけを指定した。必須の未設定項目はなく、定義には region の既定値がある。region はどうなる？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "定義側の既定値を使用",
+        "explanation": "inputsを省略すると設定済みの既定値を利用する。"
+      },
+      {
+        "id": "b",
+        "text": "前回の入力値を継承",
+        "explanation": "前回実行の状態は引き継がない。"
+      },
+      {
+        "id": "c",
+        "text": "refと同じ文字列",
+        "explanation": "対象版と入力値は別。"
+      },
+      {
+        "id": "d",
+        "text": "常に空文字",
+        "explanation": "設定済みの値を無視しない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "定義側の既定値を使用。inputsを省略すると設定済みの既定値を利用する。",
+    "references": [
+      {
+        "title": "workflows",
+        "url": "https://docs.github.com/en/rest/actions/workflows"
+      }
+    ],
+    "tags": [
+      "既定値",
+      "workflows"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0079",
+    "category": "troubleshooting",
+    "subcategory": "アーカイブ",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "RESTで成果物を取得する際、archive_format に tar を指定して失敗した。サポートされる形式は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "zip",
+        "explanation": "このエンドポイントの指定形式。"
+      },
+      {
+        "id": "b",
+        "text": "json",
+        "explanation": "メタデータの応答と混同。"
+      },
+      {
+        "id": "c",
+        "text": "tar.gz",
+        "explanation": "内部圧縮形式とは別。"
+      },
+      {
+        "id": "d",
+        "text": "gzip",
+        "explanation": "単体圧縮は指定不可。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "zip。このエンドポイントの指定形式。",
+    "references": [
+      {
+        "title": "artifacts",
+        "url": "https://docs.github.com/en/rest/actions/artifacts"
+      }
+    ],
+    "tags": [
+      "アーカイブ",
+      "artifacts"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0080",
+    "category": "troubleshooting",
+    "subcategory": "成果物削除",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "run 30 から成果物が複数生成された。古い report だけをRESTで削除するとき、パスの末尾に使う識別子は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "reportのartifact_id",
+        "explanation": "成果物単位に一意なIDを使う。"
+      },
+      {
+        "id": "b",
+        "text": "job_id",
+        "explanation": "ジョブごとに一意でも成果物は複数作れる。"
+      },
+      {
+        "id": "c",
+        "text": "workflow_id",
+        "explanation": "複数実行で共通。"
+      },
+      {
+        "id": "d",
+        "text": "run_id",
+        "explanation": "同一実行に複数の成果物がある。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "reportのartifact_id。成果物単位に一意なIDを使う。",
+    "references": [
+      {
+        "title": "artifacts",
+        "url": "https://docs.github.com/en/rest/actions/artifacts"
+      }
+    ],
+    "tags": [
+      "成果物削除",
+      "artifacts"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0081",
+    "category": "troubleshooting",
+    "subcategory": "キャッシュ検索",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "PR 41 のマージ用refに保存されたキャッシュだけを一覧APIで調べる。refの値は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "refs/pull/41/head",
+        "explanation": "マージ前の先端参照。"
+      },
+      {
+        "id": "b",
+        "text": "refs/heads/41",
+        "explanation": "名前が41のブランチ。"
+      },
+      {
+        "id": "c",
+        "text": "refs/heads/main",
+        "explanation": "既定ブランチ側の参照。"
+      },
+      {
+        "id": "d",
+        "text": "refs/pull/41/merge",
+        "explanation": "PRのマージ参照を完全名で指定する。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "refs/pull/41/merge。PRのマージ参照を完全名で指定する。",
+    "references": [
+      {
+        "title": "cache",
+        "url": "https://docs.github.com/en/rest/actions/cache"
+      }
+    ],
+    "tags": [
+      "キャッシュ検索",
+      "cache"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0082",
+    "category": "troubleshooting",
+    "subcategory": "容量調査",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "キャッシュ一覧で容量を最も消費するエントリから調べる。クエリの組み合わせは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "sort=size_in_bytes&direction=asc",
+        "explanation": "小さい順になる。"
+      },
+      {
+        "id": "b",
+        "text": "sort=size_in_bytes&direction=desc",
+        "explanation": "容量の降順となる。"
+      },
+      {
+        "id": "c",
+        "text": "sort=last_accessed_at&direction=asc",
+        "explanation": "最終利用が古い順になる。"
+      },
+      {
+        "id": "d",
+        "text": "sort=created_at&direction=desc",
+        "explanation": "新しい順になる。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "sort=size_in_bytes&direction=desc。容量の降順となる。",
+    "references": [
+      {
+        "title": "cache",
+        "url": "https://docs.github.com/en/rest/actions/cache"
+      }
+    ],
+    "tags": [
+      "容量調査",
+      "cache"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0083",
+    "category": "troubleshooting",
+    "subcategory": "キー解釈",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "一覧APIに key=linux を渡すと linux-x64 も返った。完全一致だけを監査するには？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "sortを指定",
+        "explanation": "順序しか変わらない。"
+      },
+      {
+        "id": "b",
+        "text": "refだけ追加",
+        "explanation": "同一refの別キーが残る。"
+      },
+      {
+        "id": "c",
+        "text": "取得後にkeyを等値比較",
+        "explanation": "一覧のキー条件は接頭辞でも一致する。"
+      },
+      {
+        "id": "d",
+        "text": "per_pageを1にする",
+        "explanation": "先頭が完全一致とは限らない。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "取得後にkeyを等値比較。一覧のキー条件は接頭辞でも一致する。",
+    "references": [
+      {
+        "title": "cache",
+        "url": "https://docs.github.com/en/rest/actions/cache"
+      }
+    ],
+    "tags": [
+      "キー解釈",
+      "cache"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0084",
+    "category": "troubleshooting",
+    "subcategory": "棚卸し",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "mainの古い未使用キャッシュを先に調査したい。作成日の新旧は問わない。RESTで必要な指定を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "key=main",
+        "explanation": "キー名はブランチとは独立。"
+      },
+      {
+        "id": "b",
+        "text": "sort=created_at&direction=asc",
+        "explanation": "最近利用した古いキャッシュも先頭になる。"
+      },
+      {
+        "id": "c",
+        "text": "sort=last_accessed_at&direction=asc",
+        "explanation": "最終利用が古い順にする。"
+      },
+      {
+        "id": "d",
+        "text": "ref=refs/heads/main",
+        "explanation": "完全なブランチ参照で限定。"
+      }
+    ],
+    "correctAnswers": [
+      "c",
+      "d"
+    ],
+    "explanation": "ref=refs/heads/main。完全なブランチ参照で限定。sort=last_accessed_at&direction=asc。最終利用が古い順にする。",
+    "references": [
+      {
+        "title": "cache",
+        "url": "https://docs.github.com/en/rest/actions/cache"
+      }
+    ],
+    "tags": [
+      "棚卸し",
+      "cache"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  }
+]

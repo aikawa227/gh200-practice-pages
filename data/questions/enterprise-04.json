@@ -1,0 +1,2466 @@
+[
+  {
+    "id": "GH200-EN-0151",
+    "category": "enterprise",
+    "subcategory": "プラン制限",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "GitHub Free 組織の公開リポジトリで使えた組織 Secret が、非公開化すると使えない。最も直接的な理由は何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "非公開化で組織 Secret が全削除された",
+        "explanation": "アクセス不能と削除は異なる。"
+      },
+      {
+        "id": "b",
+        "text": "非公開では全 Secret が禁止",
+        "explanation": "リポジトリ用の仕組みはある。"
+      },
+      {
+        "id": "c",
+        "text": "Free の非公開では組織 Secret にアクセスできない",
+        "explanation": "組織変数にも同じプラン制限がある。"
+      },
+      {
+        "id": "d",
+        "text": "非公開化で Secret 名の規則が変わる",
+        "explanation": "公開状態で命名規則は変わらない。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "組織変数にも同じプラン制限がある。",
+    "references": [
+      {
+        "title": "Using secrets in GitHub Actions",
+        "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets"
+      }
+    ],
+    "tags": [
+      "プラン制限",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0152",
+    "category": "enterprise",
+    "subcategory": "管理権限",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "組織所有の公開リポジトリで標準の Write 権限を持つ開発者が作成できる対象を2つ選べ。管理権限はない。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Environment Secret",
+        "explanation": "環境設定には Admin が必要だ。"
+      },
+      {
+        "id": "b",
+        "text": "リポジトリ Secret",
+        "explanation": "組織のリポジトリでは Write が必要な範囲を満たす。"
+      },
+      {
+        "id": "c",
+        "text": "組織全体の変数",
+        "explanation": "リポジトリの Write だけでは管理できない。"
+      },
+      {
+        "id": "d",
+        "text": "リポジトリ変数",
+        "explanation": "同じ Write 権限で作成できる。"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "d"
+    ],
+    "explanation": "組織のリポジトリでは Write が必要な範囲を満たす。同じ Write 権限で作成できる。",
+    "references": [
+      {
+        "title": "Using secrets in GitHub Actions",
+        "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets"
+      }
+    ],
+    "tags": [
+      "管理権限",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0153",
+    "category": "enterprise",
+    "subcategory": "権限委譲",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "個人所有の公開リポジトリでコラボレーターがリポジトリ Secret を作成できる。同じ人が本番 Environment の Secret も作成できるか。所有者ではない。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "できない",
+        "explanation": "個人所有リポジトリでは環境設定に所有者権限が必要だ。"
+      },
+      {
+        "id": "b",
+        "text": "できる",
+        "explanation": "リポジトリ単位の権限をそのまま適用できない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "個人所有リポジトリでは環境設定に所有者権限が必要だ。",
+    "references": [
+      {
+        "title": "Using secrets in GitHub Actions",
+        "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets"
+      }
+    ],
+    "tags": [
+      "権限委譲",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0154",
+    "category": "enterprise",
+    "subcategory": "命名規則",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "Actions Secret の名前として使える候補を選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "GITHUB_DEPLOY_KEY",
+        "explanation": "予約された接頭辞だ。"
+      },
+      {
+        "id": "b",
+        "text": "DEPLOY_KEY_2",
+        "explanation": "英字で始まり英数字と下線のみを使う。"
+      },
+      {
+        "id": "c",
+        "text": "2_DEPLOY_KEY",
+        "explanation": "先頭が数字だ。"
+      },
+      {
+        "id": "d",
+        "text": "DEPLOY-KEY",
+        "explanation": "ハイフンは使えない。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "英字で始まり英数字と下線のみを使う。",
+    "references": [
+      {
+        "title": "Secrets reference",
+        "url": "https://docs.github.com/en/actions/reference/security/secrets"
+      }
+    ],
+    "tags": [
+      "命名規則",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0155",
+    "category": "enterprise",
+    "subcategory": "Secret 件数",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "組織に900件、リポジトリに95件、環境 prod に98件の Secret がある。10件を同じ場所にまとめて追加できるのはどこか。重複名はない。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "組織だけ",
+        "explanation": "組織の上限は1000件で、残りの2階層は各100件までだ。"
+      },
+      {
+        "id": "b",
+        "text": "リポジトリだけ",
+        "explanation": "合計105件となる。"
+      },
+      {
+        "id": "c",
+        "text": "環境だけ",
+        "explanation": "合計108件となる。"
+      },
+      {
+        "id": "d",
+        "text": "どこにも追加できない",
+        "explanation": "他階層と合算する上限ではない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "組織の上限は1000件で、残りの2階層は各100件までだ。",
+    "references": [
+      {
+        "title": "Secrets reference",
+        "url": "https://docs.github.com/en/actions/reference/security/secrets"
+      }
+    ],
+    "tags": [
+      "Secret 件数",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0156",
+    "category": "enterprise",
+    "subcategory": "構成変数",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "200件の小さな非機密設定を一つのリポジトリにまとめたい。合計サイズは制限内だ。どの方法が件数と対象範囲を満たすか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "単一環境の変数",
+        "explanation": "環境ごとに100件までだ。"
+      },
+      {
+        "id": "b",
+        "text": "全組織へ公開した変数",
+        "explanation": "利用範囲を一つに絞れていない。"
+      },
+      {
+        "id": "c",
+        "text": "200件のリポジトリ Secret",
+        "explanation": "Secret はリポジトリごとに100件までだ。"
+      },
+      {
+        "id": "d",
+        "text": "リポジトリ変数",
+        "explanation": "最大500件を登録できる。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "最大500件を登録できる。",
+    "references": [
+      {
+        "title": "Variables reference",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/variables"
+      },
+      {
+        "title": "Secrets reference",
+        "url": "https://docs.github.com/en/actions/reference/security/secrets"
+      }
+    ],
+    "tags": [
+      "構成変数",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0157",
+    "category": "enterprise",
+    "subcategory": "変数容量",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "リポジトリ変数の合計が240 KB で、組織変数の合計は40 KB だ。256 KB の合計上限を超えるとどの順で利用可否が決まるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "更新日順で古い変数を除外",
+        "explanation": "新しさは判定に使わない。"
+      },
+      {
+        "id": "b",
+        "text": "組織分を先に確保",
+        "explanation": "順番が逆だ。"
+      },
+      {
+        "id": "c",
+        "text": "リポジトリ分を確保して組織分を名前順",
+        "explanation": "残りの枠に収まる組織変数が対象になる。"
+      },
+      {
+        "id": "d",
+        "text": "全変数を混ぜて名前順",
+        "explanation": "階層の優先を無視している。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "残りの枠に収まる組織変数が対象になる。",
+    "references": [
+      {
+        "title": "Variables reference",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/variables"
+      }
+    ],
+    "tags": [
+      "変数容量",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0158",
+    "category": "enterprise",
+    "subcategory": "変数優先順位",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "組織の既定 REGION は east で、特定リポジトリだけ同名のリポジトリ変数を west にした。環境指定なしの vars.REGION はどうなるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "両方を連結",
+        "explanation": "単一の値に解決する。"
+      },
+      {
+        "id": "b",
+        "text": "west",
+        "explanation": "リポジトリの設定が組織の設定に優先する。"
+      },
+      {
+        "id": "c",
+        "text": "空文字列",
+        "explanation": "同名でも未設定にはならない。"
+      },
+      {
+        "id": "d",
+        "text": "east",
+        "explanation": "組織の既定が強制されるわけではない。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "リポジトリの設定が組織の設定に優先する。",
+    "references": [
+      {
+        "title": "Variables reference",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/variables"
+      }
+    ],
+    "tags": [
+      "変数優先順位",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0159",
+    "category": "enterprise",
+    "subcategory": "環境変数の時点",
+    "difficulty": "exam",
+    "type": "single",
+    "question": "実行先を vars.POOL で選ぶ組織共通ジョブで、POOL を Environment にだけ登録した。ジョブ起動前のランナー選択に使えない。どの修正が妥当か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "最初のステップで GITHUB_ENV に書く",
+        "explanation": "実行先は既に決定済みだ。"
+      },
+      {
+        "id": "b",
+        "text": "リポジトリ変数として定義する",
+        "explanation": "環境レベルの変数はジョブ開始後に利用可能になる。"
+      },
+      {
+        "id": "c",
+        "text": "環境の変数名を小文字にする",
+        "explanation": "利用開始時点は同じだ。"
+      },
+      {
+        "id": "d",
+        "text": "同じ環境の承認者を増やす",
+        "explanation": "評価時点は変わらない。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "環境レベルの変数はジョブ開始後に利用可能になる。",
+    "references": [
+      {
+        "title": "Variables reference",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/variables"
+      }
+    ],
+    "tags": [
+      "環境変数の時点",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0160",
+    "category": "enterprise",
+    "subcategory": "vars",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "組織共通の YAML で未定義の構成変数 vars.OPTIONAL を式から参照した。返される値は何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "数値0",
+        "explanation": "数値型に変換して返す仕様ではない。"
+      },
+      {
+        "id": "b",
+        "text": "空文字列",
+        "explanation": "空のときに代替値を使える。"
+      },
+      {
+        "id": "c",
+        "text": "必ず構文エラー",
+        "explanation": "有効な変数参照で値が未設定なだけだ。"
+      },
+      {
+        "id": "d",
+        "text": "変数名そのもの",
+        "explanation": "未解決名を文字列化しない。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "空のときに代替値を使える。",
+    "references": [
+      {
+        "title": "Store information in variables",
+        "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables"
+      }
+    ],
+    "tags": [
+      "vars",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0161",
+    "category": "enterprise",
+    "subcategory": "環境の利用",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "リポジトリの本番環境だけに定義した構成変数 ENDPOINT を、起動後のステップで利用したい。何を指定するか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ジョブに environment を指定し vars.ENDPOINT を使う",
+        "explanation": "対象環境の変数はその環境を使うジョブに提供される。"
+      },
+      {
+        "id": "b",
+        "text": "ステップ名を prod にして inputs.ENDPOINT を使う",
+        "explanation": "入力として宣言された値ではない。"
+      },
+      {
+        "id": "c",
+        "text": "ブランチ名を prod にして secrets.ENDPOINT を使う",
+        "explanation": "構成変数と Secret は別だ。"
+      },
+      {
+        "id": "d",
+        "text": "ジョブ名を prod にして env.ENDPOINT を使う",
+        "explanation": "名前だけでは環境を参照しない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "対象環境の変数はその環境を使うジョブに提供される。",
+    "references": [
+      {
+        "title": "Managing environments for deployment",
+        "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments"
+      }
+    ],
+    "tags": [
+      "環境の利用",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0162",
+    "category": "enterprise",
+    "subcategory": "環境名",
+    "difficulty": "beginner",
+    "type": "boolean",
+    "question": "環境 Production がすでにある。大文字小文字だけを変えて production という独立した環境を同じリポジトリに作れるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "作れない",
+        "explanation": "環境名は大文字小文字を区別せずリポジトリ内で一意にする。"
+      },
+      {
+        "id": "b",
+        "text": "作れる",
+        "explanation": "英字の大小だけでは別名と見なされない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "環境名は大文字小文字を区別せずリポジトリ内で一意にする。",
+    "references": [
+      {
+        "title": "Managing environments for deployment",
+        "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments"
+      }
+    ],
+    "tags": [
+      "環境名",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0163",
+    "category": "enterprise",
+    "subcategory": "環境誤設定",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "通常のデプロイで environment に prod のつもりで prdo と記載した。prdo は存在せず、Pages の暗黙ビルドでもない。予想される動作を2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "新しい prdo 環境が作成される",
+        "explanation": "未定義の環境をワークフローから参照すると自動で作られる。"
+      },
+      {
+        "id": "b",
+        "text": "prod に自動補正される",
+        "explanation": "スペルの自動修正は行わない。"
+      },
+      {
+        "id": "c",
+        "text": "prod の保護ルールや鍵は複製されない",
+        "explanation": "自動生成先は未設定だ。"
+      },
+      {
+        "id": "d",
+        "text": "必ず構文検証で停止する",
+        "explanation": "環境の事前作成は必須ではない。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "c"
+    ],
+    "explanation": "未定義の環境をワークフローから参照すると自動で作られる。自動生成先は未設定だ。",
+    "references": [
+      {
+        "title": "Managing environments for deployment",
+        "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments"
+      }
+    ],
+    "tags": [
+      "環境誤設定",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0164",
+    "category": "enterprise",
+    "subcategory": "環境削除",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "ステージング環境の保護ルールで待機しているジョブがある。管理者がその環境を削除した場合の影響を2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "承認なしでジョブが続行する",
+        "explanation": "待機ジョブは失敗扱いだ。"
+      },
+      {
+        "id": "b",
+        "text": "紐づく Secret と保護ルールは消える",
+        "explanation": "環境の設定も削除対象だ。"
+      },
+      {
+        "id": "c",
+        "text": "環境 Secret はリポジトリへ移る",
+        "explanation": "スコープの自動移行はない。"
+      },
+      {
+        "id": "d",
+        "text": "待機中の対象ジョブは失敗する",
+        "explanation": "削除で自動承認にはならない。"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "d"
+    ],
+    "explanation": "削除で自動承認にはならない。環境の設定も削除対象だ。",
+    "references": [
+      {
+        "title": "Managing environments for deployment",
+        "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments"
+      }
+    ],
+    "tags": [
+      "環境削除",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0165",
+    "category": "enterprise",
+    "subcategory": "デプロイ許可",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "本番環境で同じ名前のリリースブランチとタグを許可したい。Selected branches and tags の設定をどう登録するか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ブランチ規則だけを作る",
+        "explanation": "タグには適用されない。"
+      },
+      {
+        "id": "b",
+        "text": "タグ規則だけを作る",
+        "explanation": "ブランチには適用されない。"
+      },
+      {
+        "id": "c",
+        "text": "環境名を同じ名前にする",
+        "explanation": "対象 ref を許可する設定ではない。"
+      },
+      {
+        "id": "d",
+        "text": "ブランチとタグの規則を個別に作る",
+        "explanation": "名前パターンは種類ごとに設定する。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "名前パターンは種類ごとに設定する。",
+    "references": [
+      {
+        "title": "Managing environments for deployment",
+        "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments"
+      }
+    ],
+    "tags": [
+      "デプロイ許可",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0166",
+    "category": "enterprise",
+    "subcategory": "環境 API",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "環境名が qa/east のとき、環境取得 REST API のパスパラメーターには何を渡すか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "qa/east",
+        "explanation": "パスの階層と解釈され得る。"
+      },
+      {
+        "id": "b",
+        "text": "qa%2Feast",
+        "explanation": "名前中のスラッシュを URL エンコードする。"
+      },
+      {
+        "id": "c",
+        "text": "qa-east",
+        "explanation": "別の環境名になる。"
+      },
+      {
+        "id": "d",
+        "text": "qa%20east",
+        "explanation": "空白文字になってしまう。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "名前中のスラッシュを URL エンコードする。",
+    "references": [
+      {
+        "title": "REST API endpoints for deployment environments",
+        "url": "https://docs.github.com/en/rest/deployments/environments"
+      }
+    ],
+    "tags": [
+      "環境 API",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0167",
+    "category": "enterprise",
+    "subcategory": "ブランチポリシー",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "環境 API が次の設定に 422 を返した。保護ブランチのみに制限したい。必要な修正はどれか。",
+    "code": "deployment_branch_policy:\n  protected_branches: true\n  custom_branch_policies: true",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "id": "a",
+        "text": "protected_branches だけ false",
+        "explanation": "名前パターン方式になる。"
+      },
+      {
+        "id": "b",
+        "text": "custom_branch_policies だけ false",
+        "explanation": "二つの真偽値は異なる値にし、保護条件を残す。"
+      },
+      {
+        "id": "c",
+        "text": "両方 false",
+        "explanation": "同じ値は検証に失敗する。"
+      },
+      {
+        "id": "d",
+        "text": "ポリシーを null",
+        "explanation": "全ブランチを許可する。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "二つの真偽値は異なる値にし、保護条件を残す。",
+    "references": [
+      {
+        "title": "REST API endpoints for deployment environments",
+        "url": "https://docs.github.com/en/rest/deployments/environments"
+      }
+    ],
+    "tags": [
+      "ブランチポリシー",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0168",
+    "category": "enterprise",
+    "subcategory": "承認者 API",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "公開リポジトリでチーム ID 88 を環境のレビュー担当者に登録する。reviewers の配列要素をどのように表すか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "type が Organization、id が88",
+        "explanation": "受理される種別にない。"
+      },
+      {
+        "id": "b",
+        "text": "type が User、id が88",
+        "explanation": "ユーザーを指してしまう。"
+      },
+      {
+        "id": "c",
+        "text": "type が Team、id が88",
+        "explanation": "種別と整数 ID の組を指定する。"
+      },
+      {
+        "id": "d",
+        "text": "チームの表示名だけ",
+        "explanation": "種別と ID がない。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "種別と整数 ID の組を指定する。",
+    "references": [
+      {
+        "title": "REST API endpoints for deployment environments",
+        "url": "https://docs.github.com/en/rest/deployments/environments"
+      }
+    ],
+    "tags": [
+      "承認者 API",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0169",
+    "category": "enterprise",
+    "subcategory": "レビュー設計",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "公開リポジトリの1環境にレビュー担当者7人を個別登録したい。標準の上限内で同じ候補者を残す案はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "7人を含む読取権限のあるチームを登録",
+        "explanation": "ユーザーまたはチームの指定は計6枠までだ。"
+      },
+      {
+        "id": "b",
+        "text": "6人だけを登録",
+        "explanation": "1人が承認候補から外れる。"
+      },
+      {
+        "id": "c",
+        "text": "API で7人を配列に入れる",
+        "explanation": "API でも6枠までだ。"
+      },
+      {
+        "id": "d",
+        "text": "7人をそのまま登録",
+        "explanation": "上限を超える。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "ユーザーまたはチームの指定は計6枠までだ。",
+    "references": [
+      {
+        "title": "REST API endpoints for deployment environments",
+        "url": "https://docs.github.com/en/rest/deployments/environments"
+      }
+    ],
+    "tags": [
+      "レビュー設計",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0170",
+    "category": "enterprise",
+    "subcategory": "大容量 Secret",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "100 KB の機密設定を外部サービスなしで運用する。公式の暗号化ファイル方式に従う操作を2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "復号パスフレーズを Secret に登録",
+        "explanation": "復号に必要な小さい値だけを保護する。"
+      },
+      {
+        "id": "b",
+        "text": "復号後の全文をログで確認",
+        "explanation": "内容は自動マスクを保証されない。"
+      },
+      {
+        "id": "c",
+        "text": "暗号化したファイルだけをコミット",
+        "explanation": "平文を履歴に残さず大きな値を管理する。"
+      },
+      {
+        "id": "d",
+        "text": "平文も同じコミットに保存",
+        "explanation": "暗号化の意味がなくなる。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "c"
+    ],
+    "explanation": "平文を履歴に残さず大きな値を管理する。復号に必要な小さい値だけを保護する。",
+    "references": [
+      {
+        "title": "Using secrets in GitHub Actions",
+        "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets"
+      }
+    ],
+    "tags": [
+      "大容量 Secret",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0171",
+    "category": "enterprise",
+    "subcategory": "組織 CLI",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "組織所有者が通常の OAuth 認証で gh を利用する。既定の repo と read:org だけで組織 Secret の管理に失敗した。追加するスコープは何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "admin:org",
+        "explanation": "組織の Secret を管理するための権限だ。"
+      },
+      {
+        "id": "b",
+        "text": "gist",
+        "explanation": "Gist の操作用だ。"
+      },
+      {
+        "id": "c",
+        "text": "read:packages",
+        "explanation": "パッケージ参照用だ。"
+      },
+      {
+        "id": "d",
+        "text": "workflow",
+        "explanation": "ワークフロー定義の更新用だ。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "組織の Secret を管理するための権限だ。",
+    "references": [
+      {
+        "title": "Using secrets in GitHub Actions",
+        "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets"
+      }
+    ],
+    "tags": [
+      "組織 CLI",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0172",
+    "category": "enterprise",
+    "subcategory": "CLI 既定配布",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Enterprise Cloud で gh secret set DEPLOY --org acme を実行し、新規登録した。配布先を指定しなかった場合の既定はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "公開リポジトリのみ",
+        "explanation": "既定と逆だ。"
+      },
+      {
+        "id": "b",
+        "text": "組織の全リポジトリ",
+        "explanation": "all 指定時の範囲だ。"
+      },
+      {
+        "id": "c",
+        "text": "現在のリポジトリのみ",
+        "explanation": "組織スコープで作成している。"
+      },
+      {
+        "id": "d",
+        "text": "非公開リポジトリのみ",
+        "explanation": "対象の拡大や限定は明示して行う。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "対象の拡大や限定は明示して行う。",
+    "references": [
+      {
+        "title": "Using secrets in GitHub Actions",
+        "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets"
+      }
+    ],
+    "tags": [
+      "CLI 既定配布",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0173",
+    "category": "enterprise",
+    "subcategory": "配布前準備",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "本番用の組織 Secret を先に作り、承認が下りるまでどのリポジトリにも使わせたくない。gh secret set --org acme に追加するのはどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "--no-store",
+        "explanation": "GitHub に保存しない。"
+      },
+      {
+        "id": "b",
+        "text": "--app actions",
+        "explanation": "利用アプリを決めるだけだ。"
+      },
+      {
+        "id": "c",
+        "text": "--no-repos-selected",
+        "explanation": "アクセス可能な対象を空にする。"
+      },
+      {
+        "id": "d",
+        "text": "--visibility private",
+        "explanation": "非公開側に配付される。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "アクセス可能な対象を空にする。",
+    "references": [
+      {
+        "title": "gh secret set",
+        "url": "https://cli.github.com/manual/gh_secret_set"
+      }
+    ],
+    "tags": [
+      "配布前準備",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0174",
+    "category": "enterprise",
+    "subcategory": "CLI 暗号化",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "別途 API 送信するため、gh secret set では暗号化済みの Base64 値だけを受け取りたい。登録せずに取得するオプションは何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "--no-store",
+        "explanation": "暗号化した値を出力して保存を省く。"
+      },
+      {
+        "id": "b",
+        "text": "--no-repos-selected",
+        "explanation": "組織 Secret 自体は登録される。"
+      },
+      {
+        "id": "c",
+        "text": "--body",
+        "explanation": "元データを指定する。"
+      },
+      {
+        "id": "d",
+        "text": "--env-file",
+        "explanation": "複数の入力を読み込む。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "暗号化した値を出力して保存を省く。",
+    "references": [
+      {
+        "title": "gh secret set",
+        "url": "https://cli.github.com/manual/gh_secret_set"
+      }
+    ],
+    "tags": [
+      "CLI 暗号化",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0175",
+    "category": "enterprise",
+    "subcategory": "一括登録",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "ローカルの dotenv 形式のファイルからリポジトリの Actions Secret を一括登録したい。どれを使うか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "gh secret list",
+        "explanation": "参照操作だけだ。"
+      },
+      {
+        "id": "b",
+        "text": "gh variable set --env-file keys.env",
+        "explanation": "構成変数として保存してしまう。"
+      },
+      {
+        "id": "c",
+        "text": "gh secret set --env keys.env",
+        "explanation": "環境名の指定だ。"
+      },
+      {
+        "id": "d",
+        "text": "gh secret set --env-file keys.env",
+        "explanation": "ファイル中の名前と値を読み込む。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "ファイル中の名前と値を読み込む。",
+    "references": [
+      {
+        "title": "gh secret set",
+        "url": "https://cli.github.com/manual/gh_secret_set"
+      }
+    ],
+    "tags": [
+      "一括登録",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0176",
+    "category": "enterprise",
+    "subcategory": "Secret 配布先",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "現在のリポジトリの prod 環境に対話形式で KEY を登録する。適切なコマンドはどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "gh secret set KEY",
+        "explanation": "リポジトリ単位で保存される。"
+      },
+      {
+        "id": "b",
+        "text": "gh secret set KEY --app prod",
+        "explanation": "アプリの種類を選ぶ引数だ。"
+      },
+      {
+        "id": "c",
+        "text": "gh secret set KEY --org prod",
+        "explanation": "組織を対象にする。"
+      },
+      {
+        "id": "d",
+        "text": "gh secret set KEY --env prod",
+        "explanation": "環境単位の登録になる。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "環境単位の登録になる。",
+    "references": [
+      {
+        "title": "gh secret set",
+        "url": "https://cli.github.com/manual/gh_secret_set"
+      }
+    ],
+    "tags": [
+      "Secret 配布先",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0177",
+    "category": "enterprise",
+    "subcategory": "CLI アプリ指定",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Actions Secret と別に Dependabot 向けの同名キーをリポジトリに設定する。gh secret set TOKEN に足す指定はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "--app dependabot",
+        "explanation": "使用するアプリを明示する。"
+      },
+      {
+        "id": "b",
+        "text": "--body dependabot",
+        "explanation": "この文字列を値にしてしまう。"
+      },
+      {
+        "id": "c",
+        "text": "--org dependabot",
+        "explanation": "組織の指定になる。"
+      },
+      {
+        "id": "d",
+        "text": "--env dependabot",
+        "explanation": "同名のデプロイ環境を指す。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "使用するアプリを明示する。",
+    "references": [
+      {
+        "title": "gh secret set",
+        "url": "https://cli.github.com/manual/gh_secret_set"
+      }
+    ],
+    "tags": [
+      "CLI アプリ指定",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0178",
+    "category": "enterprise",
+    "subcategory": "Secret 監査",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "gh secret list --org acme --json で組織 Secret の配布状態を監査する。公開範囲と選択済みリポジトリ数を得るフィールドを2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "selectedReposURL",
+        "explanation": "一覧を取得する URL であり件数ではない。"
+      },
+      {
+        "id": "b",
+        "text": "updatedAt",
+        "explanation": "更新日時だ。"
+      },
+      {
+        "id": "c",
+        "text": "visibility",
+        "explanation": "配布範囲の種類が分かる。"
+      },
+      {
+        "id": "d",
+        "text": "numSelectedRepos",
+        "explanation": "選択済みの件数を示す。"
+      }
+    ],
+    "correctAnswers": [
+      "c",
+      "d"
+    ],
+    "explanation": "配布範囲の種類が分かる。選択済みの件数を示す。",
+    "references": [
+      {
+        "title": "gh secret list",
+        "url": "https://cli.github.com/manual/gh_secret_list"
+      }
+    ],
+    "tags": [
+      "Secret 監査",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0179",
+    "category": "enterprise",
+    "subcategory": "変数 CLI",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "非機密の組織変数 REGION を acme の api と web にだけ共有したい。gh variable set REGION に渡す設定はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "--org acme --visibility all",
+        "explanation": "対象が広すぎる。"
+      },
+      {
+        "id": "b",
+        "text": "--org acme --repos api,web",
+        "explanation": "配布先を列挙する。"
+      },
+      {
+        "id": "c",
+        "text": "--org acme --visibility private",
+        "explanation": "非公開全体が対象になる。"
+      },
+      {
+        "id": "d",
+        "text": "--env acme",
+        "explanation": "リポジトリ内の環境指定になる。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "配布先を列挙する。",
+    "references": [
+      {
+        "title": "gh variable set",
+        "url": "https://cli.github.com/manual/gh_variable_set"
+      }
+    ],
+    "tags": [
+      "変数 CLI",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0180",
+    "category": "enterprise",
+    "subcategory": "環境の監査",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "別のリポジトリ acme/api の prod 環境にある構成変数 REGION の値だけを gh variable get REGION で JSON 出力する。追加の引数はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "--env prod --json visibility",
+        "explanation": "リポジトリと要求項目が違う。"
+      },
+      {
+        "id": "b",
+        "text": "-R acme/api --json name",
+        "explanation": "環境が指定されず名前しか得られない。"
+      },
+      {
+        "id": "c",
+        "text": "-R acme/api --env prod --json value",
+        "explanation": "対象リポジトリ、環境、出力項目を指定する。"
+      },
+      {
+        "id": "d",
+        "text": "--org acme --json value",
+        "explanation": "組織変数を調べてしまう。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "対象リポジトリ、環境、出力項目を指定する。",
+    "references": [
+      {
+        "title": "gh variable get",
+        "url": "https://cli.github.com/manual/gh_variable_get"
+      }
+    ],
+    "tags": [
+      "環境の監査",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0181",
+    "category": "enterprise",
+    "subcategory": "REST 認可",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "組織 Secret の一覧と選択されたリポジトリだけを読む監査用 fine-grained PAT に必要な最小の組織権限はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Secrets の write",
+        "explanation": "更新できるため過剰だ。"
+      },
+      {
+        "id": "b",
+        "text": "Secrets の read",
+        "explanation": "両方の参照 API に対応する。"
+      },
+      {
+        "id": "c",
+        "text": "Variables の read",
+        "explanation": "構成変数向けだ。"
+      },
+      {
+        "id": "d",
+        "text": "Members の read",
+        "explanation": "利用メンバーと配布先の設定は異なる。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "両方の参照 API に対応する。",
+    "references": [
+      {
+        "title": "REST API endpoints for GitHub Actions Secrets",
+        "url": "https://docs.github.com/en/rest/actions/secrets"
+      }
+    ],
+    "tags": [
+      "REST 認可",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0182",
+    "category": "enterprise",
+    "subcategory": "Secret 更新",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "組織 Secret の登録と更新の両方を一つの REST 操作で行いたい。名前を KEY とするとどの操作が適切か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "PUT /orgs/acme/actions/secrets/KEY",
+        "explanation": "名前を指定して作成または更新する。"
+      },
+      {
+        "id": "b",
+        "text": "PATCH /orgs/acme/actions/secrets/KEY",
+        "explanation": "この操作は PUT を使う。"
+      },
+      {
+        "id": "c",
+        "text": "GET /orgs/acme/actions/secrets/KEY",
+        "explanation": "情報を読むだけだ。"
+      },
+      {
+        "id": "d",
+        "text": "POST /orgs/acme/actions/secrets",
+        "explanation": "組織 Secret の作成方式ではない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "名前を指定して作成または更新する。",
+    "references": [
+      {
+        "title": "REST API endpoints for GitHub Actions Secrets",
+        "url": "https://docs.github.com/en/rest/actions/secrets"
+      }
+    ],
+    "tags": [
+      "Secret 更新",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0183",
+    "category": "enterprise",
+    "subcategory": "ステータス判定",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "組織 Secret の暗号化済み値を PUT した。初回は201、翌日の同名更新は204だった。どう扱うべきか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "204だけ再試行",
+        "explanation": "本文がなくても失敗ではない。"
+      },
+      {
+        "id": "b",
+        "text": "204はリポジトリ未選択",
+        "explanation": "配布先の件数を示すコードではない。"
+      },
+      {
+        "id": "c",
+        "text": "両方とも成功",
+        "explanation": "201は作成、204は更新の成功を示す。"
+      },
+      {
+        "id": "d",
+        "text": "201は処理中",
+        "explanation": "作成済みを示す。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "201は作成、204は更新の成功を示す。",
+    "references": [
+      {
+        "title": "REST API endpoints for GitHub Actions Secrets",
+        "url": "https://docs.github.com/en/rest/actions/secrets"
+      }
+    ],
+    "tags": [
+      "ステータス判定",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0184",
+    "category": "enterprise",
+    "subcategory": "完全置換",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "selected の組織 Secret を現在 A と B に許可している。Set selected repositories API に C の ID だけを渡して成功した。結果はどうなるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "A、B、C に許可",
+        "explanation": "追加専用 API ではない。"
+      },
+      {
+        "id": "b",
+        "text": "C のみ許可",
+        "explanation": "集合全体を置き換えるため既存の A と B は外れる。"
+      },
+      {
+        "id": "c",
+        "text": "A と B のみ維持",
+        "explanation": "新しい一覧が有効になる。"
+      },
+      {
+        "id": "d",
+        "text": "全リポジトリに許可",
+        "explanation": "visibility は selected のままだ。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "集合全体を置き換えるため既存の A と B は外れる。",
+    "references": [
+      {
+        "title": "REST API endpoints for GitHub Actions Secrets",
+        "url": "https://docs.github.com/en/rest/actions/secrets"
+      }
+    ],
+    "tags": [
+      "完全置換",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0185",
+    "category": "enterprise",
+    "subcategory": "ページネーション",
+    "difficulty": "exam",
+    "type": "single",
+    "question": "組織 Secret が85件、組織変数が25件ある。REST の各一覧を既定のページサイズで全件取得する。必要な成功リクエストの最少合計は何回か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "12回",
+        "explanation": "Secret にも10件の既定値を使っている。"
+      },
+      {
+        "id": "b",
+        "text": "2回",
+        "explanation": "どちらも1ページを超える。"
+      },
+      {
+        "id": "c",
+        "text": "4回",
+        "explanation": "変数も30件ずつという仮定が誤りだ。"
+      },
+      {
+        "id": "d",
+        "text": "6回",
+        "explanation": "Secret は30件ずつで3回、変数は10件ずつで3回だ。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "Secret は30件ずつで3回、変数は10件ずつで3回だ。",
+    "references": [
+      {
+        "title": "REST API endpoints for GitHub Actions Secrets",
+        "url": "https://docs.github.com/en/rest/actions/secrets"
+      },
+      {
+        "title": "REST API endpoints for GitHub Actions variables",
+        "url": "https://docs.github.com/en/rest/actions/variables"
+      }
+    ],
+    "tags": [
+      "ページネーション",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0186",
+    "category": "enterprise",
+    "subcategory": "変数 REST",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "組織の構成変数を新規作成する REST API の組合せはどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "PUT /orgs/acme/actions/secrets/REGION",
+        "explanation": "Secret を更新する。"
+      },
+      {
+        "id": "b",
+        "text": "POST /orgs/acme/actions/variables",
+        "explanation": "コレクションに変数の定義を追加する。"
+      },
+      {
+        "id": "c",
+        "text": "GET /orgs/acme/actions/variables",
+        "explanation": "一覧の取得だ。"
+      },
+      {
+        "id": "d",
+        "text": "DELETE /orgs/acme/actions/variables/REGION",
+        "explanation": "既存の変数を消す。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "コレクションに変数の定義を追加する。",
+    "references": [
+      {
+        "title": "REST API endpoints for GitHub Actions variables",
+        "url": "https://docs.github.com/en/rest/actions/variables"
+      }
+    ],
+    "tags": [
+      "変数 REST",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0187",
+    "category": "enterprise",
+    "subcategory": "必須フィールド",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "組織変数を作る REST リクエストで name と value だけを送った。全リポジトリで利用させるため不足している必須フィールドはどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "encrypted_value に暗号文",
+        "explanation": "Secret 用の入力だ。"
+      },
+      {
+        "id": "b",
+        "text": "selected_repository_ids に空配列",
+        "explanation": "個別限定時に使う。"
+      },
+      {
+        "id": "c",
+        "text": "visibility に all",
+        "explanation": "組織変数の利用範囲は明示が必要だ。"
+      },
+      {
+        "id": "d",
+        "text": "repository_id に組織 ID",
+        "explanation": "対象種別が異なる。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "組織変数の利用範囲は明示が必要だ。",
+    "references": [
+      {
+        "title": "REST API endpoints for GitHub Actions variables",
+        "url": "https://docs.github.com/en/rest/actions/variables"
+      }
+    ],
+    "tags": [
+      "必須フィールド",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0188",
+    "category": "enterprise",
+    "subcategory": "変数変更",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "既存の組織変数 ZONE を値を保持したまま REGION に改名したい。適切な REST 操作は何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "REGION を新規作成するだけ",
+        "explanation": "元の ZONE が残る。"
+      },
+      {
+        "id": "b",
+        "text": "ZONE の value に REGION を書く",
+        "explanation": "値だけが変わる。"
+      },
+      {
+        "id": "c",
+        "text": "ZONE の URL に PATCH し name に REGION を渡す",
+        "explanation": "既存名をパスで指定し新しい名前を本文に書く。"
+      },
+      {
+        "id": "d",
+        "text": "REGION の URL に PATCH する",
+        "explanation": "まだその名前の変数は存在しない。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "既存名をパスで指定し新しい名前を本文に書く。",
+    "references": [
+      {
+        "title": "REST API endpoints for GitHub Actions variables",
+        "url": "https://docs.github.com/en/rest/actions/variables"
+      }
+    ],
+    "tags": [
+      "変数変更",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0189",
+    "category": "enterprise",
+    "subcategory": "構成情報保護",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "組織変数の一覧 API のレスポンスをそのまま公開ログに保存する提案がある。値の扱いについて正しい認識はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "名称だけが返る",
+        "explanation": "値のフィールドもある。"
+      },
+      {
+        "id": "b",
+        "text": "value が含まれるため公開前に確認する",
+        "explanation": "構成変数は値を取得できる。"
+      },
+      {
+        "id": "c",
+        "text": "数値だけが自動で隠れる",
+        "explanation": "型による秘匿は保証されない。"
+      },
+      {
+        "id": "d",
+        "text": "常に暗号文だけが返る",
+        "explanation": "暗号化 Secret の仕組みと異なる。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "構成変数は値を取得できる。",
+    "references": [
+      {
+        "title": "REST API endpoints for GitHub Actions variables",
+        "url": "https://docs.github.com/en/rest/actions/variables"
+      }
+    ],
+    "tags": [
+      "構成情報保護",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0190",
+    "category": "enterprise",
+    "subcategory": "変数アクセス制御",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "特定の組織変数を利用できるリポジトリの一覧を監査する。visibility が selected のとき GET /orgs/acme/actions/variables/REGION の末尾に加えるのはどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "/teams",
+        "explanation": "チーム単位の一覧ではない。"
+      },
+      {
+        "id": "b",
+        "text": "/environments",
+        "explanation": "環境一覧を読む操作ではない。"
+      },
+      {
+        "id": "c",
+        "text": "/repositories",
+        "explanation": "選択済みリポジトリの一覧を返す。"
+      },
+      {
+        "id": "d",
+        "text": "/permissions",
+        "explanation": "Actions の許可ポリシーとは別だ。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "選択済みリポジトリの一覧を返す。",
+    "references": [
+      {
+        "title": "REST API endpoints for GitHub Actions variables",
+        "url": "https://docs.github.com/en/rest/actions/variables"
+      }
+    ],
+    "tags": [
+      "変数アクセス制御",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0191",
+    "category": "enterprise",
+    "subcategory": "差分更新",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "共有先が頻繁に変わる組織変数にリポジトリ ID 76 を追加したい。既存の許可先を上書きしない操作と fine-grained PAT の必要権限を2つ選べ。visibility は selected とする。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "末尾 /repositories/76 に PUT",
+        "explanation": "単一リポジトリを追加する。"
+      },
+      {
+        "id": "b",
+        "text": "末尾 /repositories に76だけの配列を PUT",
+        "explanation": "既存の許可先を失う。"
+      },
+      {
+        "id": "c",
+        "text": "組織 Variables 読取だけ",
+        "explanation": "許可設定を変更できない。"
+      },
+      {
+        "id": "d",
+        "text": "組織 Variables 書込とリポジトリ Metadata 読取",
+        "explanation": "変数の更新と対象の参照に必要だ。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "d"
+    ],
+    "explanation": "単一リポジトリを追加する。変数の更新と対象の参照に必要だ。",
+    "references": [
+      {
+        "title": "REST API endpoints for GitHub Actions variables",
+        "url": "https://docs.github.com/en/rest/actions/variables"
+      }
+    ],
+    "tags": [
+      "差分更新",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0192",
+    "category": "enterprise",
+    "subcategory": "アクセス取消",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "組織変数 REGION を残し、選択済みリポジトリのうち ID 12 だけ権限を外す。変数 URL を基準にどこへ DELETE を送るか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "/repositories",
+        "explanation": "対象 ID がない。"
+      },
+      {
+        "id": "b",
+        "text": "/12/variables",
+        "explanation": "API の階層が違う。"
+      },
+      {
+        "id": "c",
+        "text": "/repositories/12",
+        "explanation": "単独の配布先を削除する。"
+      },
+      {
+        "id": "d",
+        "text": "変数 URL 自体",
+        "explanation": "変数そのものを削除してしまう。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "単独の配布先を削除する。",
+    "references": [
+      {
+        "title": "REST API endpoints for GitHub Actions variables",
+        "url": "https://docs.github.com/en/rest/actions/variables"
+      }
+    ],
+    "tags": [
+      "アクセス取消",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0193",
+    "category": "enterprise",
+    "subcategory": "読取権限",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "リポジトリの共同作業者が、そのリポジトリに共有された組織変数を List repository organization variables API で確認する。fine-grained PAT の最小権限はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "組織の Variables 書込",
+        "explanation": "組織全体を更新する操作ではない。"
+      },
+      {
+        "id": "b",
+        "text": "組織の Members 読取",
+        "explanation": "変数の参照権限ではない。"
+      },
+      {
+        "id": "c",
+        "text": "リポジトリの Secrets 読取",
+        "explanation": "暗号化 Secret は別資源だ。"
+      },
+      {
+        "id": "d",
+        "text": "リポジトリの Variables 読取",
+        "explanation": "参照する側のリポジトリ用の権限で足りる。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "参照する側のリポジトリ用の権限で足りる。",
+    "references": [
+      {
+        "title": "REST API endpoints for GitHub Actions variables",
+        "url": "https://docs.github.com/en/rest/actions/variables"
+      }
+    ],
+    "tags": [
+      "読取権限",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0194",
+    "category": "enterprise",
+    "subcategory": "変数スコープ",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "共通ワークフローの単一ステップだけに MODE を渡す。最も狭い env の定義位置はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ジョブ全体",
+        "explanation": "他ステップにも広がる。"
+      },
+      {
+        "id": "b",
+        "text": "該当ステップ",
+        "explanation": "そのステップの実行に範囲を限定できる。"
+      },
+      {
+        "id": "c",
+        "text": "ワークフロー直下",
+        "explanation": "別ジョブにも及ぶ。"
+      },
+      {
+        "id": "d",
+        "text": "組織変数",
+        "explanation": "他のリポジトリでも共有し得る。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "そのステップの実行に範囲を限定できる。",
+    "references": [
+      {
+        "title": "Store information in variables",
+        "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables"
+      }
+    ],
+    "tags": [
+      "変数スコープ",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0195",
+    "category": "enterprise",
+    "subcategory": "シェル変数",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "標準の Windows PowerShell と Linux Bash で同名の環境変数 MODE を参照する。シェル内で適切な組合せはどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "両方 $MODE",
+        "explanation": "PowerShell では通常の変数になる。"
+      },
+      {
+        "id": "b",
+        "text": "両方 %MODE%",
+        "explanation": "cmd の書式だ。"
+      },
+      {
+        "id": "c",
+        "text": "PowerShell は $env:MODE、Bash は $MODE",
+        "explanation": "シェルが実行時にそれぞれの書式で展開する。"
+      },
+      {
+        "id": "d",
+        "text": "両方 $env:MODE",
+        "explanation": "Bash の環境参照としては不適切だ。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "シェルが実行時にそれぞれの書式で展開する。",
+    "references": [
+      {
+        "title": "Store information in variables",
+        "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables"
+      }
+    ],
+    "tags": [
+      "シェル変数",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0196",
+    "category": "enterprise",
+    "subcategory": "既定値の保護",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "ジョブ内で GITHUB_REF と RUNNER_OS を独自の値に置き換え、後続の標準変数として使う設計は可能か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "不可",
+        "explanation": "GITHUB_ と RUNNER_ で始まる既定変数は上書きできないため別名で管理する。"
+      },
+      {
+        "id": "b",
+        "text": "可能",
+        "explanation": "利用者が定義する一般変数とは異なる。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "GITHUB_ と RUNNER_ で始まる既定変数は上書きできないため別名で管理する。",
+    "references": [
+      {
+        "title": "Variables reference",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/variables"
+      }
+    ],
+    "tags": [
+      "既定値の保護",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0197",
+    "category": "enterprise",
+    "subcategory": "コンテキスト",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "ワークフローで明示的な env の指定はない。ランナーでは既定の GITHUB_REF を読めるのに env.GITHUB_REF では得られない。理由は何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Secret に自動変換される",
+        "explanation": "機密化のためではない。"
+      },
+      {
+        "id": "b",
+        "text": "文字数上限を超えた",
+        "explanation": "短い ref でも同じだ。"
+      },
+      {
+        "id": "c",
+        "text": "既定変数は env 定義由来ではない",
+        "explanation": "対応する github.ref を式で参照する。"
+      },
+      {
+        "id": "d",
+        "text": "Git の fetch が不足",
+        "explanation": "既定値と env の対応は取得履歴に依存しない。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "対応する github.ref を式で参照する。",
+    "references": [
+      {
+        "title": "Variables reference",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/variables"
+      }
+    ],
+    "tags": [
+      "コンテキスト",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0198",
+    "category": "enterprise",
+    "subcategory": "再利用と環境",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "本番の Environment Secret を扱う共通ワークフローに環境を結び付ける。environment キーワードはどこへ書くか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "on.workflow_call の直下",
+        "explanation": "実行先の環境指定ではない。"
+      },
+      {
+        "id": "b",
+        "text": "呼び出された側の実行ジョブ",
+        "explanation": "呼び出すだけのジョブには environment を置けない。"
+      },
+      {
+        "id": "c",
+        "text": "呼び出し側のステップ",
+        "explanation": "再利用ワークフローはジョブとして呼ぶ。"
+      },
+      {
+        "id": "d",
+        "text": "呼び出し専用ジョブの uses と同じ階層",
+        "explanation": "そのジョブで使えない項目だ。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "呼び出すだけのジョブには environment を置けない。",
+    "references": [
+      {
+        "title": "Reuse workflows",
+        "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows"
+      }
+    ],
+    "tags": [
+      "再利用と環境",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0199",
+    "category": "enterprise",
+    "subcategory": "Secret 継承",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "同一組織の再利用ワークフローに secrets を inherit で渡した。呼び出された側は on で個別宣言していない継承済み Secret を参照できるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "できる",
+        "explanation": "inherit では受け取った Secret を個々に列挙せず参照できる。"
+      },
+      {
+        "id": "b",
+        "text": "できない",
+        "explanation": "名前を明示して渡す場合の宣言と混同している。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "inherit では受け取った Secret を個々に列挙せず参照できる。",
+    "references": [
+      {
+        "title": "Reuse workflows",
+        "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows"
+      }
+    ],
+    "tags": [
+      "Secret 継承",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0200",
+    "category": "enterprise",
+    "subcategory": "変数数と容量",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "1件50 KB の非機密 JSON を環境の構成変数として保存しようとした。環境分は256 KB の合計枠の対象外なので成功すると考えてよいか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "はい",
+        "explanation": "合計枠の例外は1件あたりの制約を外さない。"
+      },
+      {
+        "id": "b",
+        "text": "いいえ",
+        "explanation": "合計枠と別に変数1件ごとに48 KB の上限がある。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "合計枠と別に変数1件ごとに48 KB の上限がある。",
+    "references": [
+      {
+        "title": "Variables reference",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/variables"
+      }
+    ],
+    "tags": [
+      "変数数と容量",
+      "enterprise",
+      "Secrets・Variables"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  }
+]

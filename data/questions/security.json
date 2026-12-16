@@ -1,0 +1,1427 @@
+[
+  {
+    "id": "GH200-SE-0001",
+    "category": "security",
+    "subcategory": "OIDC",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "クラウドの長期アクセスキーを GitHub に保存せず、ジョブごとに一時認証したい。何を構成するか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "OIDC の信頼関係",
+        "explanation": "対象ジョブの身元を確認したクラウドが短期トークンを発行する。"
+      },
+      {
+        "id": "b",
+        "text": "リポジトリ Secret の定期更新",
+        "explanation": "長期鍵の保存が残る。"
+      },
+      {
+        "id": "c",
+        "text": "環境 Secret の承認制",
+        "explanation": "使用を制限しても保存は必要だ。"
+      },
+      {
+        "id": "d",
+        "text": "GitHub の PAT 発行",
+        "explanation": "GitHub API 用でクラウドの一時認証とは異なる。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "対象ジョブの身元を確認したクラウドが短期トークンを発行する。",
+    "references": [
+      {
+        "title": "OpenID Connect",
+        "url": "https://docs.github.com/en/actions/concepts/security/openid-connect"
+      }
+    ],
+    "tags": [
+      "OIDC",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0002",
+    "category": "security",
+    "subcategory": "JWT",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "OIDC によるデプロイでクラウド側のロールを特定の実行元に限定したい。トークン交換時の適切な処理はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "ジョブ名のみで許可",
+        "explanation": "他のワークフローでも同じ名前を使える。"
+      },
+      {
+        "id": "c",
+        "text": "JWT を固定の API キーとして保存",
+        "explanation": "ジョブ固有の短命な証明を再利用できない。"
+      },
+      {
+        "id": "d",
+        "text": "GITHUB_TOKEN に書込権を追加",
+        "explanation": "GitHub 内の権限でクラウドの信頼条件は変わらない。"
+      },
+      {
+        "id": "a",
+        "text": "クラウドで JWT のクレームを検証",
+        "explanation": "信頼条件に合う実行元に短期権限を付与する。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "信頼条件に合う実行元に短期権限を付与する。",
+    "references": [
+      {
+        "title": "OpenID Connect",
+        "url": "https://docs.github.com/en/actions/concepts/security/openid-connect"
+      }
+    ],
+    "tags": [
+      "JWT",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0003",
+    "category": "security",
+    "subcategory": "GITHUB_TOKEN",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "外部アクションにトークンを入力として明示しなければ、そのアクションは github.token にアクセスできない。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "誤り",
+        "explanation": "コンテキストから参照できるため permissions で権限を絞る。"
+      },
+      {
+        "id": "b",
+        "text": "正しい",
+        "explanation": "入力の省略だけではアクセスを防げない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "コンテキストから参照できるため permissions で権限を絞る。",
+    "references": [
+      {
+        "title": "Use GITHUB_TOKEN for authentication in workflows",
+        "url": "https://docs.github.com/en/actions/how-tos/security-for-github-actions/security-guides/automatic-token-authentication"
+      }
+    ],
+    "tags": [
+      "GITHUB_TOKEN",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0004",
+    "category": "security",
+    "subcategory": "GitHub Apps",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "GITHUB_TOKEN の対象外の操作を、個人アカウントに依存せず自動化したい。組織が導入を許可している場合の選択はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "GITHUB_TOKEN の write-all",
+        "explanation": "元のトークンに存在しない権限は追加できない。"
+      },
+      {
+        "id": "a",
+        "text": "GitHub App のインストールトークン",
+        "explanation": "アプリに必要な権限を設定して実行中に発行する。"
+      },
+      {
+        "id": "b",
+        "text": "担当者の fine-grained PAT",
+        "explanation": "権限は絞れるが個人に依存する。"
+      },
+      {
+        "id": "c",
+        "text": "担当者の classic PAT",
+        "explanation": "担当者のユーザー資格に依存する。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "アプリに必要な権限を設定して実行中に発行する。",
+    "references": [
+      {
+        "title": "Use GITHUB_TOKEN for authentication in workflows",
+        "url": "https://docs.github.com/en/actions/how-tos/security-for-github-actions/security-guides/automatic-token-authentication"
+      }
+    ],
+    "tags": [
+      "GitHub Apps",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0005",
+    "category": "security",
+    "subcategory": "Script Injection",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "信頼できない PR タイトルを Bash で単に表示する。どの方法で入力がスクリプトのソースに混入するのを避けられるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "env に渡して引用した変数を表示",
+        "explanation": "シェルが解析するコードと入力データを分離できる。"
+      },
+      {
+        "id": "b",
+        "text": "run 内の二重引用符に式を直接展開",
+        "explanation": "シェル解析前に入力が挿入される。"
+      },
+      {
+        "id": "c",
+        "text": "run 内の単一引用符に式を直接展開",
+        "explanation": "入力に引用符があると境界が壊れ得る。"
+      },
+      {
+        "id": "d",
+        "text": "env に渡して eval で実行",
+        "explanation": "文字列を再びコードとして扱ってしまう。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "シェルが解析するコードと入力データを分離できる。",
+    "references": [
+      {
+        "title": "Secure use reference",
+        "url": "https://docs.github.com/en/actions/reference/security/secure-use"
+      }
+    ],
+    "tags": [
+      "Script Injection",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0006",
+    "category": "security",
+    "subcategory": "pull_request_target",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "外部 PR へのラベル付けとテストを行う。書込権限が必要な処理を安全に保つ設計を2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "テストは鍵を渡さず低権限の別実行に隔離",
+        "explanation": "未信頼コードが利用できる権限を限定する。"
+      },
+      {
+        "id": "c",
+        "text": "ラベル処理で PR 内の補助スクリプトを実行",
+        "explanation": "投稿者が変更できるコードに権限を与えてしまう。"
+      },
+      {
+        "id": "d",
+        "text": "テストに書込トークンを渡す",
+        "explanation": "テストコードを通じた権限の悪用を防げない。"
+      },
+      {
+        "id": "a",
+        "text": "ラベル処理は信頼済みコードでメタデータのみ扱う",
+        "explanation": "権限のある実行で投稿者のコードを動かさずに済む。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "権限のある実行で投稿者のコードを動かさずに済む。未信頼コードが利用できる権限を限定する。",
+    "references": [
+      {
+        "title": "Secure use reference",
+        "url": "https://docs.github.com/en/actions/reference/security/secure-use"
+      }
+    ],
+    "tags": [
+      "pull_request_target",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0007",
+    "category": "security",
+    "subcategory": "SHA Pinning",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "第三者アクションでタグ移動による意図しないコード変更を防ぎたい。確認済みの何を uses で参照するか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "通常のバージョンタグ",
+        "explanation": "不変性の保証がないタグは移動できる。"
+      },
+      {
+        "id": "d",
+        "text": "既定ブランチ",
+        "explanation": "新しいコミットを追従する。"
+      },
+      {
+        "id": "a",
+        "text": "完全長コミット SHA",
+        "explanation": "対象コミットを固定できる。更新時は改めて内容を確認する。"
+      },
+      {
+        "id": "b",
+        "text": "メジャータグ",
+        "explanation": "更新で参照先が変わる。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "対象コミットを固定できる。更新時は改めて内容を確認する。",
+    "references": [
+      {
+        "title": "Secure use reference",
+        "url": "https://docs.github.com/en/actions/reference/security/secure-use"
+      }
+    ],
+    "tags": [
+      "SHA Pinning",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0008",
+    "category": "security",
+    "subcategory": "ログ保護",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "実行中に生成した機密値が Secret として未登録だ。後続ログに表示されないよう事前に登録するコマンドはどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "::group::",
+        "explanation": "ログを折りたたむだけだ。"
+      },
+      {
+        "id": "a",
+        "text": "::add-mask::",
+        "explanation": "指定値をログでマスクする。登録前の出力は防げない。"
+      },
+      {
+        "id": "b",
+        "text": "::debug::",
+        "explanation": "デバッグ出力を行う。"
+      },
+      {
+        "id": "c",
+        "text": "::notice::",
+        "explanation": "通知を作る。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "指定値をログでマスクする。登録前の出力は防げない。",
+    "references": [
+      {
+        "title": "Secure use reference",
+        "url": "https://docs.github.com/en/actions/reference/security/secure-use"
+      }
+    ],
+    "tags": [
+      "ログ保護",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0009",
+    "category": "security",
+    "subcategory": "Secrets 管理",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "複数の資格情報を単一 JSON Secret にまとめ、一部だけ取り出す設計のログ保護を改善したい。推奨される保存方法はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "機密値ごとに個別の Secret を作る",
+        "explanation": "構造化データの一部分は元の登録値と一致せず秘匿されない恐れがある。"
+      },
+      {
+        "id": "b",
+        "text": "JSON を YAML に変える",
+        "explanation": "構造化されたままだ。"
+      },
+      {
+        "id": "c",
+        "text": "JSON の空白を除く",
+        "explanation": "部分値との不一致は残る。"
+      },
+      {
+        "id": "d",
+        "text": "JSON を複数行に整形する",
+        "explanation": "個別の値を登録したことにはならない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "構造化データの一部分は元の登録値と一致せず秘匿されない恐れがある。",
+    "references": [
+      {
+        "title": "Secure use reference",
+        "url": "https://docs.github.com/en/actions/reference/security/secure-use"
+      }
+    ],
+    "tags": [
+      "Secrets 管理",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0010",
+    "category": "security",
+    "subcategory": "Self-hosted Runner",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "外部から自由に PR を送れる公開プロジェクトのテストで、社内の永続ランナーへの侵害リスクを下げる第一選択はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "社内ランナーのラベルを非公開にする",
+        "explanation": "ラベルは分離境界ではない。"
+      },
+      {
+        "id": "c",
+        "text": "ジョブのトークンを読取専用にする",
+        "explanation": "ホスト自体への影響は残る。"
+      },
+      {
+        "id": "d",
+        "text": "ジョブ終了時に作業ディレクトリを削除",
+        "explanation": "他の領域への変更は残り得る。"
+      },
+      {
+        "id": "a",
+        "text": "社内ランナーを使わず GitHub ホスト型で実行",
+        "explanation": "外部コードが社内マシンに変更を残す経路を避ける。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "外部コードが社内マシンに変更を残す経路を避ける。",
+    "references": [
+      {
+        "title": "Secure use reference",
+        "url": "https://docs.github.com/en/actions/reference/security/secure-use"
+      }
+    ],
+    "tags": [
+      "Self-hosted Runner",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0011",
+    "category": "security",
+    "subcategory": "Artifact Attestations",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "配布バイナリがどのビルドに由来するかを、利用者が署名付きの情報で確認したい。適切な仕組みは何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "キャッシュキーの固定",
+        "explanation": "生成元の署名にはならない。"
+      },
+      {
+        "id": "d",
+        "text": "実行名への SHA 記載",
+        "explanation": "表示名だけで成果物との対応を証明できない。"
+      },
+      {
+        "id": "a",
+        "text": "ビルド来歴の証明",
+        "explanation": "成果物とその生成元を暗号学的に関連付ける。"
+      },
+      {
+        "id": "b",
+        "text": "Artifact の保持延長",
+        "explanation": "保存期間しか変わらない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "成果物とその生成元を暗号学的に関連付ける。",
+    "references": [
+      {
+        "title": "Artifact attestations",
+        "url": "https://docs.github.com/en/actions/concepts/security/artifact-attestations"
+      }
+    ],
+    "tags": [
+      "Artifact Attestations",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0012",
+    "category": "security",
+    "subcategory": "SBOM",
+    "difficulty": "beginner",
+    "type": "boolean",
+    "question": "Artifact Attestation にはソフトウェア部品表も関連付けられる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "誤り",
+        "explanation": "来歴情報だけに限定されない。"
+      },
+      {
+        "id": "a",
+        "text": "正しい",
+        "explanation": "SBOM を含む証明でビルドの構成部品を伝えられる。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "SBOM を含む証明でビルドの構成部品を伝えられる。",
+    "references": [
+      {
+        "title": "Artifact attestations",
+        "url": "https://docs.github.com/en/actions/concepts/security/artifact-attestations"
+      }
+    ],
+    "tags": [
+      "SBOM",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0013",
+    "category": "security",
+    "subcategory": "キャッシュ",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "同一ブランチ・同一バージョンのキャッシュで主キーが外れた。最初の restore-keys の接頭辞に複数の部分一致がある。完全一致はない。どれが復元されるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "その接頭辞で最新作成のもの",
+        "explanation": "候補キーを順番に調べ、部分一致内では最新を選ぶ。"
+      },
+      {
+        "id": "b",
+        "text": "その接頭辞で最古のもの",
+        "explanation": "古い順ではない。"
+      },
+      {
+        "id": "c",
+        "text": "全接頭辞の中で最新のもの",
+        "explanation": "先に一致した接頭辞が優先される。"
+      },
+      {
+        "id": "d",
+        "text": "一致した全キャッシュの結合",
+        "explanation": "複数の保管物を合成しない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "候補キーを順番に調べ、部分一致内では最新を選ぶ。",
+    "references": [
+      {
+        "title": "Dependency caching reference",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching"
+      }
+    ],
+    "tags": [
+      "キャッシュ",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0014",
+    "category": "security",
+    "subcategory": "Cache 安全性",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "公開リポジトリで依存キャッシュを共有しつつ認証ファイルを守りたい。外部 PR も実行する場合、適切な判断を2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "鍵を含まない依存データだけを保存",
+        "explanation": "共有可能な内容に限定して再取得を減らせる。"
+      },
+      {
+        "id": "c",
+        "text": "キャッシュキーを長い文字列にして鍵も保存",
+        "explanation": "キーの複雑さはアクセス制御にならない。"
+      },
+      {
+        "id": "d",
+        "text": "既定ブランチでのみ鍵入りキャッシュを作成",
+        "explanation": "作成元だけを制限しても PR から参照され得る。"
+      },
+      {
+        "id": "a",
+        "text": "認証ファイルを保存対象から除外",
+        "explanation": "ベースブランチのキャッシュは PR から読める場合がある。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "ベースブランチのキャッシュは PR から読める場合がある。共有可能な内容に限定して再取得を減らせる。",
+    "references": [
+      {
+        "title": "Dependency caching reference",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching"
+      }
+    ],
+    "tags": [
+      "Cache 安全性",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0015",
+    "category": "security",
+    "subcategory": "CODEOWNERS",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "ワークフロー変更を専門チームのレビュー対象にしたい。コード所有者の承認を必須にしたブランチで追加する設定は何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "ランナーグループの追加",
+        "explanation": "実行先の管理用だ。"
+      },
+      {
+        "id": "d",
+        "text": "permissions の read-all",
+        "explanation": "トークン権限の設定でレビュー担当者は決まらない。"
+      },
+      {
+        "id": "a",
+        "text": "CODEOWNERS に /.github/workflows/ とチームを指定",
+        "explanation": "対象ファイルの変更に対して所有者の確認を求められる。"
+      },
+      {
+        "id": "b",
+        "text": "環境の必須レビュー担当者",
+        "explanation": "デプロイ時の承認であり変更のマージ時ではない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "対象ファイルの変更に対して所有者の確認を求められる。",
+    "references": [
+      {
+        "title": "Secure use reference",
+        "url": "https://docs.github.com/en/actions/reference/security/secure-use"
+      }
+    ],
+    "tags": [
+      "CODEOWNERS",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0016",
+    "category": "security",
+    "subcategory": "OIDC 権限",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "OIDC 対応プロバイダーの信頼設定は済んでいる。ジョブで JWT の取得を許可する permissions 項目はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "deployments の write",
+        "explanation": "デプロイ情報を更新する権限だ。"
+      },
+      {
+        "id": "a",
+        "text": "id-token の write",
+        "explanation": "トークン要求を許可する。クラウド資源への書込権そのものは付与しない。"
+      },
+      {
+        "id": "b",
+        "text": "contents の write",
+        "explanation": "コードの書込権限だ。"
+      },
+      {
+        "id": "c",
+        "text": "actions の read",
+        "explanation": "Actions 情報の読取に関係する。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "トークン要求を許可する。クラウド資源への書込権そのものは付与しない。",
+    "references": [
+      {
+        "title": "Configuring OpenID Connect in cloud providers",
+        "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-cloud-providers"
+      }
+    ],
+    "tags": [
+      "OIDC 権限",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0017",
+    "category": "security",
+    "subcategory": "Dependabot",
+    "difficulty": "beginner",
+    "type": "boolean",
+    "question": "通常の Dependabot による pull_request 実行で、同名の Dependabot Secret がなくてもリポジトリの Actions Secret を読み取れる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "誤り",
+        "explanation": "このイベントでは通常の Actions Secret は利用できない。"
+      },
+      {
+        "id": "b",
+        "text": "正しい",
+        "explanation": "自動生成された PR でも資格情報の制限がある。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "このイベントでは通常の Actions Secret は利用できない。",
+    "references": [
+      {
+        "title": "Using secrets in GitHub Actions",
+        "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets"
+      }
+    ],
+    "tags": [
+      "Dependabot",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0018",
+    "category": "security",
+    "subcategory": "Secret 条件分岐",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Secret が存在するときだけステップを動かしたい。安全に条件式を成立させるにはどうするか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "ステップの if に secrets を直接記載",
+        "explanation": "条件式で直接参照できない。"
+      },
+      {
+        "id": "c",
+        "text": "ジョブ要約に値を書いて読む",
+        "explanation": "機密値を外部に出してしまう。"
+      },
+      {
+        "id": "d",
+        "text": "Secret を変数として公開",
+        "explanation": "秘密性を損なう。"
+      },
+      {
+        "id": "a",
+        "text": "ジョブの env に設定しステップの if から参照",
+        "explanation": "直接の secrets 参照を避け、値を出力せずに判定できる。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "直接の secrets 参照を避け、値を出力せずに判定できる。",
+    "references": [
+      {
+        "title": "Using secrets in GitHub Actions",
+        "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets"
+      }
+    ],
+    "tags": [
+      "Secret 条件分岐",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0019",
+    "category": "security",
+    "subcategory": "未設定 Secret",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "存在しない Secret を式で参照した。式の戻り値は何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "数値 0",
+        "explanation": "数値型の値ではない。"
+      },
+      {
+        "id": "d",
+        "text": "Secret 名そのもの",
+        "explanation": "名前に置換する仕様はない。"
+      },
+      {
+        "id": "a",
+        "text": "空文字列",
+        "explanation": "未設定時は空の文字列として評価される。"
+      },
+      {
+        "id": "b",
+        "text": "文字列 null",
+        "explanation": "null という文字列は返らない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "未設定時は空の文字列として評価される。",
+    "references": [
+      {
+        "title": "Using secrets in GitHub Actions",
+        "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets"
+      }
+    ],
+    "tags": [
+      "未設定 Secret",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0020",
+    "category": "security",
+    "subcategory": "資格情報の受け渡し",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "CLI が標準入力とコマンド引数の両方で鍵を受け取れる。プロセス一覧に鍵が残るリスクを減らすにはどうするか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "引数の順序を変える",
+        "explanation": "プロセス一覧から消えない。"
+      },
+      {
+        "id": "a",
+        "text": "標準入力から渡す",
+        "explanation": "引数の一覧や監査記録への露出を避ける。"
+      },
+      {
+        "id": "b",
+        "text": "引数を二重引用符で囲む",
+        "explanation": "シェル展開対策だけでは引数を隠せない。"
+      },
+      {
+        "id": "c",
+        "text": "引数を一重引用符で囲む",
+        "explanation": "実際の引数は閲覧できる場合がある。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "引数の一覧や監査記録への露出を避ける。",
+    "references": [
+      {
+        "title": "Using secrets in GitHub Actions",
+        "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets"
+      }
+    ],
+    "tags": [
+      "資格情報の受け渡し",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0021",
+    "category": "security",
+    "subcategory": "Base64",
+    "difficulty": "beginner",
+    "type": "boolean",
+    "question": "証明書ファイルを Base64 に変換したので、暗号化済みの機密ファイルとして公開リポジトリに保存できる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "誤り",
+        "explanation": "Base64 は可逆な表現変換である。秘密情報なら保護が必要だ。"
+      },
+      {
+        "id": "b",
+        "text": "正しい",
+        "explanation": "デコードに秘密鍵は必要ない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "Base64 は可逆な表現変換である。秘密情報なら保護が必要だ。",
+    "references": [
+      {
+        "title": "Using secrets in GitHub Actions",
+        "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets"
+      }
+    ],
+    "tags": [
+      "Base64",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0022",
+    "category": "security",
+    "subcategory": "漏えい対応",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "稼働中の API キーがジョブログに平文で残った。直接の対処を2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "該当ログを削除",
+        "explanation": "追加の閲覧を抑止する。"
+      },
+      {
+        "id": "c",
+        "text": "再実行だけ行う",
+        "explanation": "以前のログやキーが残る。"
+      },
+      {
+        "id": "d",
+        "text": "Secret 名を変更",
+        "explanation": "発行元のキー自体は有効なままだ。"
+      },
+      {
+        "id": "a",
+        "text": "露出したキーを失効させて再発行",
+        "explanation": "既に閲覧された値の悪用を防ぐ。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "既に閲覧された値の悪用を防ぐ。追加の閲覧を抑止する。",
+    "references": [
+      {
+        "title": "Secure use reference",
+        "url": "https://docs.github.com/en/actions/reference/security/secure-use"
+      }
+    ],
+    "tags": [
+      "漏えい対応",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0023",
+    "category": "security",
+    "subcategory": "サプライチェーン",
+    "difficulty": "advanced",
+    "type": "boolean",
+    "question": "外部アクションの提供者が確認済みで参照先も固定した。導入時にコード監査を省略できるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "できない",
+        "explanation": "固定したコード自体の動作や機密情報の扱いを確認する必要がある。"
+      },
+      {
+        "id": "b",
+        "text": "できる",
+        "explanation": "発行者の身元とコードの安全性は別だ。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "固定したコード自体の動作や機密情報の扱いを確認する必要がある。",
+    "references": [
+      {
+        "title": "Secure use reference",
+        "url": "https://docs.github.com/en/actions/reference/security/secure-use"
+      }
+    ],
+    "tags": [
+      "サプライチェーン",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0024",
+    "category": "security",
+    "subcategory": "証明の検証",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "公開リポジトリ acme/app のバイナリ tool の証明を GitHub CLI で検証するコマンドはどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "gh repo view acme/app",
+        "explanation": "リポジトリ情報を表示する。"
+      },
+      {
+        "id": "a",
+        "text": "gh attestation verify tool -R acme/app",
+        "explanation": "手元の成果物と想定リポジトリを指定して証明を検証する。"
+      },
+      {
+        "id": "b",
+        "text": "gh run view -R acme/app",
+        "explanation": "実行情報の表示にとどまる。"
+      },
+      {
+        "id": "c",
+        "text": "gh release download -R acme/app",
+        "explanation": "配布物の取得用だ。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "手元の成果物と想定リポジトリを指定して証明を検証する。",
+    "references": [
+      {
+        "title": "Using artifact attestations to establish provenance for builds",
+        "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations"
+      }
+    ],
+    "tags": [
+      "証明の検証",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0025",
+    "category": "security",
+    "subcategory": "コンテナ証明",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "コンテナイメージの証明を作る。subject-digest に渡す適切な値は何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "sha256 接頭辞付きのイメージダイジェスト",
+        "explanation": "ビルド結果の内容を特定するハッシュ値を使う。"
+      },
+      {
+        "id": "b",
+        "text": "イメージの latest タグ",
+        "explanation": "移動可能な名前だ。"
+      },
+      {
+        "id": "c",
+        "text": "Git のコミット SHA",
+        "explanation": "ソースとビルド成果物のハッシュは異なる。"
+      },
+      {
+        "id": "d",
+        "text": "Dockerfile のパス",
+        "explanation": "完成したイメージの識別子ではない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "ビルド結果の内容を特定するハッシュ値を使う。",
+    "references": [
+      {
+        "title": "Using artifact attestations to establish provenance for builds",
+        "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations"
+      }
+    ],
+    "tags": [
+      "コンテナ証明",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0026",
+    "category": "security",
+    "subcategory": "ビルド証明",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "GitHub 上でバイナリの証明を作成する。contents の read に加えて公式の基本例で必要な権限を2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "id-token の write",
+        "explanation": "署名に使う OIDC トークンを要求する。"
+      },
+      {
+        "id": "c",
+        "text": "issues の write",
+        "explanation": "証明は Issue に保存しない。"
+      },
+      {
+        "id": "d",
+        "text": "deployments の write",
+        "explanation": "デプロイ記録の作成は不要だ。"
+      },
+      {
+        "id": "a",
+        "text": "attestations の write",
+        "explanation": "証明を記録するために使う。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "証明を記録するために使う。署名に使う OIDC トークンを要求する。",
+    "references": [
+      {
+        "title": "Using artifact attestations to establish provenance for builds",
+        "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations"
+      }
+    ],
+    "tags": [
+      "ビルド証明",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0027",
+    "category": "security",
+    "subcategory": "キャッシュ互換性",
+    "difficulty": "advanced",
+    "type": "multiple",
+    "question": "同一ブランチで同じキーを使っていても、キャッシュバージョンを変え得る情報を2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "ジョブの表示名",
+        "explanation": "パスや圧縮方式を変えない。"
+      },
+      {
+        "id": "d",
+        "text": "実行者の表示名",
+        "explanation": "圧縮互換性とは無関係だ。"
+      },
+      {
+        "id": "a",
+        "text": "保存対象パス",
+        "explanation": "バージョンのメタデータに含まれる。"
+      },
+      {
+        "id": "b",
+        "text": "圧縮ツール",
+        "explanation": "復元互換性の判定に使う。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "バージョンのメタデータに含まれる。復元互換性の判定に使う。",
+    "references": [
+      {
+        "title": "Dependency caching reference",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching"
+      }
+    ],
+    "tags": [
+      "キャッシュ互換性",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0028",
+    "category": "security",
+    "subcategory": "キャッシュ更新",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "依存関係を更新したが同じキーの古いキャッシュが残る。既存エントリを保持したまま新版も登録するにはどうするか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "同じキーのまま再実行する",
+        "explanation": "再実行で内容は置き換わらない。"
+      },
+      {
+        "id": "a",
+        "text": "ロックファイルのハッシュを含む新キーを使う",
+        "explanation": "保存済みの内容は変更不可なので別のキーで作成する。"
+      },
+      {
+        "id": "b",
+        "text": "同じキーで上書き保存する",
+        "explanation": "既存内容は更新できない。"
+      },
+      {
+        "id": "c",
+        "text": "restore-keys の順序だけ変える",
+        "explanation": "主キーが一致する限り古い内容が返る。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "保存済みの内容は変更不可なので別のキーで作成する。",
+    "references": [
+      {
+        "title": "Dependency caching reference",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching"
+      }
+    ],
+    "tags": [
+      "キャッシュ更新",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0029",
+    "category": "security",
+    "subcategory": "PR キャッシュ",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "pull_request 実行が新しく保存したキャッシュをマージ後の既定ブランチから再利用できない。主な理由は何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "PR のマージ ref のスコープに保存される",
+        "explanation": "既定ブランチからその PR 固有のキャッシュにはアクセスできない。"
+      },
+      {
+        "id": "b",
+        "text": "PR では保存そのものができない",
+        "explanation": "マージ ref に保存できる。"
+      },
+      {
+        "id": "c",
+        "text": "マージで全キャッシュが消える",
+        "explanation": "全削除が理由ではない。"
+      },
+      {
+        "id": "d",
+        "text": "キーに PR 番号が必須",
+        "explanation": "キーだけでスコープを越えられない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "既定ブランチからその PR 固有のキャッシュにはアクセスできない。",
+    "references": [
+      {
+        "title": "Dependency caching reference",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching"
+      }
+    ],
+    "tags": [
+      "PR キャッシュ",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0030",
+    "category": "security",
+    "subcategory": "キャッシュ容量",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "容量上限で自動退避が起きている。削除対象を決めるとき何が優先されるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "作成が最も古いもの",
+        "explanation": "昔作成しても最近利用した可能性がある。"
+      },
+      {
+        "id": "c",
+        "text": "ファイルサイズが最大のもの",
+        "explanation": "サイズ順が判定基準ではない。"
+      },
+      {
+        "id": "d",
+        "text": "キーが最も短いもの",
+        "explanation": "キーの長さは利用頻度を示さない。"
+      },
+      {
+        "id": "a",
+        "text": "最終アクセスが最も古いもの",
+        "explanation": "利用されていない期間が長いものから削除する。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "利用されていない期間が長いものから削除する。",
+    "references": [
+      {
+        "title": "Dependency caching reference",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching"
+      }
+    ],
+    "tags": [
+      "キャッシュ容量",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  }
+]

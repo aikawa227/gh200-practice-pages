@@ -1,0 +1,2414 @@
+[
+  {
+    "id": "GH200-EN-0201",
+    "category": "enterprise",
+    "subcategory": "組織の利用範囲",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "Enterprise Cloud 配下で GitHub Actions をまず2組織だけに試験導入する。どのポリシーを選ぶか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Marketplace の作者を限定",
+        "explanation": "利用可能な組織を限定しない。"
+      },
+      {
+        "id": "b",
+        "text": "特定組織で有効化",
+        "explanation": "Enterprise の設定で試験対象だけを選べる。"
+      },
+      {
+        "id": "c",
+        "text": "全組織で有効化",
+        "explanation": "対象外にも開放される。"
+      },
+      {
+        "id": "d",
+        "text": "全組織で無効化",
+        "explanation": "試験対象でも使えない。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "Enterprise の設定で試験対象だけを選べる。",
+    "references": [
+      {
+        "title": "Enforcing policies for GitHub Actions in your enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise"
+      }
+    ],
+    "tags": [
+      "組織の利用範囲",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0202",
+    "category": "enterprise",
+    "subcategory": "管理の委任",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Enterprise で Actions ポリシーを強制しない。組織所有者以外に組織単位のポリシー管理を任せる専用権限はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "チームのメンテナー",
+        "explanation": "チーム管理の役割だ。"
+      },
+      {
+        "id": "b",
+        "text": "組織の請求管理者",
+        "explanation": "費用管理が対象だ。"
+      },
+      {
+        "id": "c",
+        "text": "リポジトリの Write",
+        "explanation": "個別の実装権限だ。"
+      },
+      {
+        "id": "d",
+        "text": "Manage organization Actions policies",
+        "explanation": "組織の Actions 利用方針を制御できる。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "組織の Actions 利用方針を制御できる。",
+    "references": [
+      {
+        "title": "Enforcing policies for GitHub Actions in your enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise"
+      }
+    ],
+    "tags": [
+      "管理の委任",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0203",
+    "category": "enterprise",
+    "subcategory": "CodeQL",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "Enterprise が公開アクションを制限しながら GitHub の CodeQL 既定セットアップを維持したい。設計上正しい判断を2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "対象リポジトリで Actions は有効にする",
+        "explanation": "実行基盤として必要だ。"
+      },
+      {
+        "id": "b",
+        "text": "公開アクション制限の専用例外は不要",
+        "explanation": "CodeQL 既定セットアップはこの制限の影響を受けない。"
+      },
+      {
+        "id": "c",
+        "text": "全 Marketplace を許可する必要がある",
+        "explanation": "既定セットアップにその条件はない。"
+      },
+      {
+        "id": "d",
+        "text": "Actions を全面停止してよい",
+        "explanation": "基盤そのものが使えなくなる。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "実行基盤として必要だ。CodeQL 既定セットアップはこの制限の影響を受けない。",
+    "references": [
+      {
+        "title": "Enforcing policies for GitHub Actions in your enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise"
+      }
+    ],
+    "tags": [
+      "CodeQL",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0204",
+    "category": "enterprise",
+    "subcategory": "Enterprise 限定",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Enterprise 内で定義したアクションだけを許可したところ、一般の CI で actions/checkout の参照が拒否された。なぜか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "CI では利用できない",
+        "explanation": "ジョブの用途に起因しない。"
+      },
+      {
+        "id": "b",
+        "text": "GitHub 製でも自社 Enterprise 外にある",
+        "explanation": "社外を選択許可しない限り対象外だ。"
+      },
+      {
+        "id": "c",
+        "text": "GitHub 製は自己ホスト型専用だ",
+        "explanation": "ホスト型でも使える。"
+      },
+      {
+        "id": "d",
+        "text": "checkout は常に有料だ",
+        "explanation": "料金で判定するルールではない。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "社外を選択許可しない限り対象外だ。",
+    "references": [
+      {
+        "title": "Enforcing policies for GitHub Actions in your enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise"
+      }
+    ],
+    "tags": [
+      "Enterprise 限定",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0205",
+    "category": "enterprise",
+    "subcategory": "発行元の分類",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "外部アクションの例外で Allow actions created by GitHub を選択した。該当する所有組織を2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "actions",
+        "explanation": "公式の対象組織の一つだ。"
+      },
+      {
+        "id": "b",
+        "text": "github-linguist",
+        "explanation": "名前が似ていても別の所有組織だ。"
+      },
+      {
+        "id": "c",
+        "text": "github",
+        "explanation": "こちらが所有するアクションも含む。"
+      },
+      {
+        "id": "d",
+        "text": "octokit",
+        "explanation": "対象の2組織に含まれない。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "c"
+    ],
+    "explanation": "公式の対象組織の一つだ。こちらが所有するアクションも含む。",
+    "references": [
+      {
+        "title": "Enforcing policies for GitHub Actions in your enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise"
+      }
+    ],
+    "tags": [
+      "発行元の分類",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0206",
+    "category": "enterprise",
+    "subcategory": "Marketplace 制限",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "自社外は Marketplace の確認済み作成者によるアクションだけを許可したい。最も直接的な例外はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Enterprise 内のみ許可",
+        "explanation": "外部の確認済み提供元も対象外だ。"
+      },
+      {
+        "id": "b",
+        "text": "Allow actions created by GitHub",
+        "explanation": "対象を GitHub 製に絞りすぎる。"
+      },
+      {
+        "id": "c",
+        "text": "Allow Marketplace actions by verified creators",
+        "explanation": "登録先と作成者の確認状態で絞る。"
+      },
+      {
+        "id": "d",
+        "text": "Allow all actions",
+        "explanation": "未確認の作成者も許可する。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "登録先と作成者の確認状態で絞る。",
+    "references": [
+      {
+        "title": "Enforcing policies for GitHub Actions in your enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise"
+      }
+    ],
+    "tags": [
+      "Marketplace 制限",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0207",
+    "category": "enterprise",
+    "subcategory": "ローカルアクション",
+    "difficulty": "advanced",
+    "type": "boolean",
+    "question": "ワークフローがすでにランナーにある ./ci/action を uses で参照している。Enterprise の公開アクション許可リストだけでこのローカル参照を禁止できるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "できない",
+        "explanation": "ランナーファイルシステム上の ./ 参照はこの制限の対象外だ。"
+      },
+      {
+        "id": "b",
+        "text": "できる",
+        "explanation": "外部リポジトリの許可制御をローカルパスには適用しない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "ランナーファイルシステム上の ./ 参照はこの制限の対象外だ。",
+    "references": [
+      {
+        "title": "Enforcing policies for GitHub Actions in your enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise"
+      }
+    ],
+    "tags": [
+      "ローカルアクション",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0208",
+    "category": "enterprise",
+    "subcategory": "依存ロック",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "依存ロックファイルが適用されたワークフローで、YAML と許可リストはともに外部アクションの同じタグを指定した。他の例外がなく照合に失敗する。妥当な理由と最も限定的な対処を2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "提供元の全リポジトリを許可する",
+        "explanation": "必要な範囲より広い。"
+      },
+      {
+        "id": "b",
+        "text": "ロック済み依存は SHA で照合される",
+        "explanation": "可変タグとの対応は保証できない。"
+      },
+      {
+        "id": "c",
+        "text": "同じタグを二重に登録する",
+        "explanation": "照合の形式は変わらない。"
+      },
+      {
+        "id": "d",
+        "text": "ロックされた SHA そのものを許可する",
+        "explanation": "承認したコードに範囲を絞れる。"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "d"
+    ],
+    "explanation": "可変タグとの対応は保証できない。承認したコードに範囲を絞れる。",
+    "references": [
+      {
+        "title": "Enforcing policies for GitHub Actions in your enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise"
+      }
+    ],
+    "tags": [
+      "依存ロック",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0209",
+    "category": "enterprise",
+    "subcategory": "依存ロック",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "完全長 SHA を必須とする Enterprise で、ワークフローの外部依存の一部だけが依存ロックファイルに含まれている。必須条件の判定はどうなるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ロック外では短縮 SHA でよい",
+        "explanation": "完全長の条件が残る。"
+      },
+      {
+        "id": "b",
+        "text": "ロック済みも必ず YAML を書き換える",
+        "explanation": "ロック済み SHA で満たせる。"
+      },
+      {
+        "id": "c",
+        "text": "全依存が自動で免除",
+        "explanation": "未収録分は対象だ。"
+      },
+      {
+        "id": "d",
+        "text": "ロック外のアクションは明示的な SHA が必要",
+        "explanation": "ロック済みのものだけがロック側の SHA で条件を満たす。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "ロック済みのものだけがロック側の SHA で条件を満たす。",
+    "references": [
+      {
+        "title": "Enforcing policies for GitHub Actions in your enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise"
+      }
+    ],
+    "tags": [
+      "依存ロック",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0210",
+    "category": "enterprise",
+    "subcategory": "集中管理",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "全組織でリポジトリ単位の自己ホスト型ランナー作成を禁止した。組織で集中管理し利用許可済みの自己ホスト型は引き続き使えるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "使えない",
+        "explanation": "自己ホスト型全体を止める設定ではない。"
+      },
+      {
+        "id": "b",
+        "text": "使える",
+        "explanation": "リポジトリ単位の作成禁止は組織・Enterprise レベルの利用と区別される。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "リポジトリ単位の作成禁止は組織・Enterprise レベルの利用と区別される。",
+    "references": [
+      {
+        "title": "Enforcing policies for GitHub Actions in your enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise"
+      }
+    ],
+    "tags": [
+      "集中管理",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0211",
+    "category": "enterprise",
+    "subcategory": "管理対象ユーザー",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "Enterprise Managed Users を採用している。管理対象ユーザー所有のリポジトリにだけ自己ホスト型の新規作成を禁止したい。どれを選ぶか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "標準ホスト型を無効化",
+        "explanation": "自己ホスト型の作成を止めない。"
+      },
+      {
+        "id": "b",
+        "text": "Disable in all EMU repositories",
+        "explanation": "管理対象アカウント所有のものに限定できる。"
+      },
+      {
+        "id": "c",
+        "text": "カスタムイメージを無効化",
+        "explanation": "登録先の制御ではない。"
+      },
+      {
+        "id": "d",
+        "text": "Disable for all organizations",
+        "explanation": "組織のリポジトリにまで及ぶ。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "管理対象アカウント所有のものに限定できる。",
+    "references": [
+      {
+        "title": "Enforcing policies for GitHub Actions in your enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise"
+      }
+    ],
+    "tags": [
+      "管理対象ユーザー",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0212",
+    "category": "enterprise",
+    "subcategory": "Runner 統制",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Enterprise で標準 GitHub ホスト型ランナーを無効にし、実行基盤のアクセス制御を統一したい。移行後の実行先はどう管理するか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "各ステップに実行先 URL を書く",
+        "explanation": "ジョブのルーティング方法ではない。"
+      },
+      {
+        "id": "b",
+        "text": "ランナーグループを通す",
+        "explanation": "利用範囲を管理した基盤へジョブを送る。"
+      },
+      {
+        "id": "c",
+        "text": "既定のブランチでだけ標準型を使う",
+        "explanation": "ブランチによる例外ではない。"
+      },
+      {
+        "id": "d",
+        "text": "ubuntu-latest のままにする",
+        "explanation": "標準ランナーは無効になる。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "利用範囲を管理した基盤へジョブを送る。",
+    "references": [
+      {
+        "title": "Enforcing policies for GitHub Actions in your enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise"
+      }
+    ],
+    "tags": [
+      "Runner 統制",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0213",
+    "category": "enterprise",
+    "subcategory": "マルチクラウド",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "対象 Linux ジョブの可用性向上のため Enterprise でマルチクラウドを有効にする。既存の Azure 前提の運用について正しい判断を2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "既存ラベルと構文は継続利用できる",
+        "explanation": "実行基盤が増えても専用ラベルへの変更は不要だ。"
+      },
+      {
+        "id": "b",
+        "text": "全ランナーの IP が自動的に固定される",
+        "explanation": "可用性と静的割当は別機能だ。"
+      },
+      {
+        "id": "c",
+        "text": "全ジョブを Windows に移す",
+        "explanation": "対象 Linux の改善にならない。"
+      },
+      {
+        "id": "d",
+        "text": "必要なネットワークの許可範囲を再点検する",
+        "explanation": "Azure のアドレスだけでは届かない可能性がある。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "d"
+    ],
+    "explanation": "実行基盤が増えても専用ラベルへの変更は不要だ。Azure のアドレスだけでは届かない可能性がある。",
+    "references": [
+      {
+        "title": "Enforcing policies for GitHub Actions in your enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise"
+      }
+    ],
+    "tags": [
+      "マルチクラウド",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0214",
+    "category": "enterprise",
+    "subcategory": "カスタムイメージ",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "Enterprise 配下で将来作成する組織にも自動でカスタムイメージの作成と利用を認める。設定はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "静的 IP を有効",
+        "explanation": "イメージ利用権とは異なる。"
+      },
+      {
+        "id": "b",
+        "text": "全組織で無効",
+        "explanation": "現行組織も使えない。"
+      },
+      {
+        "id": "c",
+        "text": "現在の全組織を個別選択",
+        "explanation": "新規組織は一覧に含まれない。"
+      },
+      {
+        "id": "d",
+        "text": "全組織で有効",
+        "explanation": "後から作成される組織も含む。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "後から作成される組織も含む。",
+    "references": [
+      {
+        "title": "Enforcing policies for GitHub Actions in your enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise"
+      }
+    ],
+    "tags": [
+      "カスタムイメージ",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0215",
+    "category": "enterprise",
+    "subcategory": "イメージ数",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "カスタムイメージの Maximum versions per image を超えた。未使用の版が複数ある場合、どれが自動削除の優先対象か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ファイルサイズが最大の版",
+        "explanation": "版数管理であり容量順ではない。"
+      },
+      {
+        "id": "b",
+        "text": "未使用の中で最古の版",
+        "explanation": "上限を守るため古い未使用版から削除する。"
+      },
+      {
+        "id": "c",
+        "text": "利用中の最新の版",
+        "explanation": "稼働中の最新版を優先しない。"
+      },
+      {
+        "id": "d",
+        "text": "最も新しい未使用版",
+        "explanation": "古いものが優先される。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "上限を守るため古い未使用版から削除する。",
+    "references": [
+      {
+        "title": "Enforcing policies for GitHub Actions in your enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise"
+      }
+    ],
+    "tags": [
+      "イメージ数",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0216",
+    "category": "enterprise",
+    "subcategory": "未使用イメージ",
+    "difficulty": "advanced",
+    "type": "boolean",
+    "question": "カスタムイメージのある版をプールへ割り当てたまま長期間ジョブを実行していない。Unused version retention に対して使用中と見なされるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "見なされない",
+        "explanation": "割当だけでは足りず実際に利用されない版は未使用扱いだ。"
+      },
+      {
+        "id": "b",
+        "text": "見なされる",
+        "explanation": "プールへの紐づけは保持の保証にならない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "割当だけでは足りず実際に利用されない版は未使用扱いだ。",
+    "references": [
+      {
+        "title": "Enforcing policies for GitHub Actions in your enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise"
+      }
+    ],
+    "tags": [
+      "未使用イメージ",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0217",
+    "category": "enterprise",
+    "subcategory": "イメージ寿命",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "カスタムイメージが Maximum version age の超過だけで利用できない。削除されていない版を再び利用可能にするポリシー変更は何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "未使用の保持期限だけ延ばす",
+        "explanation": "利用頻度を制御する別条件だ。"
+      },
+      {
+        "id": "b",
+        "text": "許容範囲内で最大経過日数を引き上げる",
+        "explanation": "古すぎて無効になった版は期限を緩めると利用可能になる。"
+      },
+      {
+        "id": "c",
+        "text": "保持バージョン数だけ増やす",
+        "explanation": "作成日からの年齢条件は残る。"
+      },
+      {
+        "id": "d",
+        "text": "キャッシュ容量を増やす",
+        "explanation": "イメージ年齢に影響しない。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "古すぎて無効になった版は期限を緩めると利用可能になる。",
+    "references": [
+      {
+        "title": "Enforcing policies for GitHub Actions in your enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise"
+      }
+    ],
+    "tags": [
+      "イメージ寿命",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0218",
+    "category": "enterprise",
+    "subcategory": "保持範囲",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "上位制約はない。ビルドログを180日保持したい。GitHub.com の公開・非公開リポジトリで設定可能なのはどちらか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "公開だけ",
+        "explanation": "公開側のほうが短い。"
+      },
+      {
+        "id": "b",
+        "text": "非公開だけ",
+        "explanation": "非公開では400日まで、公開では90日まで設定可能だ。"
+      },
+      {
+        "id": "c",
+        "text": "どちらも不可",
+        "explanation": "非公開は90日を超えられる。"
+      },
+      {
+        "id": "d",
+        "text": "どちらも可能",
+        "explanation": "公開の上限を超える。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "非公開では400日まで、公開では90日まで設定可能だ。",
+    "references": [
+      {
+        "title": "Managing GitHub Actions settings for a repository",
+        "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository"
+      }
+    ],
+    "tags": [
+      "保持範囲",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0219",
+    "category": "enterprise",
+    "subcategory": "保持の遡及",
+    "difficulty": "beginner",
+    "type": "boolean",
+    "question": "リポジトリの Artifact とログ保持を90日から10日に短縮した。20日前に作成した既存ログはこの変更で直ちに削除されるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "される",
+        "explanation": "過去に遡及して期限を計算し直さない。"
+      },
+      {
+        "id": "b",
+        "text": "されない",
+        "explanation": "期間の変更は新規作成分に適用される。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "期間の変更は新規作成分に適用される。",
+    "references": [
+      {
+        "title": "Managing GitHub Actions settings for a repository",
+        "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository"
+      }
+    ],
+    "tags": [
+      "保持の遡及",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0220",
+    "category": "enterprise",
+    "subcategory": "チェック履歴",
+    "difficulty": "advanced",
+    "type": "boolean",
+    "question": "2026年10月以降の Enterprise でチェックとコミットステータスの保持方針を設定する。外部連携が作成したステータスは対象になるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "なる",
+        "explanation": "保持対象は Actions が作成したデータに限定されない。"
+      },
+      {
+        "id": "b",
+        "text": "ならない",
+        "explanation": "作成者が外部というだけでは対象外にならない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "保持対象は Actions が作成したデータに限定されない。",
+    "references": [
+      {
+        "title": "Enforcing policies for GitHub Actions in your enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise"
+      }
+    ],
+    "tags": [
+      "チェック履歴",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0221",
+    "category": "enterprise",
+    "subcategory": "データ保持",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "Enterprise の internal リポジトリでワークフローのログとキャッシュをそれぞれ390日保持したい。設定可能な期間の上限からどの判断になるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "キャッシュだけ可能",
+        "explanation": "キャッシュの上限の方が短い。"
+      },
+      {
+        "id": "b",
+        "text": "両方可能",
+        "explanation": "390日は365日を超える。"
+      },
+      {
+        "id": "c",
+        "text": "どちらも最大90日",
+        "explanation": "公開リポジトリの制限と異なる。"
+      },
+      {
+        "id": "d",
+        "text": "ログだけ可能",
+        "explanation": "ログは400日まで、キャッシュは365日までだ。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "ログは400日まで、キャッシュは365日までだ。",
+    "references": [
+      {
+        "title": "Enforcing policies for GitHub Actions in your enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise"
+      }
+    ],
+    "tags": [
+      "データ保持",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0222",
+    "category": "enterprise",
+    "subcategory": "キャッシュ容量",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Enterprise のキャッシュ上限を既定の10 GB から引き上げた。どの単位の上限を変更したのか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "単一のキーごと",
+        "explanation": "エントリ単体のサイズではない。"
+      },
+      {
+        "id": "b",
+        "text": "リポジトリごと",
+        "explanation": "各リポジトリの退避基準となる容量だ。"
+      },
+      {
+        "id": "c",
+        "text": "個々のジョブごと",
+        "explanation": "ジョブ終了で枠は初期化されない。"
+      },
+      {
+        "id": "d",
+        "text": "組織全体の合計",
+        "explanation": "組織間で奪い合う共通容量ではない。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "各リポジトリの退避基準となる容量だ。",
+    "references": [
+      {
+        "title": "Enforcing policies for GitHub Actions in your enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise"
+      }
+    ],
+    "tags": [
+      "キャッシュ容量",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0223",
+    "category": "enterprise",
+    "subcategory": "利用料金",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "非公開リポジトリで外部コラボレーターが課金対象の Actions を起動した。使用料は誰に帰属するか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "最終コミットの作者",
+        "explanation": "作成者の情報は帰属先を決めない。"
+      },
+      {
+        "id": "b",
+        "text": "起動者",
+        "explanation": "クリックした個人への請求ではない。"
+      },
+      {
+        "id": "c",
+        "text": "リポジトリ所有者",
+        "explanation": "操作を行った人ではなく所有アカウントに帰属する。"
+      },
+      {
+        "id": "d",
+        "text": "承認者",
+        "explanation": "承認自体は支払先を変えない。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "操作を行った人ではなく所有アカウントに帰属する。",
+    "references": [
+      {
+        "title": "GitHub Actions billing",
+        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+      }
+    ],
+    "tags": [
+      "利用料金",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0224",
+    "category": "enterprise",
+    "subcategory": "容量の共有",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Actions の Artifact を減らすと同じ無料ストレージ枠を空けられるサービスはどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Actions キャッシュ",
+        "explanation": "別枠で管理される。"
+      },
+      {
+        "id": "b",
+        "text": "大規模ランナーのカスタムイメージ",
+        "explanation": "独自のストレージ枠だ。"
+      },
+      {
+        "id": "c",
+        "text": "Actions の計算時間",
+        "explanation": "ストレージとは別の利用項目だ。"
+      },
+      {
+        "id": "d",
+        "text": "GitHub Packages",
+        "explanation": "Artifact と共通のストレージ枠を使う。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "Artifact と共通のストレージ枠を使う。",
+    "references": [
+      {
+        "title": "GitHub Actions billing",
+        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+      }
+    ],
+    "tags": [
+      "容量の共有",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0225",
+    "category": "enterprise",
+    "subcategory": "利用量確認",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "不要な Artifact を削除した直後に使用量レポートの表示が変わらない。反映の目安はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "次の課金月のみ",
+        "explanation": "当月にも更新される。"
+      },
+      {
+        "id": "b",
+        "text": "必ず1秒以内",
+        "explanation": "表示はリアルタイム保証ではない。"
+      },
+      {
+        "id": "c",
+        "text": "次にジョブが走るまで永久に変わらない",
+        "explanation": "更新は新規実行を要件としない。"
+      },
+      {
+        "id": "d",
+        "text": "6〜12時間",
+        "explanation": "使用量データには更新の遅延がある。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "使用量データには更新の遅延がある。",
+    "references": [
+      {
+        "title": "GitHub Actions billing",
+        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+      }
+    ],
+    "tags": [
+      "利用量確認",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0226",
+    "category": "enterprise",
+    "subcategory": "新規貢献者",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "公開リポジトリで全初回貢献者にフォーク PR の実行承認を要求する設定だ。以前に誤字修正の PR がマージされた外部ユーザーは、今回もこの規則で承認が必要か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "必要",
+        "explanation": "修正の規模は初回の判定基準ではない。"
+      },
+      {
+        "id": "b",
+        "text": "不要",
+        "explanation": "そのリポジトリでマージ済みの実績がある。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "そのリポジトリでマージ済みの実績がある。",
+    "references": [
+      {
+        "title": "Managing GitHub Actions settings for a repository",
+        "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository"
+      }
+    ],
+    "tags": [
+      "新規貢献者",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0227",
+    "category": "enterprise",
+    "subcategory": "外部承認",
+    "difficulty": "advanced",
+    "type": "boolean",
+    "question": "公開リポジトリへ初めて PR を出す外部ユーザーだが GitHub の利用歴は長い。承認対象が「GitHub を始めたばかりの初回貢献者」の場合はどう判定するか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "対象になる",
+        "explanation": "リポジトリで初回という条件だけでは足りない。"
+      },
+      {
+        "id": "b",
+        "text": "この設定では対象外",
+        "explanation": "GitHub でも新規という条件に合わない。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "GitHub でも新規という条件に合わない。",
+    "references": [
+      {
+        "title": "Managing GitHub Actions settings for a repository",
+        "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository"
+      }
+    ],
+    "tags": [
+      "外部承認",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0228",
+    "category": "enterprise",
+    "subcategory": "承認の境界",
+    "difficulty": "advanced",
+    "type": "boolean",
+    "question": "公開リポジトリで全外部貢献者のフォーク PR に実行承認を必須化した。対象ブランチの pull_request_target にもこの承認制限が適用されるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "される",
+        "explanation": "通常の PR ワークフローと同じ制限とは限らない。"
+      },
+      {
+        "id": "b",
+        "text": "されない",
+        "explanation": "ベースブランチの文脈で動くため、この承認設定には依存しない。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "ベースブランチの文脈で動くため、この承認設定には依存しない。",
+    "references": [
+      {
+        "title": "Managing GitHub Actions settings for a repository",
+        "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository"
+      }
+    ],
+    "tags": [
+      "承認の境界",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0229",
+    "category": "enterprise",
+    "subcategory": "承認期限",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "公開フォーク由来の実行が、保守担当者の承認を得ないまま31日経過した。標準の処理は何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "自動で成功",
+        "explanation": "承認があったとは見なさない。"
+      },
+      {
+        "id": "b",
+        "text": "無期限に待機",
+        "explanation": "期限がある。"
+      },
+      {
+        "id": "c",
+        "text": "期限切れで失敗扱い",
+        "explanation": "30日超の承認待ちは失効し注記が付く。"
+      },
+      {
+        "id": "d",
+        "text": "無承認で開始",
+        "explanation": "期限は自動実行を許さない。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "30日超の承認待ちは失効し注記が付く。",
+    "references": [
+      {
+        "title": "Approving workflow runs from forks",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/approve-runs-from-forks"
+      }
+    ],
+    "tags": [
+      "承認期限",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0230",
+    "category": "enterprise",
+    "subcategory": "実行レビュー",
+    "difficulty": "beginner",
+    "type": "multiple",
+    "question": "公開フォークからの実行が承認待ちだ。保守者が承認する前に行う確認を2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "環境レビュー担当者なら Write 不要と判断",
+        "explanation": "別の承認制度だ。"
+      },
+      {
+        "id": "b",
+        "text": "リポジトリへの Write 権限を確認",
+        "explanation": "実行を承認する側に必要だ。"
+      },
+      {
+        "id": "c",
+        "text": "PR の変更内容とワークフロー差分を点検",
+        "explanation": "実際に動く処理を確認する。"
+      },
+      {
+        "id": "d",
+        "text": "PR タイトルだけで承認",
+        "explanation": "変更されたコードを確認できない。"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "c"
+    ],
+    "explanation": "実行を承認する側に必要だ。実際に動く処理を確認する。",
+    "references": [
+      {
+        "title": "Approving workflow runs from forks",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/approve-runs-from-forks"
+      }
+    ],
+    "tags": [
+      "実行レビュー",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0231",
+    "category": "enterprise",
+    "subcategory": "非公開フォーク",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "非公開リポジトリで Run workflows from fork pull requests だけを有効にした。追加の権限付与をしていない場合の既定を2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "通常の Secret は利用不可",
+        "explanation": "鍵を渡す設定とは別だ。"
+      },
+      {
+        "id": "b",
+        "text": "読取専用 GITHUB_TOKEN",
+        "explanation": "書き込みの許可は別に設定する。"
+      },
+      {
+        "id": "c",
+        "text": "書込可能な GITHUB_TOKEN",
+        "explanation": "実行の許可だけでは付与されない。"
+      },
+      {
+        "id": "d",
+        "text": "全 Secret を自動で継承",
+        "explanation": "明示的な送信許可をしていない。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "書き込みの許可は別に設定する。鍵を渡す設定とは別だ。",
+    "references": [
+      {
+        "title": "Managing GitHub Actions settings for a repository",
+        "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository"
+      }
+    ],
+    "tags": [
+      "非公開フォーク",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0232",
+    "category": "enterprise",
+    "subcategory": "フォーク統制",
+    "difficulty": "advanced",
+    "type": "boolean",
+    "question": "Enterprise で非公開のフォーク PR ワークフローを許可した。機密性の高い組織だけが無効化することは可能か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "不可能",
+        "explanation": "上位の許可は下位に実行を強制しない。"
+      },
+      {
+        "id": "b",
+        "text": "可能",
+        "explanation": "上位の許可を下位でさらに制限できる。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "上位の許可を下位でさらに制限できる。",
+    "references": [
+      {
+        "title": "Enforcing policies for GitHub Actions in your enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise"
+      }
+    ],
+    "tags": [
+      "フォーク統制",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0233",
+    "category": "enterprise",
+    "subcategory": "組織利用 API",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "組織の Actions 設定を REST から更新し、一部のリポジトリだけで実行を認めたい。最初に設定するフィールドと値はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "enabled_repositories を none",
+        "explanation": "全リポジトリで停止する。"
+      },
+      {
+        "id": "b",
+        "text": "enabled_repositories を selected",
+        "explanation": "実行できるリポジトリの範囲を選択式にする。"
+      },
+      {
+        "id": "c",
+        "text": "allowed_actions を local_only",
+        "explanation": "実行元の選択ではない。"
+      },
+      {
+        "id": "d",
+        "text": "allowed_actions を selected",
+        "explanation": "利用する部品の制限だ。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "実行できるリポジトリの範囲を選択式にする。",
+    "references": [
+      {
+        "title": "REST API endpoints for GitHub Actions permissions",
+        "url": "https://docs.github.com/en/rest/actions/permissions"
+      }
+    ],
+    "tags": [
+      "組織利用 API",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0234",
+    "category": "enterprise",
+    "subcategory": "保持設定 API",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "組織の Artifact とログ保持を REST で30日にする。PUT /orgs/acme/actions/permissions/artifact-and-log-retention の本文で指定するものはどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "expires_at に日付",
+        "explanation": "リポジトリ単位の保持期間の指定ではない。"
+      },
+      {
+        "id": "b",
+        "text": "days に整数30",
+        "explanation": "この API の必須フィールドだ。"
+      },
+      {
+        "id": "c",
+        "text": "days に文字列30d",
+        "explanation": "整数の代わりに単位を含んでいる。"
+      },
+      {
+        "id": "d",
+        "text": "retention-days に整数30",
+        "explanation": "アップロードアクション側の入力名だ。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "この API の必須フィールドだ。",
+    "references": [
+      {
+        "title": "REST API endpoints for GitHub Actions permissions",
+        "url": "https://docs.github.com/en/rest/actions/permissions"
+      }
+    ],
+    "tags": [
+      "保持設定 API",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0235",
+    "category": "enterprise",
+    "subcategory": "approval_policy",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "組織の公開フォーク承認 API で、過去に貢献歴のある人も含めたすべての外部貢献者を対象にしたい。approval_policy には何を渡すか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "first_time_contributors_new_to_github",
+        "explanation": "GitHub 自体の新規条件も付く。"
+      },
+      {
+        "id": "b",
+        "text": "selected",
+        "explanation": "アクション許可先などに使う列挙値だ。"
+      },
+      {
+        "id": "c",
+        "text": "first_time_contributors",
+        "explanation": "既存貢献者を除外してしまう。"
+      },
+      {
+        "id": "d",
+        "text": "all_external_contributors",
+        "explanation": "初回かどうかに依存しない。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "初回かどうかに依存しない。",
+    "references": [
+      {
+        "title": "REST API endpoints for GitHub Actions permissions",
+        "url": "https://docs.github.com/en/rest/actions/permissions"
+      }
+    ],
+    "tags": [
+      "approval_policy",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0236",
+    "category": "enterprise",
+    "subcategory": "フォーク設定 API",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "組織の非公開フォーク用 API で、承認を経てテストを動かすが書込トークンも鍵も配布しない。両方の配布設定は false のまま、true にすべきものを2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "require_approval_for_fork_pr_workflows",
+        "explanation": "実行前の承認を要求する。"
+      },
+      {
+        "id": "b",
+        "text": "run_workflows_from_fork_pull_requests",
+        "explanation": "フォーク PR の実行そのものを許可する。"
+      },
+      {
+        "id": "c",
+        "text": "send_secrets_and_variables",
+        "explanation": "不要な機密情報などを渡す。"
+      },
+      {
+        "id": "d",
+        "text": "send_write_tokens_to_workflows",
+        "explanation": "求めていない書込権を付与する。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "フォーク PR の実行そのものを許可する。実行前の承認を要求する。",
+    "references": [
+      {
+        "title": "REST API endpoints for GitHub Actions permissions",
+        "url": "https://docs.github.com/en/rest/actions/permissions"
+      }
+    ],
+    "tags": [
+      "フォーク設定 API",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0237",
+    "category": "enterprise",
+    "subcategory": "既定トークン",
+    "difficulty": "beginner",
+    "type": "multiple",
+    "question": "Enterprise の既定トークン権限を Read repository contents and packages permissions にした。既定で読み取れるスコープを2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "packages",
+        "explanation": "パッケージの読取を含む。"
+      },
+      {
+        "id": "b",
+        "text": "contents",
+        "explanation": "リポジトリ内容を読み取る。"
+      },
+      {
+        "id": "c",
+        "text": "deployments",
+        "explanation": "追加の指定が必要だ。"
+      },
+      {
+        "id": "d",
+        "text": "issues",
+        "explanation": "この既定値では付かない。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "リポジトリ内容を読み取る。パッケージの読取を含む。",
+    "references": [
+      {
+        "title": "Enforcing policies for GitHub Actions in your enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise"
+      }
+    ],
+    "tags": [
+      "既定トークン",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0238",
+    "category": "enterprise",
+    "subcategory": "既定権限と明示指定",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "Enterprise が既定を contents と packages の読取に制限した。他の制約のない通常の push で1ジョブだけ Issue を作りたい。適切な判断を2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "下位組織で既定を広い権限にはできない",
+        "explanation": "上位の既定設定が制約する。"
+      },
+      {
+        "id": "b",
+        "text": "対象ジョブで permissions に issues の write を明示できる",
+        "explanation": "既定値と個別指定は区別される。"
+      },
+      {
+        "id": "c",
+        "text": "必ず個人 PAT を保存する",
+        "explanation": "個別のトークン権限指定が使える。"
+      },
+      {
+        "id": "d",
+        "text": "全リポジトリの既定を変更する必要がある",
+        "explanation": "必要なジョブだけに設定できる。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "上位の既定設定が制約する。既定値と個別指定は区別される。",
+    "references": [
+      {
+        "title": "Enforcing policies for GitHub Actions in your enterprise",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise"
+      }
+    ],
+    "tags": [
+      "既定権限と明示指定",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0239",
+    "category": "enterprise",
+    "subcategory": "共有の両端",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "同じ組織の非公開リポジトリ A から非公開 B の再利用ワークフローを呼ぶ。アクセスのために点検する両側の設定を2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "A の Pages 公開範囲",
+        "explanation": "静的サイトの公開設定だ。"
+      },
+      {
+        "id": "b",
+        "text": "B の Issue 作成権限",
+        "explanation": "ワークフロー配布とは別だ。"
+      },
+      {
+        "id": "c",
+        "text": "B の Access ポリシー",
+        "explanation": "呼出元への共有が必要だ。"
+      },
+      {
+        "id": "d",
+        "text": "A の Actions 使用ポリシー",
+        "explanation": "呼出先の利用が許可されている必要がある。"
+      }
+    ],
+    "correctAnswers": [
+      "c",
+      "d"
+    ],
+    "explanation": "呼出先の利用が許可されている必要がある。呼出元への共有が必要だ。",
+    "references": [
+      {
+        "title": "Reusing workflow configurations",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "共有の両端",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0240",
+    "category": "enterprise",
+    "subcategory": "組織移管",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "共通ワークフローのリポジトリを別の所有者へ移した。ブラウザでは旧 URL から転送される。利用側の uses はどうするか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "タイムアウトを延ばす",
+        "explanation": "参照先の解決方法は変わらない。"
+      },
+      {
+        "id": "b",
+        "text": "旧 URL のままにする",
+        "explanation": "Web ブラウザの転送を前提にできない。"
+      },
+      {
+        "id": "c",
+        "text": "タグ名だけ変更する",
+        "explanation": "古い所有者を参照したままだ。"
+      },
+      {
+        "id": "d",
+        "text": "新しい所有者とパスに直す",
+        "explanation": "Actions はこれらの参照のリダイレクトに対応しない。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "Actions はこれらの参照のリダイレクトに対応しない。",
+    "references": [
+      {
+        "title": "Reusing workflow configurations",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "組織移管",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0241",
+    "category": "enterprise",
+    "subcategory": "再利用の深さ",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "起点を1階層目として、各ワークフローが次の1件だけを呼ぶ。循環なしで再利用の呼び出しを直列に何回まで重ねられるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "3回",
+        "explanation": "現在の階層上限より少ない。"
+      },
+      {
+        "id": "b",
+        "text": "10回",
+        "explanation": "起点を含めると11階層になる。"
+      },
+      {
+        "id": "c",
+        "text": "50回",
+        "explanation": "一意な呼出先総数と深さは異なる。"
+      },
+      {
+        "id": "d",
+        "text": "9回",
+        "explanation": "起点を含めた最大10階層に相当する。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "起点を含めた最大10階層に相当する。",
+    "references": [
+      {
+        "title": "Reusing workflow configurations",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "再利用の深さ",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0242",
+    "category": "enterprise",
+    "subcategory": "再利用の総数",
+    "difficulty": "exam",
+    "type": "single",
+    "question": "起点から異なる再利用ワークフロー10本を呼び、各々がさらに固有の別ワークフロー5本を呼ぶ。重複はない。上限に照らしてどの判断になるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "合計60本で上限超過",
+        "explanation": "ネストを含む一意な参照先は50本までだ。"
+      },
+      {
+        "id": "b",
+        "text": "起点も含めた61本がカウント対象",
+        "explanation": "起点は呼ばれたワークフローではない。"
+      },
+      {
+        "id": "c",
+        "text": "末端の50本だけなので可能",
+        "explanation": "中間の10本も対象だ。"
+      },
+      {
+        "id": "d",
+        "text": "直接の10本だけなので可能",
+        "explanation": "子孫も数える。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "ネストを含む一意な参照先は50本までだ。",
+    "references": [
+      {
+        "title": "Reusing workflow configurations",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "再利用の総数",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0243",
+    "category": "enterprise",
+    "subcategory": "共有値",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "呼出元のワークフロー直下に env で REGION を定義した。共通ワークフローで同値を使いたい。両側の複数ファイルで共有できる選択は何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "共通側で常に inputs.REGION を参照",
+        "explanation": "入力として渡していない。"
+      },
+      {
+        "id": "b",
+        "text": "組織の構成変数を vars で参照",
+        "explanation": "呼出元が使える変数ならファイルをまたいで共有できる。"
+      },
+      {
+        "id": "c",
+        "text": "呼出元で GITHUB_ENV に書くだけ",
+        "explanation": "同一ジョブの後続ステップ向けだ。"
+      },
+      {
+        "id": "d",
+        "text": "呼出元の env が自動伝播すると考える",
+        "explanation": "別のワークフローには継承されない。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "呼出元が使える変数ならファイルをまたいで共有できる。",
+    "references": [
+      {
+        "title": "Reusing workflow configurations",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "共有値",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0244",
+    "category": "enterprise",
+    "subcategory": "呼び出し構文",
+    "difficulty": "advanced",
+    "type": "multiple",
+    "question": "再利用ワークフローを jobs.deploy.uses で呼ぶ。この deploy ジョブ自身で併用できるキーを2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "strategy",
+        "explanation": "行列で複数の呼び出しを構成できる。"
+      },
+      {
+        "id": "b",
+        "text": "needs",
+        "explanation": "先行ジョブとの依存を設定できる。"
+      },
+      {
+        "id": "c",
+        "text": "runs-on",
+        "explanation": "実際のランナーは呼ばれる側のジョブで指定する。"
+      },
+      {
+        "id": "d",
+        "text": "steps",
+        "explanation": "実行ステップを呼び出しジョブに混在できない。"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "行列で複数の呼び出しを構成できる。先行ジョブとの依存を設定できる。",
+    "references": [
+      {
+        "title": "Reusing workflow configurations",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "呼び出し構文",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0245",
+    "category": "enterprise",
+    "subcategory": "競合グループ",
+    "difficulty": "exam",
+    "type": "single",
+    "question": "同じ実行で共通ワークフローの開始時に親がキャンセルされた。親子とも github.workflow だけを concurrency.group に使い cancel-in-progress を有効にしている。最も直接的な対処は何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "親のタイムアウトを延長",
+        "explanation": "排他によるキャンセルを防げない。"
+      },
+      {
+        "id": "b",
+        "text": "子のファイル名だけ変更",
+        "explanation": "親の名前を使う点は変わらない。"
+      },
+      {
+        "id": "c",
+        "text": "親子で group の接頭辞を分ける",
+        "explanation": "子でも親のワークフロー名になるため同じグループで競合する。"
+      },
+      {
+        "id": "d",
+        "text": "子の並列数を1に制限",
+        "explanation": "親とのグループ衝突は残る。"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "子でも親のワークフロー名になるため同じグループで競合する。",
+    "references": [
+      {
+        "title": "Reusing workflow configurations",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "競合グループ",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0246",
+    "category": "enterprise",
+    "subcategory": "再利用の課金",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "アプリ組織の非公開リポジトリから別組織が公開する再利用ワークフローを呼ぶ。GitHub ホスト型の割当と課金はどの文脈で決まるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "どちらも呼出元",
+        "explanation": "提供側が公開でも実行主体は呼出元だ。"
+      },
+      {
+        "id": "b",
+        "text": "課金だけ提供元",
+        "explanation": "共通部品の作者には請求されない。"
+      },
+      {
+        "id": "c",
+        "text": "どちらも提供元",
+        "explanation": "提供側のランナー枠は借りられない。"
+      },
+      {
+        "id": "d",
+        "text": "割当だけ提供元",
+        "explanation": "割当も呼出元で評価する。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "提供側が公開でも実行主体は呼出元だ。",
+    "references": [
+      {
+        "title": "Reusing workflow configurations",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "再利用の課金",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0247",
+    "category": "enterprise",
+    "subcategory": "共有ランナー",
+    "difficulty": "advanced",
+    "type": "multiple",
+    "question": "同一組織でアプリ A が共通リポジトリ B を呼ぶ。B の再利用ジョブが呼出元の文脈で利用できる自己ホスト型を2つ選べ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "別組織の非共有ランナー",
+        "explanation": "同名ラベルだけでは利用できない。"
+      },
+      {
+        "id": "b",
+        "text": "組織が A に許可したランナー",
+        "explanation": "組織レベルでも A に提供されたものは使える。"
+      },
+      {
+        "id": "c",
+        "text": "B だけに許可されたランナー",
+        "explanation": "A が利用できない。"
+      },
+      {
+        "id": "d",
+        "text": "A 自身のランナー",
+        "explanation": "呼出元リポジトリの利用権に基づく。"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "d"
+    ],
+    "explanation": "呼出元リポジトリの利用権に基づく。組織レベルでも A に提供されたものは使える。",
+    "references": [
+      {
+        "title": "Reusing workflow configurations",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "共有ランナー",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0248",
+    "category": "enterprise",
+    "subcategory": "ネストの閲覧権",
+    "difficulty": "advanced",
+    "type": "boolean",
+    "question": "A → B → C と再利用する。A は B を参照でき、B は C を参照できるが、A には C の利用許可がない。結果はどうなるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "失敗する",
+        "explanation": "起点の A がネストされた各参照先にアクセスできる必要がある。"
+      },
+      {
+        "id": "b",
+        "text": "成功する",
+        "explanation": "中間の B が C を利用できるだけでは足りない。"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "起点の A がネストされた各参照先にアクセスできる必要がある。",
+    "references": [
+      {
+        "title": "Reusing workflow configurations",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "ネストの閲覧権",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0249",
+    "category": "enterprise",
+    "subcategory": "github コンテキスト",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "共有リポジトリ acme/build のワークフローを acme/shop から呼び出した。共通側の github.repository が指すのはどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "空文字列",
+        "explanation": "再利用時にも呼出元情報がある。"
+      },
+      {
+        "id": "b",
+        "text": "acme/shop",
+        "explanation": "github コンテキストは呼出元に関連付けられる。"
+      },
+      {
+        "id": "c",
+        "text": "acme/build",
+        "explanation": "定義の物理的な置き場所ではない。"
+      },
+      {
+        "id": "d",
+        "text": "acme/.github",
+        "explanation": "テンプレート保管先は無関係だ。"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "github コンテキストは呼出元に関連付けられる。",
+    "references": [
+      {
+        "title": "Reusing workflow configurations",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "github コンテキスト",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-EN-0250",
+    "category": "enterprise",
+    "subcategory": "テンプレート権限",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "組織の非公開 .github にあるテンプレートを対象範囲内の非公開プロジェクトで使う。利用者またはチームに対する .github の最小権限は何か。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Admin",
+        "explanation": "所有者に近い管理権を与える必要はない。"
+      },
+      {
+        "id": "b",
+        "text": "Maintain",
+        "explanation": "設定管理権限まで必要ない。"
+      },
+      {
+        "id": "c",
+        "text": "Write",
+        "explanation": "利用するだけなら編集権は不要だ。"
+      },
+      {
+        "id": "d",
+        "text": "Read",
+        "explanation": "テンプレートを読む権限を付与する。"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "テンプレートを読む権限を付与する。",
+    "references": [
+      {
+        "title": "Reusing workflow configurations",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+      }
+    ],
+    "tags": [
+      "テンプレート権限",
+      "enterprise",
+      "Enterprise Policies"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  }
+]

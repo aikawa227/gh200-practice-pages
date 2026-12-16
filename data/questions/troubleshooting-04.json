@@ -1,0 +1,2341 @@
+[
+  {
+    "id": "GH200-TS-0133",
+    "category": "troubleshooting",
+    "subcategory": "push",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "同僚が作成したコミットを自分のアカウントで push。Actions 画面の pushed by に自分が出た。どの情報が使われた？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "送信に使ったアカウント",
+        "explanation": "操作主体が表示される"
+      },
+      {
+        "id": "d",
+        "text": "既定ブランチの管理者",
+        "explanation": "通常の個人認証で送った場合は送信者になる"
+      },
+      {
+        "id": "b",
+        "text": "コミット作者",
+        "explanation": "作成者と送信者は異なり得る"
+      },
+      {
+        "id": "c",
+        "text": "最後のレビュー担当",
+        "explanation": "レビューとは独立"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "送信に使ったアカウント。操作主体が表示される。",
+    "references": [
+      {
+        "title": "Events that trigger workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"
+      }
+    ],
+    "tags": [
+      "push",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0134",
+    "category": "troubleshooting",
+    "subcategory": "payload",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "push から起動した実行で commits 配下の added、removed、modified が得られない。確実に個別コミットの変更を調べるには？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "ログの保持日数を増やす",
+        "explanation": "ペイロードの内容には影響しない"
+      },
+      {
+        "id": "b",
+        "text": "ステップの再試行だけを行う",
+        "explanation": "元のデータは変わらない"
+      },
+      {
+        "id": "a",
+        "text": "コミット情報を API で取得する",
+        "explanation": "Actions 向けのペイロードにこれらの属性は含まれない"
+      },
+      {
+        "id": "c",
+        "text": "env から同名変数を探す",
+        "explanation": "既定で注入される値ではない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "コミット情報を API で取得する。Actions 向けのペイロードにこれらの属性は含まれない。",
+    "references": [
+      {
+        "title": "Events that trigger workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"
+      }
+    ],
+    "tags": [
+      "payload",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0135",
+    "category": "troubleshooting",
+    "subcategory": "deployment",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "デプロイの webhook を受けて動くジョブで Git 参照名が空だった。構成上起こり得る原因は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "手動入力が未定義",
+        "explanation": "deployment の参照とは別"
+      },
+      {
+        "id": "d",
+        "text": "デバッグが無効",
+        "explanation": "イベントの参照は診断設定に依存しない"
+      },
+      {
+        "id": "a",
+        "text": "コミット SHA で配備を作成した",
+        "explanation": "ブランチやタグを伴わない場合がある"
+      },
+      {
+        "id": "b",
+        "text": "配備先の名前が長い",
+        "explanation": "Git 参照を取り去る規則はない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "コミット SHA で配備を作成した。ブランチやタグを伴わない場合がある。",
+    "references": [
+      {
+        "title": "Events that trigger workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"
+      }
+    ],
+    "tags": [
+      "deployment",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0136",
+    "category": "troubleshooting",
+    "subcategory": "registry",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "複数アーキテクチャのイメージを1回公開したが registry_package が複数回起動した。原因と対応を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "マニフェストごとに通知が発生する",
+        "explanation": "複数形式の公開では複数回になり得る"
+      },
+      {
+        "id": "c",
+        "text": "冗長な workflows 配列が自動生成される",
+        "explanation": "このイベントの発生単位とは無関係"
+      },
+      {
+        "id": "d",
+        "text": "常に最初の run だけ残せばタグが得られる",
+        "explanation": "目的の情報が最初に来る保証はない"
+      },
+      {
+        "id": "b",
+        "text": "タグ情報を含むイベントに処理を絞る",
+        "explanation": "container_metadata のタグ名を条件にできる"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "マニフェストごとに通知が発生する。複数形式の公開では複数回になり得る。タグ情報を含むイベントに処理を絞る。container_metadata のタグ名を条件にできる。",
+    "references": [
+      {
+        "title": "Events that trigger workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"
+      }
+    ],
+    "tags": [
+      "registry",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0137",
+    "category": "troubleshooting",
+    "subcategory": "status",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "コミットのステータス変更で監視を実行。成功通知に限定したいが job.status が先行処理の結果を示さない。何を見る？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "github.sha",
+        "explanation": "対象のコミットに関する識別子"
+      },
+      {
+        "id": "d",
+        "text": "runner.os",
+        "explanation": "実行機の情報"
+      },
+      {
+        "id": "b",
+        "text": "github.actor",
+        "explanation": "更新者の名前"
+      },
+      {
+        "id": "a",
+        "text": "github.event.state",
+        "explanation": "status イベントで通知された状態"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "github.event.state。status イベントで通知された状態。",
+    "references": [
+      {
+        "title": "Events that trigger workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"
+      }
+    ],
+    "tags": [
+      "status",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0138",
+    "category": "troubleshooting",
+    "subcategory": "push",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "移行時に5,001ブランチを1度に push した。小規模な送信では動くのにイベントが来ない。説明は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "リポジトリ内のブランチ総数が上限を超えた",
+        "explanation": "制約は同時送信に対するもの"
+      },
+      {
+        "id": "a",
+        "text": "一括送信のブランチ数上限を超えた",
+        "explanation": "5,000を超える一括 push ではイベントが作られない"
+      },
+      {
+        "id": "b",
+        "text": "ジョブ数が256を超えた",
+        "explanation": "Matrix 展開とイベント発生は別"
+      },
+      {
+        "id": "d",
+        "text": "手動実行の上限に達した",
+        "explanation": "push は手動イベントではない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "一括送信のブランチ数上限を超えた。5,000を超える一括 push ではイベントが作られない。",
+    "references": [
+      {
+        "title": "Events that trigger workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"
+      }
+    ],
+    "tags": [
+      "push",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0139",
+    "category": "troubleshooting",
+    "subcategory": "workflow_run",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Build が dev と main で実行されたが後続は main の後だけ動く。下記の branches が絞るものは？",
+    "code": "on:\n  workflow_run:\n    workflows: [Build]\n    types: [completed]\n    branches: [main]",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "id": "c",
+        "text": "新しい PR のマージ先",
+        "explanation": "PR がなくても照合する"
+      },
+      {
+        "id": "b",
+        "text": "後続の checkout 先",
+        "explanation": "checkout 前の起動条件である"
+      },
+      {
+        "id": "d",
+        "text": "成果物名",
+        "explanation": "ブランチ名以外は照合しない"
+      },
+      {
+        "id": "a",
+        "text": "Build が動いたブランチ",
+        "explanation": "先行ワークフローの参照を判定する"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "Build が動いたブランチ。先行ワークフローの参照を判定する。",
+    "references": [
+      {
+        "title": "Events that trigger workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"
+      }
+    ],
+    "tags": [
+      "workflow_run",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0140",
+    "category": "troubleshooting",
+    "subcategory": "schedule",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "既定ブランチを変更したら定期実行の actor が別の人になった。通常の説明は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "最後の PR コメント者が選ばれる",
+        "explanation": "コメントでは変わらない"
+      },
+      {
+        "id": "d",
+        "text": "最後に成果物を取得した人になる",
+        "explanation": "取得者は関係しない"
+      },
+      {
+        "id": "a",
+        "text": "既定ブランチを変更した人が新しい actor になる",
+        "explanation": "スケジュールの実行元変更に関連する"
+      },
+      {
+        "id": "c",
+        "text": "常に最古の管理者になる",
+        "explanation": "登録順で決まらない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "既定ブランチを変更した人が新しい actor になる。スケジュールの実行元変更に関連する。",
+    "references": [
+      {
+        "title": "Events that trigger workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"
+      }
+    ],
+    "tags": [
+      "schedule",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0141",
+    "category": "troubleshooting",
+    "subcategory": "schedule",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "Enterprise Managed Users を使う企業で cron の actor が IdP で無効化されて以降、定期実行が止まった。スケジュール自体は妥当。理由は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "IdP 変更でタイムゾーンが消去された",
+        "explanation": "時刻の定義とは別"
+      },
+      {
+        "id": "b",
+        "text": "実行に必ず個人の PAT が必要",
+        "explanation": "cron 自体には不要"
+      },
+      {
+        "id": "d",
+        "text": "組織では schedule を利用できない",
+        "explanation": "利用可能なイベント"
+      },
+      {
+        "id": "a",
+        "text": "関連する actor のアカウントが有効である必要がある",
+        "explanation": "プロビジョニング解除で実行されなくなる"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "関連する actor のアカウントが有効である必要がある。プロビジョニング解除で実行されなくなる。",
+    "references": [
+      {
+        "title": "Events that trigger workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"
+      }
+    ],
+    "tags": [
+      "schedule",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0142",
+    "category": "troubleshooting",
+    "subcategory": "cron",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "毎時20分から15分おきに設定したつもりが次の時の05分には起動しない。この式の分は？",
+    "code": "on:\n  schedule:\n    - cron: '20/15 * * * *'",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "id": "c",
+        "text": "00、15、30、45",
+        "explanation": "開始が20分と指定されている"
+      },
+      {
+        "id": "d",
+        "text": "15、30、45",
+        "explanation": "スラッシュの左が開始値"
+      },
+      {
+        "id": "a",
+        "text": "20、35、50",
+        "explanation": "各時間の20分から再開する"
+      },
+      {
+        "id": "b",
+        "text": "05、20、35、50",
+        "explanation": "前の時間から繰り越さない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "20、35、50。各時間の20分から再開する。",
+    "references": [
+      {
+        "title": "Events that trigger workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"
+      }
+    ],
+    "tags": [
+      "cron",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0143",
+    "category": "troubleshooting",
+    "subcategory": "schedule",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "他の cron 実装から @daily を移したところ定義が認識されない。毎日 UTC 0時の POSIX 表記へ直すと？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "0 * * * *",
+        "explanation": "毎時になる"
+      },
+      {
+        "id": "a",
+        "text": "0 0 * * *",
+        "explanation": "時刻を固定し日付を指定しない"
+      },
+      {
+        "id": "d",
+        "text": "0 0 1 * *",
+        "explanation": "毎月1日に限る"
+      },
+      {
+        "id": "c",
+        "text": "* 0 * * *",
+        "explanation": "0時台の毎分を表す"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "0 0 * * *。時刻を固定し日付を指定しない。",
+    "references": [
+      {
+        "title": "Events that trigger workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"
+      }
+    ],
+    "tags": [
+      "schedule",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0144",
+    "category": "troubleshooting",
+    "subcategory": "workflow_call",
+    "difficulty": "advanced",
+    "type": "boolean",
+    "question": "push で始まった処理が再利用ワークフローを呼ぶ。再利用側で元の push のペイロードが見えるのは異常か？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "異常",
+        "explanation": "新規に空の webhook が生成されるわけではない"
+      },
+      {
+        "id": "a",
+        "text": "正常",
+        "explanation": "workflow_call は呼び出し元と同じイベントペイロードを受け取る"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "正常。workflow_call は呼び出し元と同じイベントペイロードを受け取る。",
+    "references": [
+      {
+        "title": "Events that trigger workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"
+      }
+    ],
+    "tags": [
+      "workflow_call",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0145",
+    "category": "troubleshooting",
+    "subcategory": "release",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "下書きのリリースを編集したのに release の edited で同期されない。考えられる標準動作は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "edited は Issue 専用",
+        "explanation": "公開済みリリースには存在する"
+      },
+      {
+        "id": "d",
+        "text": "登録したラベルに依存する",
+        "explanation": "release の対象判定には使わない"
+      },
+      {
+        "id": "a",
+        "text": "下書きへの edited では起動しない",
+        "explanation": "公開前の編集は対象外"
+      },
+      {
+        "id": "c",
+        "text": "タグの push だけで必ず補完される",
+        "explanation": "タグ更新は別イベント"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "下書きへの edited では起動しない。公開前の編集は対象外。",
+    "references": [
+      {
+        "title": "Events that trigger workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"
+      }
+    ],
+    "tags": [
+      "release",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0146",
+    "category": "troubleshooting",
+    "subcategory": "milestone",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "マイルストーンの期限変更を監視したいが issues の milestoned で検出できない。変更先は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "milestone の edited",
+        "explanation": "マイルストーンそのものの編集"
+      },
+      {
+        "id": "d",
+        "text": "milestone の closed",
+        "explanation": "期限変更だけでは閉鎖されない"
+      },
+      {
+        "id": "c",
+        "text": "issues の demilestoned",
+        "explanation": "割当解除"
+      },
+      {
+        "id": "b",
+        "text": "issues の edited",
+        "explanation": "Issue 自体の編集"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "milestone の edited。マイルストーンそのものの編集。",
+    "references": [
+      {
+        "title": "Events that trigger workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"
+      }
+    ],
+    "tags": [
+      "milestone",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0147",
+    "category": "troubleshooting",
+    "subcategory": "discussion",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "ディスカッションへの返信を作成したが discussion の created では処理されない。何を購読する？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "discussion の answered",
+        "explanation": "回答として選ばれた操作向け"
+      },
+      {
+        "id": "b",
+        "text": "discussion の edited",
+        "explanation": "議題そのものの変更"
+      },
+      {
+        "id": "c",
+        "text": "issue_comment の created",
+        "explanation": "Issue や PR の会話欄向け"
+      },
+      {
+        "id": "a",
+        "text": "discussion_comment の created",
+        "explanation": "コメントの新規投稿を検出する"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "discussion_comment の created。コメントの新規投稿を検出する。",
+    "references": [
+      {
+        "title": "Events that trigger workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"
+      }
+    ],
+    "tags": [
+      "discussion",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0148",
+    "category": "troubleshooting",
+    "subcategory": "issue_comment",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "PR の会話欄のコメントで実行し、ブランチのソースを検査したつもりが既定側を見ていた。issue_comment の既定値について正しいものを2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "GITHUB_SHA はレビュー対象の行のコミット",
+        "explanation": "会話欄は行レビューではない"
+      },
+      {
+        "id": "b",
+        "text": "GITHUB_SHA は既定ブランチの最新",
+        "explanation": "対象コミットの選択は別途必要"
+      },
+      {
+        "id": "c",
+        "text": "GITHUB_REF は必ず PR の merge",
+        "explanation": "通常の pull_request と混同している"
+      },
+      {
+        "id": "a",
+        "text": "GITHUB_REF は既定ブランチ",
+        "explanation": "コメントされた PR の head とは限らない"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "GITHUB_REF は既定ブランチ。コメントされた PR の head とは限らない。GITHUB_SHA は既定ブランチの最新。対象コミットの選択は別途必要。",
+    "references": [
+      {
+        "title": "Events that trigger workflows - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"
+      }
+    ],
+    "tags": [
+      "issue_comment",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0149",
+    "category": "troubleshooting",
+    "subcategory": "actor",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "初回は A、再実行ボタンを押した人は B。再試行の監査ログに B を残したいのに github.actor が A のままだ。使う値は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "github.run_attempt",
+        "explanation": "再試行番号"
+      },
+      {
+        "id": "b",
+        "text": "github.actor_id",
+        "explanation": "初回のアカウント ID"
+      },
+      {
+        "id": "a",
+        "text": "github.triggering_actor",
+        "explanation": "今回の再実行を開始した人を示す"
+      },
+      {
+        "id": "c",
+        "text": "github.repository_owner",
+        "explanation": "所有者の名前"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "github.triggering_actor。今回の再実行を開始した人を示す。",
+    "references": [
+      {
+        "title": "Contexts reference - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      }
+    ],
+    "tags": [
+      "actor",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0150",
+    "category": "troubleshooting",
+    "subcategory": "contexts",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "GitHub.com の別リポジトリの共通ワークフロー内で、定義元の補助スクリプトを取得する。github.repository がアプリ側を指す。共通側の所有者名とリポジトリ名を得るには？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "github.repository_owner",
+        "explanation": "呼び出し元の所有者だけ"
+      },
+      {
+        "id": "a",
+        "text": "job.workflow_repository",
+        "explanation": "現在のジョブの定義元を返す"
+      },
+      {
+        "id": "c",
+        "text": "github.job",
+        "explanation": "リポジトリではなくジョブ ID"
+      },
+      {
+        "id": "d",
+        "text": "github.ref_name",
+        "explanation": "ブランチかタグの短い名前"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "job.workflow_repository。現在のジョブの定義元を返す。",
+    "references": [
+      {
+        "title": "Contexts reference - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      }
+    ],
+    "tags": [
+      "contexts",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0151",
+    "category": "troubleshooting",
+    "subcategory": "contexts",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "GitHub.com で再利用されたジョブの挙動を監査する。呼び出し元とは異なる定義ファイルのパスと参照を1つの値から追跡するには？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "github.workflow_ref",
+        "explanation": "呼び出し元の参照を指す"
+      },
+      {
+        "id": "c",
+        "text": "job.workflow_sha",
+        "explanation": "コミットだけでファイル名はない"
+      },
+      {
+        "id": "a",
+        "text": "job.workflow_ref",
+        "explanation": "実際のジョブを定義したファイルと参照を含む"
+      },
+      {
+        "id": "d",
+        "text": "github.workflow",
+        "explanation": "表示名だけではパスが判明しない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "job.workflow_ref。実際のジョブを定義したファイルと参照を含む。",
+    "references": [
+      {
+        "title": "Contexts reference - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      }
+    ],
+    "tags": [
+      "contexts",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0152",
+    "category": "troubleshooting",
+    "subcategory": "contexts",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "ステップ外の条件評価で github.job が null だった。最も妥当な診断は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "公開リポジトリの制限",
+        "explanation": "可視性は関係しない"
+      },
+      {
+        "id": "c",
+        "text": "同じ ID が前回も使われた",
+        "explanation": "実行間で再利用できる"
+      },
+      {
+        "id": "a",
+        "text": "実行ステップの中でランナーが設定する",
+        "explanation": "それ以外では null になる"
+      },
+      {
+        "id": "b",
+        "text": "ジョブの name が不足",
+        "explanation": "表示名の有無で決まらない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "実行ステップの中でランナーが設定する。それ以外では null になる。",
+    "references": [
+      {
+        "title": "Contexts reference - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      }
+    ],
+    "tags": [
+      "contexts",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0153",
+    "category": "troubleshooting",
+    "subcategory": "contexts",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "ログで github.action が __run と表示された。どの手順の特徴か？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "id なしのスクリプト実行",
+        "explanation": "自動名が割り当てられる"
+      },
+      {
+        "id": "d",
+        "text": "再実行で無効なファイル",
+        "explanation": "構成エラーではない"
+      },
+      {
+        "id": "b",
+        "text": "ジョブが未開始",
+        "explanation": "実行中の手順を示す値"
+      },
+      {
+        "id": "c",
+        "text": "明示 ID を付けたアクションのバージョン",
+        "explanation": "バージョン番号ではない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "id なしのスクリプト実行。自動名が割り当てられる。",
+    "references": [
+      {
+        "title": "Contexts reference - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      }
+    ],
+    "tags": [
+      "contexts",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0154",
+    "category": "troubleshooting",
+    "subcategory": "contexts",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "デバッグ実行のときだけスクリプトの verbose を有効にしたい。runner.debug == 'true' が一致しない理由は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "値がログのファイル名",
+        "explanation": "パスではない"
+      },
+      {
+        "id": "b",
+        "text": "常に文字列の0",
+        "explanation": "無効時には設定されない"
+      },
+      {
+        "id": "a",
+        "text": "設定時の値が文字列の1",
+        "explanation": "'1' と比較する"
+      },
+      {
+        "id": "d",
+        "text": "ジョブ ID と同じ値",
+        "explanation": "手順の識別用ではない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "設定時の値が文字列の1。'1' と比較する。",
+    "references": [
+      {
+        "title": "Contexts reference - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      }
+    ],
+    "tags": [
+      "contexts",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0155",
+    "category": "troubleshooting",
+    "subcategory": "runner",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "実行機の名前に依存する判定が壊れた。ホスト型かセルフホストかだけを直接識別するプロパティは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "runner.environment",
+        "explanation": "github-hosted と self-hosted を区別する"
+      },
+      {
+        "id": "c",
+        "text": "runner.tool_cache",
+        "explanation": "ツールの配置場所"
+      },
+      {
+        "id": "b",
+        "text": "runner.name",
+        "explanation": "任意の識別名になり得る"
+      },
+      {
+        "id": "d",
+        "text": "runner.os",
+        "explanation": "両方で同じ OS を使える"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "runner.environment。github-hosted と self-hosted を区別する。",
+    "references": [
+      {
+        "title": "Contexts reference - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      }
+    ],
+    "tags": [
+      "runner",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0156",
+    "category": "troubleshooting",
+    "subcategory": "runner",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "前のジョブで作ったファイルが runner.temp に残った。同じマシンを使い、標準のクリーンアップは動いていた。調べるべき原因は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "ランナーの実行ユーザーに削除権限がない",
+        "explanation": "削除できないファイルは残り得る"
+      },
+      {
+        "id": "b",
+        "text": "temp は常に永続保存用",
+        "explanation": "開始と終了時に掃除される"
+      },
+      {
+        "id": "d",
+        "text": "完了したジョブが成功だった",
+        "explanation": "成否だけでは説明できない"
+      },
+      {
+        "id": "c",
+        "text": "temp を参照すると削除対象外になる",
+        "explanation": "参照だけでは変わらない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "ランナーの実行ユーザーに削除権限がない。削除できないファイルは残り得る。",
+    "references": [
+      {
+        "title": "Contexts reference - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      }
+    ],
+    "tags": [
+      "runner",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0157",
+    "category": "troubleshooting",
+    "subcategory": "refs",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "main への push で github.ref_name == 'refs/heads/main' が偽。比較相手を何に直す？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "heads/main",
+        "explanation": "名前空間を含まない"
+      },
+      {
+        "id": "a",
+        "text": "main",
+        "explanation": "ref_name は短縮名を返す"
+      },
+      {
+        "id": "c",
+        "text": "refs/main",
+        "explanation": "refs も含まない"
+      },
+      {
+        "id": "d",
+        "text": "origin/main",
+        "explanation": "ローカルのリモート名は付かない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "main。ref_name は短縮名を返す。",
+    "references": [
+      {
+        "title": "Contexts reference - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      }
+    ],
+    "tags": [
+      "refs",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0158",
+    "category": "troubleshooting",
+    "subcategory": "refs",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "ブランチ保護ルールを個別に設定していないのに github.ref_protected が true。ほかに確認するものは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "取消済みの実行数",
+        "explanation": "履歴の件数に依存しない"
+      },
+      {
+        "id": "b",
+        "text": "workflow の name",
+        "explanation": "名前は保護を設定しない"
+      },
+      {
+        "id": "a",
+        "text": "対象参照へのルールセット",
+        "explanation": "従来の保護以外でも真になり得る"
+      },
+      {
+        "id": "d",
+        "text": "成果物の保持期間",
+        "explanation": "参照保護と独立"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "対象参照へのルールセット。従来の保護以外でも真になり得る。",
+    "references": [
+      {
+        "title": "Contexts reference - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      }
+    ],
+    "tags": [
+      "refs",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0159",
+    "category": "troubleshooting",
+    "subcategory": "contexts",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "イベント独自データのキーが build.version という1つの文字列。ドット区切りで参照したら空になった。client_payload の後に続ける正しい記法は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "['build.version']",
+        "explanation": "キー全体をインデックスで指定する"
+      },
+      {
+        "id": "d",
+        "text": ".build_version",
+        "explanation": "キー名を勝手に置換している"
+      },
+      {
+        "id": "b",
+        "text": ".build.version",
+        "explanation": "2階層として評価される"
+      },
+      {
+        "id": "c",
+        "text": "[build.version]",
+        "explanation": "式として評価される"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "['build.version']。キー全体をインデックスで指定する。",
+    "references": [
+      {
+        "title": "Contexts reference - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      }
+    ],
+    "tags": [
+      "contexts",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0160",
+    "category": "troubleshooting",
+    "subcategory": "steps",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "ログでは build 手順が成功しているが先頭の prepare から steps.build.outputs.tag が空。id と出力名は正しい。理由は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "評価時に build は未実行",
+        "explanation": "steps はその時点までに実行した手順を参照する"
+      },
+      {
+        "id": "b",
+        "text": "同一ジョブでは出力できない",
+        "explanation": "後続なら受け取れる"
+      },
+      {
+        "id": "d",
+        "text": "時刻順に後で自動再評価",
+        "explanation": "先行手順が再実行される仕組みではない"
+      },
+      {
+        "id": "c",
+        "text": "tag は禁止名",
+        "explanation": "出力名に使える"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "評価時に build は未実行。steps はその時点までに実行した手順を参照する。",
+    "references": [
+      {
+        "title": "Contexts reference - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      }
+    ],
+    "tags": [
+      "steps",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0161",
+    "category": "troubleshooting",
+    "subcategory": "expressions",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "文字列の部分一致で環境を誤選択した。'preprod' に関する判定で正しい説明を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "contains('preprod','prod') は真",
+        "explanation": "文字列では部分一致を調べる"
+      },
+      {
+        "id": "b",
+        "text": "配列 ['preprod'] に対する contains の 'prod' は偽",
+        "explanation": "要素単位で照合する"
+      },
+      {
+        "id": "d",
+        "text": "startsWith('preprod','prod') は真",
+        "explanation": "先頭は pre で始まる"
+      },
+      {
+        "id": "c",
+        "text": "endsWith('preprod','prod') は偽",
+        "explanation": "末尾に一致している"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "contains('preprod','prod') は真。文字列では部分一致を調べる。配列 ['preprod'] に対する contains の 'prod' は偽。要素単位で照合する。",
+    "references": [
+      {
+        "title": "Evaluate expressions in workflows and actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/expressions"
+      }
+    ],
+    "tags": [
+      "expressions",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0162",
+    "category": "troubleshooting",
+    "subcategory": "expressions",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "同じ JSON 文字列 '[1,2]' を別々に fromJSON した配列同士を == で比較したが偽になった。なぜか？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "要素が数値だから",
+        "explanation": "文字列配列でも同じ問題がある"
+      },
+      {
+        "id": "c",
+        "text": "要素が2個だから",
+        "explanation": "長さの制限ではない"
+      },
+      {
+        "id": "a",
+        "text": "配列は同一インスタンスの場合だけ等しい",
+        "explanation": "内容比較にはならない"
+      },
+      {
+        "id": "d",
+        "text": "順番が自動反転するから",
+        "explanation": "反転は行われない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "配列は同一インスタンスの場合だけ等しい。内容比較にはならない。",
+    "references": [
+      {
+        "title": "Evaluate expressions in workflows and actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/expressions"
+      }
+    ],
+    "tags": [
+      "expressions",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0163",
+    "category": "troubleshooting",
+    "subcategory": "expressions",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "次の式で main の場合も test が選ばれた。ref_name は main である。どこに原因がある？",
+    "code": "env:\n  SITE: ${{ case(startsWith(github.ref_name, 'm'), 'test', github.ref_name == 'main', 'prod', 'other') }}",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "id": "d",
+        "text": "startsWith は末尾判定",
+        "explanation": "文字列の先頭を見る"
+      },
+      {
+        "id": "c",
+        "text": "main は完全一致しない",
+        "explanation": "短い名前と一致する"
+      },
+      {
+        "id": "a",
+        "text": "最初の真の条件が優先される",
+        "explanation": "main も先頭条件に一致する"
+      },
+      {
+        "id": "b",
+        "text": "末尾の値が最優先",
+        "explanation": "既定は全条件が偽の場合だけ"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "最初の真の条件が優先される。main も先頭条件に一致する。",
+    "references": [
+      {
+        "title": "Evaluate expressions in workflows and actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/expressions"
+      }
+    ],
+    "tags": [
+      "expressions",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0164",
+    "category": "troubleshooting",
+    "subcategory": "hashFiles",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "Windows だけ lock ファイルの大文字違いでもキーが変化した。hashFiles の対象に関する正しい説明を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "対象はワークスペース内のファイル",
+        "explanation": "外の任意パスを集約する用途ではない"
+      },
+      {
+        "id": "a",
+        "text": "Windows のパターン照合は英字の大小を区別しない",
+        "explanation": "大小の違いでも対象になる"
+      },
+      {
+        "id": "d",
+        "text": "複数一致では最初の1件だけ使う",
+        "explanation": "一致したファイル群を対象にする"
+      },
+      {
+        "id": "c",
+        "text": "個別ファイルの更新時刻だけを集約する",
+        "explanation": "内容のハッシュを使う"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "Windows のパターン照合は英字の大小を区別しない。大小の違いでも対象になる。対象はワークスペース内のファイル。外の任意パスを集約する用途ではない。",
+    "references": [
+      {
+        "title": "Evaluate expressions in workflows and actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/expressions"
+      }
+    ],
+    "tags": [
+      "hashFiles",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0165",
+    "category": "troubleshooting",
+    "subcategory": "yaml",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "CI ファイルを .github/workflows/build.yml.txt に配置したが認識されない。内容が正しければ最小の修正は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "ファイル先頭に name を追加",
+        "explanation": "拡張子の問題は残る"
+      },
+      {
+        "id": "a",
+        "text": "末尾の .txt を外す",
+        "explanation": "拡張子は .yml または .yaml にする"
+      },
+      {
+        "id": "b",
+        "text": "ファイルを .github 直下に置く",
+        "explanation": "探索場所を外れる"
+      },
+      {
+        "id": "c",
+        "text": "build.json にする",
+        "explanation": "ワークフローの拡張子ではない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "末尾の .txt を外す。拡張子は .yml または .yaml にする。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "yaml",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0166",
+    "category": "troubleshooting",
+    "subcategory": "yaml",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "paths に書いたパターンが YAML エイリアスとして解釈された。ルートの Markdown を対象にする修正は？",
+    "code": "on:\n  push:\n    paths:\n      - *.md",
+    "codeLanguage": "yaml",
+    "choices": [
+      {
+        "id": "a",
+        "text": "パターン全体を一重引用符で囲む",
+        "explanation": "先頭の星を文字列として解析させる"
+      },
+      {
+        "id": "b",
+        "text": "星を削除する",
+        "explanation": "任意のファイル名に一致しなくなる"
+      },
+      {
+        "id": "d",
+        "text": "paths を tags に改名",
+        "explanation": "ファイル変更を見なくなる"
+      },
+      {
+        "id": "c",
+        "text": "星を2個にするだけ",
+        "explanation": "先頭の特殊文字は残る"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "パターン全体を一重引用符で囲む。先頭の星を文字列として解析させる。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "yaml",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0167",
+    "category": "troubleshooting",
+    "subcategory": "yaml",
+    "difficulty": "advanced",
+    "type": "multiple",
+    "question": "paths に否定パターン '!internal/**' だけを書いて検証エラー。internal 以外のすべてに対応する修正を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "paths-ignore にも同じ否定を追加",
+        "explanation": "両キーの併用はできない"
+      },
+      {
+        "id": "b",
+        "text": "paths-ignore に 'internal/**' だけ指定",
+        "explanation": "除外だけなら専用キーが使える"
+      },
+      {
+        "id": "d",
+        "text": "否定パターンをさらに追加",
+        "explanation": "肯定パターンが必要な点は変わらない"
+      },
+      {
+        "id": "a",
+        "text": "先頭に肯定の '**' を追加",
+        "explanation": "対象を指定してから除外できる"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "先頭に肯定の '**' を追加。対象を指定してから除外できる。paths-ignore に 'internal/**' だけ指定。除外だけなら専用キーが使える。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "yaml",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0168",
+    "category": "troubleshooting",
+    "subcategory": "yaml",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "タグでは v1.2.3 のような名前を許すつもりで glob を書いた。セグメント内で数値の1回以上の繰り返しに使える表現は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "*",
+        "explanation": "数字以外も許す"
+      },
+      {
+        "id": "c",
+        "text": "[0-9]?",
+        "explanation": "直前の要素を0回または1回とする"
+      },
+      {
+        "id": "b",
+        "text": "[0-9]",
+        "explanation": "数字1文字に限定される"
+      },
+      {
+        "id": "a",
+        "text": "[0-9]+",
+        "explanation": "数字の範囲を1回以上繰り返す"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "[0-9]+。数字の範囲を1回以上繰り返す。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "yaml",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0169",
+    "category": "troubleshooting",
+    "subcategory": "shell",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "Windows の GitHub-hosted ランナーで bash 用コマンドを書いたら .ps1 の実行エラーが出た。shell は未指定。既定の実行環境は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "bash",
+        "explanation": "Windows では明示指定が必要"
+      },
+      {
+        "id": "d",
+        "text": "sh",
+        "explanation": "Linux コンテナの既定と混同している"
+      },
+      {
+        "id": "a",
+        "text": "pwsh",
+        "explanation": "PowerShell Core が選ばれる"
+      },
+      {
+        "id": "c",
+        "text": "cmd",
+        "explanation": "既定でコマンドプロンプトとはならない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "pwsh。PowerShell Core が選ばれる。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "shell",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0170",
+    "category": "troubleshooting",
+    "subcategory": "shell",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "最初の run に working-directory: generated があり、その内部で mkdir generated を実行する計画だがシェル起動前に失敗した。修正は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "先行の別手順でディレクトリを用意",
+        "explanation": "シェル起動時に対象が必要"
+      },
+      {
+        "id": "c",
+        "text": "name に generated を指定",
+        "explanation": "ディレクトリは作られない"
+      },
+      {
+        "id": "b",
+        "text": "同じ run の最後に mkdir を移す",
+        "explanation": "起動前の問題が残る"
+      },
+      {
+        "id": "d",
+        "text": "シェルを bash に変えるだけ",
+        "explanation": "存在確認は必要"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "先行の別手順でディレクトリを用意。シェル起動時に対象が必要。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "shell",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0171",
+    "category": "troubleshooting",
+    "subcategory": "shell",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "PowerShell Core で外部プログラムが終了値2を返し、続く Write-Host は正常に出力したのにステップが失敗した。考えられる仕組みは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "b",
+        "text": "Write-Host は必ず失敗を返す",
+        "explanation": "通常は出力を行うコマンド"
+      },
+      {
+        "id": "d",
+        "text": "2は常にキャンセルを意味する",
+        "explanation": "通常は非ゼロの終了値である"
+      },
+      {
+        "id": "a",
+        "text": "ランナーが最後の外部終了値を反映する処理を付加",
+        "explanation": "LASTEXITCODE が残り得る"
+      },
+      {
+        "id": "c",
+        "text": "PowerShell はログを出すと失敗する",
+        "explanation": "出力の有無だけでは決まらない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "ランナーが最後の外部終了値を反映する処理を付加。LASTEXITCODE が残り得る。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "shell",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0172",
+    "category": "troubleshooting",
+    "subcategory": "timeout",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "手順の timeout-minutes: 0.5 で30秒の上限を設定しようとして検証に失敗。原因は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "引用符だけが不足",
+        "explanation": "小数のままでは有効にならない"
+      },
+      {
+        "id": "a",
+        "text": "正の整数が必要",
+        "explanation": "小数の分指定はサポートされない"
+      },
+      {
+        "id": "d",
+        "text": "秒単位のキーである",
+        "explanation": "指定は分単位"
+      },
+      {
+        "id": "b",
+        "text": "ジョブでしか設定できない",
+        "explanation": "手順にも使える"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "正の整数が必要。小数の分指定はサポートされない。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "timeout",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0173",
+    "category": "troubleshooting",
+    "subcategory": "timeout",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "セルフホスト機の長時間ジョブで開始直後は成功していた API 呼び出しが25時間後に認証失敗。ジョブ上限は30時間。既定トークンについて考慮する制約は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "利用は最長24時間",
+        "explanation": "ジョブの終了時刻より前に失効し得る"
+      },
+      {
+        "id": "d",
+        "text": "ログの保持期限まで有効",
+        "explanation": "保持日数とは別"
+      },
+      {
+        "id": "c",
+        "text": "初回 API 呼び出しで必ず失効",
+        "explanation": "単回専用ではない"
+      },
+      {
+        "id": "b",
+        "text": "ジョブ上限まで必ず有効",
+        "explanation": "トークン側に別の上限がある"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "利用は最長24時間。ジョブの終了時刻より前に失効し得る。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "timeout",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0174",
+    "category": "troubleshooting",
+    "subcategory": "environment",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "手動入力で production を選んだのに環境の保護が働かず Secret も空。ジョブに environment がない。必要な理解を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "入力を required にすれば保護される",
+        "explanation": "未入力防止だけである"
+      },
+      {
+        "id": "b",
+        "text": "配備ジョブで environment に選択値を指定",
+        "explanation": "その環境の保護と秘密値を適用する"
+      },
+      {
+        "id": "d",
+        "text": "run-name へ環境名を追加する",
+        "explanation": "表示名は保護に影響しない"
+      },
+      {
+        "id": "a",
+        "text": "環境入力は選択した名前を渡すだけ",
+        "explanation": "自動でジョブには関連付かない"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "環境入力は選択した名前を渡すだけ。自動でジョブには関連付かない。配備ジョブで environment に選択値を指定。その環境の保護と秘密値を適用する。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "environment",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0175",
+    "category": "troubleshooting",
+    "subcategory": "environment",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "環境変数を使うため deployment: false とした環境ジョブがカスタム保護ルール導入後に動かない。現行仕様は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "カスタム配備保護ルールと併用できない",
+        "explanation": "配備オブジェクトを省略する設定の制約"
+      },
+      {
+        "id": "d",
+        "text": "先に環境名を出力すれば通る",
+        "explanation": "スクリプトの表示では変更できない"
+      },
+      {
+        "id": "c",
+        "text": "変数の大文字小文字だけの問題",
+        "explanation": "保護と配備設定に制約がある"
+      },
+      {
+        "id": "b",
+        "text": "カスタムルールを自動で無視する",
+        "explanation": "非対応なので回避策にはならない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "カスタム配備保護ルールと併用できない。配備オブジェクトを省略する設定の制約。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "environment",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0176",
+    "category": "troubleshooting",
+    "subcategory": "timeout",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "タイムアウト未指定の通常ジョブが長時間動作した。ランナー側の制限を別にした場合、ジョブ定義の既定値は何分か？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "1,440",
+        "explanation": "24時間はトークン上限との混同"
+      },
+      {
+        "id": "d",
+        "text": "無制限",
+        "explanation": "未指定時にも既定の上限がある"
+      },
+      {
+        "id": "b",
+        "text": "60",
+        "explanation": "1時間に固定されない"
+      },
+      {
+        "id": "a",
+        "text": "360",
+        "explanation": "既定のジョブ上限は6時間"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "360。既定のジョブ上限は6時間。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "timeout",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0177",
+    "category": "troubleshooting",
+    "subcategory": "yaml",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "defaults.run のワークフロー全体の shell を入力式で指定してエラー。手順レベルと異なる制約は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "job の name が必要",
+        "explanation": "表示名の有無では解決しない"
+      },
+      {
+        "id": "c",
+        "text": "inputs は run 内でも使えない",
+        "explanation": "利用できる場所がある"
+      },
+      {
+        "id": "b",
+        "text": "既定では shell 自体を指定できない",
+        "explanation": "固定値なら可能"
+      },
+      {
+        "id": "a",
+        "text": "この既定設定では式やコンテキストを使えない",
+        "explanation": "固定のシェル名などで指定する"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "この既定設定では式やコンテキストを使えない。固定のシェル名などで指定する。",
+    "references": [
+      {
+        "title": "Workflow syntax for GitHub Actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      }
+    ],
+    "tags": [
+      "yaml",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0178",
+    "category": "troubleshooting",
+    "subcategory": "filters",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "オブジェクトに .* を使い抽出した値の並びが期待と違う。フィルター結果の順序は保証されるか？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "a",
+        "text": "保証されない",
+        "explanation": "オブジェクトに対する列挙順に依存すべきでない"
+      },
+      {
+        "id": "b",
+        "text": "常にキーの辞書順",
+        "explanation": "自動ソートは行われない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "保証されない。オブジェクトに対する列挙順に依存すべきでない。",
+    "references": [
+      {
+        "title": "Evaluate expressions in workflows and actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/expressions"
+      }
+    ],
+    "tags": [
+      "filters",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0179",
+    "category": "troubleshooting",
+    "subcategory": "expressions",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "ビルド番号に負の値を許さず 0 も有効とする。失敗ログに値 -1 があるのに if: inputs.build で通った。number 型での理由は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "d",
+        "text": "入力は未評価で残る",
+        "explanation": "if では式が評価される"
+      },
+      {
+        "id": "a",
+        "text": "負でも非ゼロは真",
+        "explanation": "範囲は明示的に比較する必要がある"
+      },
+      {
+        "id": "c",
+        "text": "0も常に真",
+        "explanation": "数値の0は偽"
+      },
+      {
+        "id": "b",
+        "text": "負数は絶対値化される",
+        "explanation": "真偽判定で絶対値化はしない"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "負でも非ゼロは真。範囲は明示的に比較する必要がある。",
+    "references": [
+      {
+        "title": "Evaluate expressions in workflows and actions - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/expressions"
+      }
+    ],
+    "tags": [
+      "expressions",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-TS-0180",
+    "category": "troubleshooting",
+    "subcategory": "contexts",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "ジョブ開始前に検証される runs-on で runner.os を参照して失敗した。手動入力や Matrix からラベルを組み立て直す場合、利用できるコンテキストを2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "id": "c",
+        "text": "runner",
+        "explanation": "選択前の実行機情報は使えない"
+      },
+      {
+        "id": "d",
+        "text": "steps",
+        "explanation": "まだ手順は実行されていない"
+      },
+      {
+        "id": "b",
+        "text": "matrix",
+        "explanation": "展開された軸を使用できる"
+      },
+      {
+        "id": "a",
+        "text": "inputs",
+        "explanation": "起動入力を参照できる"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "inputs。起動入力を参照できる。matrix。展開された軸を使用できる。",
+    "references": [
+      {
+        "title": "Contexts reference - GitHub Docs",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      }
+    ],
+    "tags": [
+      "contexts",
+      "troubleshooting"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  }
+]

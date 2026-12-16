@@ -1,0 +1,2886 @@
+[
+  {
+    "id": "GH200-SE-0031",
+    "category": "security",
+    "subcategory": "GITHUB_TOKEN",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "ワークフローで自動提供される GITHUB_TOKEN の実体は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "OIDCのIDトークン",
+        "explanation": "クラウド連携用とは別",
+        "id": "a"
+      },
+      {
+        "text": "起動者のPAT",
+        "explanation": "個人発行ではない",
+        "id": "b"
+      },
+      {
+        "text": "GitHub Appのインストールアクセストークン",
+        "explanation": "対象リポジトリに導入されたAppとして認証",
+        "id": "c"
+      },
+      {
+        "text": "SSHの秘密鍵",
+        "explanation": "鍵形式ではない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "対象リポジトリに導入されたAppとして認証。",
+    "references": [
+      {
+        "title": "GitHub · GITHUB_TOKEN",
+        "url": "https://docs.github.com/en/actions/concepts/security/github_token"
+      }
+    ],
+    "tags": [
+      "GITHUB_TOKEN",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0032",
+    "category": "security",
+    "subcategory": "GITHUB_TOKEN",
+    "difficulty": "beginner",
+    "type": "boolean",
+    "question": "同じ実行のbuildとtestジョブには、開始時にそれぞれ固有の GITHUB_TOKEN が用意される。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "ジョブ単位で生成される",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "ワークフロー全体の固定値ではない",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "ジョブ単位で生成される。",
+    "references": [
+      {
+        "title": "GitHub · GITHUB_TOKEN",
+        "url": "https://docs.github.com/en/actions/concepts/security/github_token"
+      }
+    ],
+    "tags": [
+      "GITHUB_TOKEN",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0033",
+    "category": "security",
+    "subcategory": "GITHUB_TOKEN",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "ビルド完了後に外部処理がそのジョブの GITHUB_TOKEN を再利用できなかった。最も直接的な原因は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "ブランチ名の違い",
+        "explanation": "ジョブ終了後は同じブランチでも無効",
+        "id": "a"
+      },
+      {
+        "text": "ログの削除",
+        "explanation": "期限を管理しない",
+        "id": "b"
+      },
+      {
+        "text": "成果物の保持期間",
+        "explanation": "認証とは別",
+        "id": "c"
+      },
+      {
+        "text": "ジョブ終了で失効",
+        "explanation": "上限時間前でも終了が期限となる",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "上限時間前でも終了が期限となる。",
+    "references": [
+      {
+        "title": "GitHub · GITHUB_TOKEN",
+        "url": "https://docs.github.com/en/actions/concepts/security/github_token"
+      }
+    ],
+    "tags": [
+      "GITHUB_TOKEN",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0034",
+    "category": "security",
+    "subcategory": "GITHUB_TOKEN",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "GitHubホスト型ランナーでジョブを最大限継続した場合、GITHUB_TOKEN の実効寿命の上限は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "5日",
+        "explanation": "自己ホストのジョブ上限",
+        "id": "a"
+      },
+      {
+        "text": "24時間",
+        "explanation": "自己ホストでの更新限界と混同",
+        "id": "b"
+      },
+      {
+        "text": "無期限",
+        "explanation": "一時的な認証",
+        "id": "c"
+      },
+      {
+        "text": "6時間",
+        "explanation": "ホスト型ジョブの実行上限が適用される",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "ホスト型ジョブの実行上限が適用される。",
+    "references": [
+      {
+        "title": "GitHub · GITHUB_TOKEN",
+        "url": "https://docs.github.com/en/actions/concepts/security/github_token"
+      }
+    ],
+    "tags": [
+      "GITHUB_TOKEN",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0035",
+    "category": "security",
+    "subcategory": "GITHUB_TOKEN",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "自己ホスト機で30時間の集計を続け、最後にAPI更新する。必要な設計判断を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "timeoutを延ばせば認証も延長",
+        "explanation": "別の制約がある",
+        "id": "a"
+      },
+      {
+        "text": "ジョブ自体とトークンの期限を分けて設計",
+        "explanation": "最大5日間のジョブでも認証は先に切れ得る",
+        "id": "b"
+      },
+      {
+        "text": "24時間超では別の認証方法を準備",
+        "explanation": "自動トークンの更新可能時間を超える",
+        "id": "c"
+      },
+      {
+        "text": "トークンを環境変数に複製",
+        "explanation": "コピーしても期限は不変",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "c"
+    ],
+    "explanation": "最大5日間のジョブでも認証は先に切れ得る。自動トークンの更新可能時間を超える。",
+    "references": [
+      {
+        "title": "GitHub · GITHUB_TOKEN",
+        "url": "https://docs.github.com/en/actions/concepts/security/github_token"
+      }
+    ],
+    "tags": [
+      "GITHUB_TOKEN",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0036",
+    "category": "security",
+    "subcategory": "GITHUB_TOKEN",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "privateのAから別のprivateのBにIssue登録したい。Aの通常トークンにissues書き込みを付けても失敗する理由は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "同じ所有者なら常に有効",
+        "explanation": "リポジトリ境界は残る",
+        "id": "a"
+      },
+      {
+        "text": "IssueはREST非対応",
+        "explanation": "APIで作成できる",
+        "id": "b"
+      },
+      {
+        "text": "トークンはAの範囲に限定",
+        "explanation": "Bへ許可された別の認証が必要",
+        "id": "c"
+      },
+      {
+        "text": "書き込みは読み取りを含まない",
+        "explanation": "対象範囲の問題",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "Bへ許可された別の認証が必要。",
+    "references": [
+      {
+        "title": "GitHub · GITHUB_TOKEN",
+        "url": "https://docs.github.com/en/actions/concepts/security/github_token"
+      }
+    ],
+    "tags": [
+      "GITHUB_TOKEN",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0037",
+    "category": "security",
+    "subcategory": "recursion",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "GITHUB_TOKENで自動コミットをpushしたがpush用のCIが連鎖しない。通常の理由は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "checkout不足",
+        "explanation": "push成功後の判定と無関係",
+        "id": "a"
+      },
+      {
+        "text": "再帰的な実行を防ぐ仕組み",
+        "explanation": "自動トークンによるpushは新規実行を起こさない",
+        "id": "b"
+      },
+      {
+        "text": "ログが未完成",
+        "explanation": "ログ転送は起動条件でない",
+        "id": "c"
+      },
+      {
+        "text": "必ずタグが必要",
+        "explanation": "通常のブランチpushも対象にできる",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "自動トークンによるpushは新規実行を起こさない。",
+    "references": [
+      {
+        "title": "GitHub · recursion",
+        "url": "https://docs.github.com/en/actions/concepts/security/github_token"
+      }
+    ],
+    "tags": [
+      "recursion",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0038",
+    "category": "security",
+    "subcategory": "dispatch",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "GITHUB_TOKENによるイベントからでも対象の定義があれば明示的に実行を開始できるイベントを2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "repository_dispatch",
+        "explanation": "外部通知型も例外",
+        "id": "a"
+      },
+      {
+        "text": "push",
+        "explanation": "再帰起動を抑止",
+        "id": "b"
+      },
+      {
+        "text": "workflow_dispatch",
+        "explanation": "明示的な起動の例外",
+        "id": "c"
+      },
+      {
+        "text": "issues",
+        "explanation": "通常の抑止対象",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "c"
+    ],
+    "explanation": "外部通知型も例外。明示的な起動の例外。",
+    "references": [
+      {
+        "title": "GitHub · dispatch",
+        "url": "https://docs.github.com/en/actions/concepts/security/github_token"
+      }
+    ],
+    "tags": [
+      "dispatch",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0039",
+    "category": "security",
+    "subcategory": "pull_request",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "GitHub.comでGITHUB_TOKENを使いPRを新規作成した。openedに一致するワークフローは現行仕様でどう扱われる？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "無条件に即実行",
+        "explanation": "承認が必要",
+        "id": "a"
+      },
+      {
+        "text": "承認待ちの実行が作られる",
+        "explanation": "書き込み権限者が開始を承認できる",
+        "id": "b"
+      },
+      {
+        "text": "一切作られない",
+        "explanation": "openedは例外",
+        "id": "c"
+      },
+      {
+        "text": "必ず自動承認",
+        "explanation": "起動者の権限だけで決まらない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "書き込み権限者が開始を承認できる。",
+    "references": [
+      {
+        "title": "GitHub · pull_request",
+        "url": "https://docs.github.com/en/actions/concepts/security/github_token"
+      }
+    ],
+    "tags": [
+      "pull_request",
+      "security",
+      "b."
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0040",
+    "category": "security",
+    "subcategory": "pull_request",
+    "difficulty": "advanced",
+    "type": "multiple",
+    "question": "GitHub.comでGITHUB_TOKENによるPR変更のうち、承認待ち実行を作る例外に該当するものを2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "closed",
+        "explanation": "クローズは対象外",
+        "id": "a"
+      },
+      {
+        "text": "synchronize",
+        "explanation": "PRの更新が対象",
+        "id": "b"
+      },
+      {
+        "text": "labeled",
+        "explanation": "ラベル追加は対象外",
+        "id": "c"
+      },
+      {
+        "text": "reopened",
+        "explanation": "再オープンが対象",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "d"
+    ],
+    "explanation": "PRの更新が対象。再オープンが対象。",
+    "references": [
+      {
+        "title": "GitHub · pull_request",
+        "url": "https://docs.github.com/en/actions/concepts/security/github_token"
+      }
+    ],
+    "tags": [
+      "pull_request",
+      "security",
+      "b."
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0041",
+    "category": "security",
+    "subcategory": "automation",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "自動作成PRでGITHUB_TOKEN固有の承認待ちを避けたい。組織が許可し他の承認条件がない。作成に使える代替認証を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "適切なGitHub Appのインストールトークン",
+        "explanation": "別のAppとして操作",
+        "id": "a"
+      },
+      {
+        "text": "必要な権限を持つPAT",
+        "explanation": "ユーザーの認証で作成",
+        "id": "b"
+      },
+      {
+        "text": "クラウド用のOIDC JWT",
+        "explanation": "GitHubのPR作成用ではない",
+        "id": "c"
+      },
+      {
+        "text": "GITHUB_TOKENを別名で渡す",
+        "explanation": "実体が変わらない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "別のAppとして操作。ユーザーの認証で作成。",
+    "references": [
+      {
+        "title": "GitHub · automation",
+        "url": "https://docs.github.com/en/actions/concepts/security/github_token"
+      }
+    ],
+    "tags": [
+      "automation",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0042",
+    "category": "security",
+    "subcategory": "Pages",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "ブランチからのPagesビルドを使う場合、GITHUB_TOKENで公開ブランチにコミットをpushすれば自動的にPagesビルドが起動する。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "通常の利用者によるpushと異なる",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "このトークンでのワークフローからのpushはPagesビルドを開始しない",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "このトークンでのワークフローからのpushはPagesビルドを開始しない。",
+    "references": [
+      {
+        "title": "GitHub · Pages",
+        "url": "https://docs.github.com/en/actions/concepts/security/github_token"
+      }
+    ],
+    "tags": [
+      "Pages",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0043",
+    "category": "security",
+    "subcategory": "PAT",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "対応済みの操作で、本人として一つのリポジトリにだけアクセスしたい。PATの推奨種類は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "Appの秘密鍵",
+        "explanation": "個人用トークンではない",
+        "id": "a"
+      },
+      {
+        "text": "classicの広いrepoスコープ",
+        "explanation": "対象を余分に含み得る",
+        "id": "b"
+      },
+      {
+        "text": "OIDCトークン",
+        "explanation": "PATではない",
+        "id": "c"
+      },
+      {
+        "text": "Fine-grained PAT",
+        "explanation": "リポジトリと操作を細かく指定できる",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "リポジトリと操作を細かく指定できる。",
+    "references": [
+      {
+        "title": "GitHub · PAT",
+        "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens"
+      }
+    ],
+    "tags": [
+      "PAT",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0044",
+    "category": "security",
+    "subcategory": "PAT",
+    "difficulty": "beginner",
+    "type": "boolean",
+    "question": "一般メンバーがclassic PATにadmin:orgを指定すれば、本人にない組織管理権限を獲得できる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "スコープだけで本人の権限は拡張されない",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "利用可能な操作は本人の権限で制限される",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "利用可能な操作は本人の権限で制限される。",
+    "references": [
+      {
+        "title": "GitHub · PAT",
+        "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens"
+      }
+    ],
+    "tags": [
+      "PAT",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0045",
+    "category": "security",
+    "subcategory": "PAT",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "退職したメンバーが発行したPATが、本人の組織アクセス削除後に使えなくなった。該当する種類は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "classicとfine-grainedの両方",
+        "explanation": "どちらも発行者のアクセスに依存",
+        "id": "a"
+      },
+      {
+        "text": "どちらも失効日まで有効",
+        "explanation": "権限削除の影響を受ける",
+        "id": "b"
+      },
+      {
+        "text": "fine-grainedだけ",
+        "explanation": "従来型も本人に紐付く",
+        "id": "c"
+      },
+      {
+        "text": "classicだけ",
+        "explanation": "詳細設定型も個人に依存",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "どちらも発行者のアクセスに依存。",
+    "references": [
+      {
+        "title": "GitHub · PAT",
+        "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens"
+      }
+    ],
+    "tags": [
+      "PAT",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0046",
+    "category": "security",
+    "subcategory": "PAT",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "一つのFine-grained PATで所有者の異なる2組織の非公開リポジトリをまとめて更新したい。何が制約になる？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "Resource ownerを一つに限定",
+        "explanation": "別所有者には別設計が必要",
+        "id": "a"
+      },
+      {
+        "text": "公開リポジトリしか対象外にできない",
+        "explanation": "所有者をまたぐ問題は解決しない",
+        "id": "b"
+      },
+      {
+        "text": "読み取り専用",
+        "explanation": "書き込み許可も選択可能",
+        "id": "c"
+      },
+      {
+        "text": "1トークンで1リポジトリ限定",
+        "explanation": "同じ所有者なら複数選べる",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "別所有者には別設計が必要。",
+    "references": [
+      {
+        "title": "GitHub · PAT",
+        "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens"
+      }
+    ],
+    "tags": [
+      "PAT",
+      "security",
+      "e-"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0047",
+    "category": "security",
+    "subcategory": "PAT",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "組織がFine-grained PATに承認を要求している。一般メンバーのトークンがpendingの間に可能なことは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "組織Secretの更新",
+        "explanation": "書き込みは不可",
+        "id": "a"
+      },
+      {
+        "text": "公開リソースの読み取り",
+        "explanation": "承認前は公開情報に限られる",
+        "id": "b"
+      },
+      {
+        "text": "非公開コードの取得",
+        "explanation": "承認が必要",
+        "id": "c"
+      },
+      {
+        "text": "非公開Issueの作成",
+        "explanation": "まだ承認されていない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "承認前は公開情報に限られる。",
+    "references": [
+      {
+        "title": "GitHub · PAT",
+        "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens"
+      }
+    ],
+    "tags": [
+      "PAT",
+      "security",
+      "e-"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0048",
+    "category": "security",
+    "subcategory": "PAT",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "組織所有者が自組織向けのFine-grained PATを要求した。承認必須設定下で一般メンバーと違う点は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "所有者の要求は自動承認",
+        "explanation": "管理レビューの例外",
+        "id": "a"
+      },
+      {
+        "text": "他組織も自動承認",
+        "explanation": "所有者の範囲は一つ",
+        "id": "b"
+      },
+      {
+        "text": "所有者は発行不可",
+        "explanation": "発行できる",
+        "id": "c"
+      },
+      {
+        "text": "全操作が自動付与",
+        "explanation": "権限の指定は別",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "管理レビューの例外。",
+    "references": [
+      {
+        "title": "GitHub · PAT",
+        "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens"
+      }
+    ],
+    "tags": [
+      "PAT",
+      "security",
+      "e-"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0049",
+    "category": "security",
+    "subcategory": "PAT",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "所属組織がFine-grained PATのResource owner候補に出ない。管理者に確認する対象は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "リポジトリ既定ブランチ",
+        "explanation": "所有者選択に影響しない",
+        "id": "a"
+      },
+      {
+        "text": "Artifact保持日数",
+        "explanation": "無関係",
+        "id": "b"
+      },
+      {
+        "text": "環境のレビュー担当者",
+        "explanation": "デプロイ保護用",
+        "id": "c"
+      },
+      {
+        "text": "組織のFine-grained PAT禁止設定",
+        "explanation": "禁止すると選択肢に出ない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "禁止すると選択肢に出ない。",
+    "references": [
+      {
+        "title": "GitHub · PAT",
+        "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens"
+      }
+    ],
+    "tags": [
+      "PAT",
+      "security",
+      "e-",
+      "ow"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0050",
+    "category": "security",
+    "subcategory": "PAT",
+    "difficulty": "beginner",
+    "type": "boolean",
+    "question": "使用期限なしのPATを1年以上一度も使わなかった。自動削除されることがある。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "GitHubは1年間使われていないPATを自動削除する",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "期限未設定でも未使用対策がある",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "GitHubは1年間使われていないPATを自動削除する。",
+    "references": [
+      {
+        "title": "GitHub · PAT",
+        "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens"
+      }
+    ],
+    "tags": [
+      "PAT",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0051",
+    "category": "security",
+    "subcategory": "PAT",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "Fine-grained PATの有効期間は発行者だけで決まり、組織やEnterpriseは無期限指定を制限できない。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "上位の制約を無視している",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "管理者の最大有効期間ポリシーが適用され得る",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "管理者の最大有効期間ポリシーが適用され得る。",
+    "references": [
+      {
+        "title": "GitHub · PAT",
+        "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens"
+      }
+    ],
+    "tags": [
+      "PAT",
+      "security",
+      "e-"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0052",
+    "category": "security",
+    "subcategory": "PAT",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "個人のFine-grained PATを60本発行して組織の長期自動化を運用する案を見直す。妥当な指摘を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "上限はリポジトリごとに60本",
+        "explanation": "その基準ではない",
+        "id": "a"
+      },
+      {
+        "text": "期限なしなら上限対象外",
+        "explanation": "寿命と本数は別",
+        "id": "b"
+      },
+      {
+        "text": "発行数の上限50本を超える",
+        "explanation": "本人が作成できる上限に抵触",
+        "id": "c"
+      },
+      {
+        "text": "組織連携にはGitHub Appを検討",
+        "explanation": "個人依存を避け拡張しやすい",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c",
+      "d"
+    ],
+    "explanation": "本人が作成できる上限に抵触。個人依存を避け拡張しやすい。",
+    "references": [
+      {
+        "title": "GitHub · PAT",
+        "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens"
+      }
+    ],
+    "tags": [
+      "PAT",
+      "security",
+      "e-"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0053",
+    "category": "security",
+    "subcategory": "PAT",
+    "difficulty": "advanced",
+    "type": "multiple",
+    "question": "現行の公式制約でFine-grained PATの機能差に注意すべきAPIやサービスを2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "所有するリポジトリの内容取得",
+        "explanation": "適切な権限で対応",
+        "id": "a"
+      },
+      {
+        "text": "Checks API",
+        "explanation": "未対応として記載",
+        "id": "b"
+      },
+      {
+        "text": "所有するリポジトリのIssue閲覧",
+        "explanation": "個別に許可可能",
+        "id": "c"
+      },
+      {
+        "text": "Packages",
+        "explanation": "詳細設定型の対象外として記載",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "d"
+    ],
+    "explanation": "未対応として記載。詳細設定型の対象外として記載。",
+    "references": [
+      {
+        "title": "GitHub · PAT",
+        "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens"
+      }
+    ],
+    "tags": [
+      "PAT",
+      "security",
+      "e-"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0054",
+    "category": "security",
+    "subcategory": "PAT",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "組織メンバーではなく外部コラボレーターとして非公開リポジトリに参加している。PAT使用を許可している場合に公式資料が案内する選択は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "所有者のPATを借りる",
+        "explanation": "本人のアクセスとして扱えない",
+        "id": "a"
+      },
+      {
+        "text": "Fine-grained PATのみ",
+        "explanation": "対象外のケース",
+        "id": "b"
+      },
+      {
+        "text": "組織のOIDCトークン",
+        "explanation": "GitHubのPATではない",
+        "id": "c"
+      },
+      {
+        "text": "classic PAT",
+        "explanation": "外部協力者としてのアクセスは詳細設定型に制限がある",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "外部協力者としてのアクセスは詳細設定型に制限がある。",
+    "references": [
+      {
+        "title": "GitHub · PAT",
+        "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens"
+      }
+    ],
+    "tags": [
+      "PAT",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0055",
+    "category": "security",
+    "subcategory": "PAT",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "チームにFine-grained PATの推奨権限を案内する。実際のトークン値を共有せず、発行画面の初期値を揃える方法は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "アクションのリリースタグで設定",
+        "explanation": "作成フォームに反映されない",
+        "id": "a"
+      },
+      {
+        "text": "対応パラメーター付きの作成リンク",
+        "explanation": "フォームへ事前入力できる",
+        "id": "b"
+      },
+      {
+        "text": "公開Issueに認証ヘッダーを貼る",
+        "explanation": "認証情報の露出になる",
+        "id": "c"
+      },
+      {
+        "text": "発行済みトークンをURLに含める",
+        "explanation": "機密値が漏れる",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "フォームへ事前入力できる。",
+    "references": [
+      {
+        "title": "GitHub · PAT",
+        "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens"
+      }
+    ],
+    "tags": [
+      "PAT",
+      "security",
+      "e-"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0056",
+    "category": "security",
+    "subcategory": "OIDC",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "クラウド側でJWTの利用対象サービスを確認する標準クレームは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "sub",
+        "explanation": "主体の識別",
+        "id": "a"
+      },
+      {
+        "text": "exp",
+        "explanation": "有効期限",
+        "id": "b"
+      },
+      {
+        "text": "iss",
+        "explanation": "発行者の識別",
+        "id": "c"
+      },
+      {
+        "text": "aud",
+        "explanation": "受信対象を表す",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "受信対象を表す。",
+    "references": [
+      {
+        "title": "GitHub · OIDC",
+        "url": "https://docs.github.com/en/actions/reference/security/oidc"
+      }
+    ],
+    "tags": [
+      "OIDC",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0057",
+    "category": "security",
+    "subcategory": "OIDC",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "GitHub.comでaudienceをカスタマイズしていない。組織所有のリポジトリが要求する既定audは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "GitHub APIのURL",
+        "explanation": "所有者を示さない",
+        "id": "a"
+      },
+      {
+        "text": "実行ジョブID",
+        "explanation": "対象サービスではない",
+        "id": "b"
+      },
+      {
+        "text": "ブランチ名",
+        "explanation": "refの情報",
+        "id": "c"
+      },
+      {
+        "text": "所有組織のURL",
+        "explanation": "リポジトリ所有者のURLが既定",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "リポジトリ所有者のURLが既定。",
+    "references": [
+      {
+        "title": "GitHub · OIDC",
+        "url": "https://docs.github.com/en/actions/reference/security/oidc"
+      }
+    ],
+    "tags": [
+      "OIDC",
+      "security",
+      "b."
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0058",
+    "category": "security",
+    "subcategory": "OIDC",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "標準の主体形式で環境名が prod:east のとき、sub内で環境名部分はどう表現される？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "prod%3Aeast",
+        "explanation": "区切りと区別するためコロンをエンコード",
+        "id": "a"
+      },
+      {
+        "text": "prod:east",
+        "explanation": "生の区切りを使わない",
+        "id": "b"
+      },
+      {
+        "text": "prodeast",
+        "explanation": "文字を削除しない",
+        "id": "c"
+      },
+      {
+        "text": "prod/east",
+        "explanation": "スラッシュへの変換ではない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "区切りと区別するためコロンをエンコード。",
+    "references": [
+      {
+        "title": "GitHub · OIDC",
+        "url": "https://docs.github.com/en/actions/reference/security/oidc"
+      }
+    ],
+    "tags": [
+      "OIDC",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0059",
+    "category": "security",
+    "subcategory": "OIDC",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "GitHub.comで不変の主体クレーム形式へ移行した。旧来の名前だけを照合するポリシーが失敗する。新たに含まれる識別子を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "リポジトリID",
+        "explanation": "名前の再利用による誤認を防ぐ",
+        "id": "a"
+      },
+      {
+        "text": "コミット作成者のメール",
+        "explanation": "名前への追加項目ではない",
+        "id": "b"
+      },
+      {
+        "text": "ランナーのMACアドレス",
+        "explanation": "主体の構成要素ではない",
+        "id": "c"
+      },
+      {
+        "text": "所有者ID",
+        "explanation": "所有者名に結合される",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "d"
+    ],
+    "explanation": "名前の再利用による誤認を防ぐ。所有者名に結合される。",
+    "references": [
+      {
+        "title": "GitHub · OIDC",
+        "url": "https://docs.github.com/en/actions/reference/security/oidc"
+      }
+    ],
+    "tags": [
+      "OIDC",
+      "security",
+      "b."
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0060",
+    "category": "security",
+    "subcategory": "OIDC",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "同一組織内でも特定の再利用ワークフロー経由だけをクラウドが許す。対応するクレームを個別に評価できる場合の参照先は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "repository_owner",
+        "explanation": "所有者だけで定義を特定できない",
+        "id": "a"
+      },
+      {
+        "text": "job_workflow_ref",
+        "explanation": "呼び出された再利用ワークフローのパスとref",
+        "id": "b"
+      },
+      {
+        "text": "run_number",
+        "explanation": "実行番号",
+        "id": "c"
+      },
+      {
+        "text": "actor",
+        "explanation": "起動者",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "呼び出された再利用ワークフローのパスとref。",
+    "references": [
+      {
+        "title": "GitHub · OIDC",
+        "url": "https://docs.github.com/en/actions/reference/security/oidc"
+      }
+    ],
+    "tags": [
+      "OIDC",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  }
+,
+  {
+    "id": "GH200-SE-0061",
+    "category": "security",
+    "subcategory": "OIDC",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "通常のPR実行でジョブが staging 環境を参照する。カスタム設定なしのsub末尾は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "event:pull_request",
+        "explanation": "標準の形式と異なる",
+        "id": "a"
+      },
+      {
+        "text": "pull_request",
+        "explanation": "環境なしの場合",
+        "id": "b"
+      },
+      {
+        "text": "ref:refs/heads/staging",
+        "explanation": "環境はブランチでない",
+        "id": "c"
+      },
+      {
+        "text": "environment:staging",
+        "explanation": "環境指定がPRより優先",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "環境指定がPRより優先。",
+    "references": [
+      {
+        "title": "GitHub · OIDC",
+        "url": "https://docs.github.com/en/actions/reference/security/oidc"
+      }
+    ],
+    "tags": [
+      "OIDC",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0062",
+    "category": "security",
+    "subcategory": "OIDC",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "環境未指定・非PRのタグ v3 でリリースする。標準のsubでブランチ名との取り違えを避ける末尾は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "pull_request",
+        "explanation": "PR用",
+        "id": "a"
+      },
+      {
+        "text": "ref:refs/heads/v3",
+        "explanation": "同名のブランチになる",
+        "id": "b"
+      },
+      {
+        "text": "ref:refs/tags/v3",
+        "explanation": "タグの完全参照を含む",
+        "id": "c"
+      },
+      {
+        "text": "environment:v3",
+        "explanation": "環境用",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "タグの完全参照を含む。",
+    "references": [
+      {
+        "title": "GitHub · OIDC",
+        "url": "https://docs.github.com/en/actions/reference/security/oidc"
+      }
+    ],
+    "tags": [
+      "OIDC",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0063",
+    "category": "security",
+    "subcategory": "OIDC",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "環境指定がないPRでブランチ用のsubだけを許可した。トークン交換できない理由は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "PRではJWTを発行できない",
+        "explanation": "主体の条件と発行可否は別",
+        "id": "a"
+      },
+      {
+        "text": "audがPR番号になる",
+        "explanation": "対象者と主体は別",
+        "id": "b"
+      },
+      {
+        "text": "主体がpull_requestを含む",
+        "explanation": "PR時の標準主体はブランチ形式と異なる",
+        "id": "c"
+      },
+      {
+        "text": "必ずタグ主体になる",
+        "explanation": "タグ起動ではない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "PR時の標準主体はブランチ形式と異なる。",
+    "references": [
+      {
+        "title": "GitHub · OIDC",
+        "url": "https://docs.github.com/en/actions/reference/security/oidc"
+      }
+    ],
+    "tags": [
+      "OIDC",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0064",
+    "category": "security",
+    "subcategory": "OIDC",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "GitHubホスト型からの要求に限定したい。対応プロバイダーで利用するクレームは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "repository_visibility",
+        "explanation": "公開範囲",
+        "id": "a"
+      },
+      {
+        "text": "runner_environment",
+        "explanation": "実行機の種別を示す",
+        "id": "b"
+      },
+      {
+        "text": "actor",
+        "explanation": "起動者",
+        "id": "c"
+      },
+      {
+        "text": "environment",
+        "explanation": "デプロイ環境名",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "実行機の種別を示す。",
+    "references": [
+      {
+        "title": "GitHub · OIDC",
+        "url": "https://docs.github.com/en/actions/reference/security/oidc"
+      }
+    ],
+    "tags": [
+      "OIDC",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0065",
+    "category": "security",
+    "subcategory": "OIDC",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "名前変更に影響されにくい数値IDで所有組織と対象リポジトリを照合したい。個別クレームを2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "run_id",
+        "explanation": "実行単位の識別子",
+        "id": "a"
+      },
+      {
+        "text": "repository_id",
+        "explanation": "対象リポジトリID",
+        "id": "b"
+      },
+      {
+        "text": "repository_owner_id",
+        "explanation": "所有者のID",
+        "id": "c"
+      },
+      {
+        "text": "actor_id",
+        "explanation": "個人の識別子",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "c"
+    ],
+    "explanation": "対象リポジトリID。所有者のID。",
+    "references": [
+      {
+        "title": "GitHub · OIDC",
+        "url": "https://docs.github.com/en/actions/reference/security/oidc"
+      }
+    ],
+    "tags": [
+      "OIDC",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0066",
+    "category": "security",
+    "subcategory": "OIDC",
+    "difficulty": "advanced",
+    "type": "multiple",
+    "question": "IDトークンの有効期間について、発行日時と区別して、使用開始可能な時刻と期限を表すクレームを2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "exp",
+        "explanation": "期限",
+        "id": "a"
+      },
+      {
+        "text": "iat",
+        "explanation": "発行時刻",
+        "id": "b"
+      },
+      {
+        "text": "nbf",
+        "explanation": "有効になる時刻",
+        "id": "c"
+      },
+      {
+        "text": "jti",
+        "explanation": "トークン識別子",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "c"
+    ],
+    "explanation": "期限。有効になる時刻。",
+    "references": [
+      {
+        "title": "GitHub · OIDC",
+        "url": "https://docs.github.com/en/actions/reference/security/oidc"
+      }
+    ],
+    "tags": [
+      "OIDC",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0067",
+    "category": "security",
+    "subcategory": "OIDC",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "本番ロールで、可動タグの名前だけでなく再利用ワークフロー自体の特定コミットを検査したい。使えるクレームは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "job_workflow_sha",
+        "explanation": "再利用する定義のコミットを示す",
+        "id": "a"
+      },
+      {
+        "text": "workflow",
+        "explanation": "ワークフロー名",
+        "id": "b"
+      },
+      {
+        "text": "ref_type",
+        "explanation": "参照の種類",
+        "id": "c"
+      },
+      {
+        "text": "head_ref",
+        "explanation": "PR作業元",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "再利用する定義のコミットを示す。",
+    "references": [
+      {
+        "title": "GitHub · OIDC",
+        "url": "https://docs.github.com/en/actions/reference/security/oidc"
+      }
+    ],
+    "tags": [
+      "OIDC",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0068",
+    "category": "security",
+    "subcategory": "OIDC",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "組織で環境クレームを必須の include_claim_keys に加えた。環境を宣言しないジョブをそのまま使えるか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "環境指定を追加する必要がある",
+        "explanation": "environmentを含める場合は実際の環境が必要",
+        "id": "a"
+      },
+      {
+        "text": "自動でproductionが選ばれる",
+        "explanation": "その既定値はない",
+        "id": "b"
+      },
+      {
+        "text": "runner_environmentで代用される",
+        "explanation": "実行機の種類とは別",
+        "id": "c"
+      },
+      {
+        "text": "mainなら省略可",
+        "explanation": "参照名は環境の代替にならない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "environmentを含める場合は実際の環境が必要。",
+    "references": [
+      {
+        "title": "GitHub · OIDC",
+        "url": "https://docs.github.com/en/actions/reference/security/oidc"
+      }
+    ],
+    "tags": [
+      "OIDC",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0069",
+    "category": "security",
+    "subcategory": "OIDC",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "監査で同じ実行を再試行した回を区別したい。OIDCで使えるクレームの組は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "repository と ref",
+        "explanation": "同じ版で複数回実行可能",
+        "id": "a"
+      },
+      {
+        "text": "actor と actor_id",
+        "explanation": "同一人物なら変わらない",
+        "id": "b"
+      },
+      {
+        "text": "run_id と run_attempt",
+        "explanation": "同じ実行内の試行を区別できる",
+        "id": "c"
+      },
+      {
+        "text": "workflow と repository_id",
+        "explanation": "試行番号がない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "同じ実行内の試行を区別できる。",
+    "references": [
+      {
+        "title": "GitHub · OIDC",
+        "url": "https://docs.github.com/en/actions/reference/security/oidc"
+      }
+    ],
+    "tags": [
+      "OIDC",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0070",
+    "category": "security",
+    "subcategory": "OIDC",
+    "difficulty": "advanced",
+    "type": "boolean",
+    "question": "GitHub Enterprise ServerでもGitHub.comと同じ不変の主体クレーム形式を必ず使える。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "提供先の違いがある",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "不変の主体クレームはGHESでは未提供",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "不変の主体クレームはGHESでは未提供。",
+    "references": [
+      {
+        "title": "GitHub · OIDC",
+        "url": "https://docs.github.com/en/actions/reference/security/oidc"
+      }
+    ],
+    "tags": [
+      "OIDC",
+      "security",
+      "b."
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0071",
+    "category": "security",
+    "subcategory": "OIDC",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "PRのマージ先をmainに制限し、さらにprivateリポジトリであることを判別する。両方をサポートするクラウドで調べる値を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "runner_environment",
+        "explanation": "実行機の種別",
+        "id": "a"
+      },
+      {
+        "text": "repository_visibility",
+        "explanation": "可視性を示す",
+        "id": "b"
+      },
+      {
+        "text": "head_ref",
+        "explanation": "変更の提出元",
+        "id": "c"
+      },
+      {
+        "text": "base_ref",
+        "explanation": "マージ先を示す",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "d"
+    ],
+    "explanation": "可視性を示す。マージ先を示す。",
+    "references": [
+      {
+        "title": "GitHub · OIDC",
+        "url": "https://docs.github.com/en/actions/reference/security/oidc"
+      }
+    ],
+    "tags": [
+      "OIDC",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0072",
+    "category": "security",
+    "subcategory": "attestations",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "GitHubの成果物証明で署名と検証の基盤として使われるのは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "Git LFS",
+        "explanation": "大容量ファイルの管理",
+        "id": "a"
+      },
+      {
+        "text": "Sigstore",
+        "explanation": "ソフトウェア署名と証明の検証を支える",
+        "id": "b"
+      },
+      {
+        "text": "Dependabot",
+        "explanation": "依存関係の更新",
+        "id": "c"
+      },
+      {
+        "text": "CODEOWNERS",
+        "explanation": "レビュー担当の管理",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "ソフトウェア署名と証明の検証を支える。",
+    "references": [
+      {
+        "title": "GitHub · attestations",
+        "url": "https://docs.github.com/en/actions/concepts/security/artifact-attestations"
+      }
+    ],
+    "tags": [
+      "attestations",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0073",
+    "category": "security",
+    "subcategory": "SLSA",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "GitHubの成果物証明単独で対応するSLSA v1.0 Buildの水準は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "Level 1",
+        "explanation": "署名付きの来歴でさらに上の水準に対応",
+        "id": "a"
+      },
+      {
+        "text": "Level 2",
+        "explanation": "ビルドと成果物を署名付きで対応付ける",
+        "id": "b"
+      },
+      {
+        "text": "Level 3",
+        "explanation": "ビルド工程の分離など追加対策が必要",
+        "id": "c"
+      },
+      {
+        "text": "Level 0",
+        "explanation": "来歴なしの状態とは異なる",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "ビルドと成果物を署名付きで対応付ける。",
+    "references": [
+      {
+        "title": "GitHub · SLSA",
+        "url": "https://docs.github.com/en/actions/concepts/security/artifact-attestations"
+      }
+    ],
+    "tags": [
+      "SLSA",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0074",
+    "category": "security",
+    "subcategory": "SLSA",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "来歴の生成に加え、SLSA Build Level 3を目指す際のビルド設計を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "審査済みの再利用ワークフローに集約",
+        "explanation": "信頼するビルド手順を統一",
+        "id": "a"
+      },
+      {
+        "text": "ログ保持を長期化するだけ",
+        "explanation": "分離を実現できない",
+        "id": "b"
+      },
+      {
+        "text": "署名済みなら任意スクリプトを無条件に信用",
+        "explanation": "処理の検証が不足",
+        "id": "c"
+      },
+      {
+        "text": "呼び出し側からビルド工程を隔離",
+        "explanation": "来歴の信頼を支える",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "d"
+    ],
+    "explanation": "信頼するビルド手順を統一。来歴の信頼を支える。",
+    "references": [
+      {
+        "title": "GitHub · SLSA",
+        "url": "https://docs.github.com/en/actions/concepts/security/artifact-attestations"
+      }
+    ],
+    "tags": [
+      "SLSA",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0075",
+    "category": "security",
+    "subcategory": "Sigstore",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "公開リポジトリで生成した証明バンドルがGitHubのほかにも記録される場所は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "ジョブ内の一時領域だけ",
+        "explanation": "長期の検証を説明できない",
+        "id": "a"
+      },
+      {
+        "text": "開発者の秘密鍵ストア",
+        "explanation": "個人鍵の保管とは別",
+        "id": "b"
+      },
+      {
+        "text": "公開の変更不能な透明性ログ",
+        "explanation": "Public Good Instanceを使う",
+        "id": "c"
+      },
+      {
+        "text": "Actionsの依存キャッシュだけ",
+        "explanation": "証明の記録先と異なる",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "Public Good Instanceを使う。",
+    "references": [
+      {
+        "title": "GitHub · Sigstore",
+        "url": "https://docs.github.com/en/actions/concepts/security/artifact-attestations"
+      }
+    ],
+    "tags": [
+      "Sigstore",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0076",
+    "category": "security",
+    "subcategory": "Sigstore",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "非公開リポジトリの証明も、公開版と同じ透明性ログでインターネットに公開される。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "非公開版は別のインスタンス",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "GitHubの非公開向けSigstoreは透明性ログを持たない",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "GitHubの非公開向けSigstoreは透明性ログを持たない。",
+    "references": [
+      {
+        "title": "GitHub · Sigstore",
+        "url": "https://docs.github.com/en/actions/concepts/security/artifact-attestations"
+      }
+    ],
+    "tags": [
+      "Sigstore",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0077",
+    "category": "security",
+    "subcategory": "provenance",
+    "difficulty": "beginner",
+    "type": "multiple",
+    "question": "ビルド来歴から由来を追跡する際に記録される情報を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "ビルド元コミットSHA",
+        "explanation": "対象コードを特定",
+        "id": "a"
+      },
+      {
+        "text": "起動イベント",
+        "explanation": "生成の契機を確認",
+        "id": "b"
+      },
+      {
+        "text": "署名鍵の秘密部分",
+        "explanation": "証明に含めない",
+        "id": "c"
+      },
+      {
+        "text": "利用者の端末パス",
+        "explanation": "ビルド時の情報ではない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "対象コードを特定。生成の契機を確認。",
+    "references": [
+      {
+        "title": "GitHub · provenance",
+        "url": "https://docs.github.com/en/actions/concepts/security/artifact-attestations"
+      }
+    ],
+    "tags": [
+      "provenance",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0078",
+    "category": "security",
+    "subcategory": "attestations",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "ghcr.io/acme/app:latest を証明する。actions/attest のsubject-nameは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "ghcr.io/acme/app:latest",
+        "explanation": "タグを含めてはいけない",
+        "id": "a"
+      },
+      {
+        "text": "latest",
+        "explanation": "イメージ名ではない",
+        "id": "b"
+      },
+      {
+        "text": "ghcr.io/acme/app",
+        "explanation": "タグを除く完全修飾の名前",
+        "id": "c"
+      },
+      {
+        "text": "acme/app",
+        "explanation": "レジストリが不足",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "タグを除く完全修飾の名前。",
+    "references": [
+      {
+        "title": "GitHub · attestations",
+        "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations"
+      }
+    ],
+    "tags": [
+      "attestations",
+      "security",
+      "r.",
+      "t-"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0079",
+    "category": "security",
+    "subcategory": "SBOM",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "バイナリ dist/app とその部品表 bom.json に対する証明を作る。入力先の正しい組を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "subject-name に dist/app",
+        "explanation": "コンテナ用の指定",
+        "id": "a"
+      },
+      {
+        "text": "sbom-path に bom.json",
+        "explanation": "生成された部品表",
+        "id": "b"
+      },
+      {
+        "text": "subject-path に dist/app",
+        "explanation": "部品表の対象",
+        "id": "c"
+      },
+      {
+        "text": "subject-path に bom.json",
+        "explanation": "対象と説明ファイルが逆",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "c"
+    ],
+    "explanation": "生成された部品表。部品表の対象。",
+    "references": [
+      {
+        "title": "GitHub · SBOM",
+        "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations"
+      }
+    ],
+    "tags": [
+      "SBOM",
+      "security",
+      "m."
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0080",
+    "category": "security",
+    "subcategory": "attestations",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "GitHub CLIでコンテナイメージの証明を検証する。対象引数として適切なのは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "oci://ghcr.io/acme/app:v2",
+        "explanation": "OCIとして完全な名前を指定",
+        "id": "a"
+      },
+      {
+        "text": "app:v2",
+        "explanation": "レジストリと接頭辞がない",
+        "id": "b"
+      },
+      {
+        "text": "https://ghcr.io/acme/app:v2",
+        "explanation": "HTTPリンクとして指定しない",
+        "id": "c"
+      },
+      {
+        "text": "docker://ghcr.io/acme/app:v2",
+        "explanation": "ステップでのusesと混同",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "OCIとして完全な名前を指定。",
+    "references": [
+      {
+        "title": "GitHub · attestations",
+        "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations"
+      }
+    ],
+    "tags": [
+      "attestations",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0081",
+    "category": "security",
+    "subcategory": "SBOM",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "gh attestation verify で既定の来歴ではなくSPDXの証明を指定したい。どのフラグを使う？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "--help",
+        "explanation": "利用方法を表示",
+        "id": "a"
+      },
+      {
+        "text": "--format",
+        "explanation": "表示の形式を変える",
+        "id": "b"
+      },
+      {
+        "text": "--predicate-type",
+        "explanation": "既定以外の述語を選ぶ",
+        "id": "c"
+      },
+      {
+        "text": "-R",
+        "explanation": "対象リポジトリを指定",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "既定以外の述語を選ぶ。",
+    "references": [
+      {
+        "title": "GitHub · SBOM",
+        "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations"
+      }
+    ],
+    "tags": [
+      "SBOM",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0082",
+    "category": "security",
+    "subcategory": "SBOM",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "actions/attest の公式手順で対応している部品表の仕様を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "CycloneDX",
+        "explanation": "対応する別のSBOM形式",
+        "id": "a"
+      },
+      {
+        "text": "SARIF",
+        "explanation": "解析結果の交換用",
+        "id": "b"
+      },
+      {
+        "text": "SPDX",
+        "explanation": "対応するSBOM形式",
+        "id": "c"
+      },
+      {
+        "text": "JUnit XML",
+        "explanation": "テスト結果用",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "c"
+    ],
+    "explanation": "対応する別のSBOM形式。対応するSBOM形式。",
+    "references": [
+      {
+        "title": "GitHub · SBOM",
+        "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations"
+      }
+    ],
+    "tags": [
+      "SBOM",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0083",
+    "category": "security",
+    "subcategory": "attestations",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "証明の詳細を機械可読な形で後続の確認処理に渡すための gh attestation verify オプションは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "--predicate-type json",
+        "explanation": "証明の種類と混同",
+        "id": "a"
+      },
+      {
+        "text": "--format json",
+        "explanation": "詳細をJSONで表示",
+        "id": "b"
+      },
+      {
+        "text": "--help",
+        "explanation": "詳細データを返さない",
+        "id": "c"
+      },
+      {
+        "text": "-R json",
+        "explanation": "リポジトリの指定になる",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "詳細をJSONで表示。",
+    "references": [
+      {
+        "title": "GitHub · attestations",
+        "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations"
+      }
+    ],
+    "tags": [
+      "attestations",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0084",
+    "category": "security",
+    "subcategory": "permissions",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "テストはコード読み取りだけ、公開ジョブだけがリリースを作る。権限の適切な配分は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "テストだけ書き込み",
+        "explanation": "公開側が不足",
+        "id": "a"
+      },
+      {
+        "text": "全ジョブwrite-all",
+        "explanation": "テストにも過剰",
+        "id": "b"
+      },
+      {
+        "text": "全ジョブに管理者PAT",
+        "explanation": "必要範囲を超える",
+        "id": "c"
+      },
+      {
+        "text": "既定はcontents読み取り、公開ジョブだけ書き込み",
+        "explanation": "不要なジョブで変更権限を削減",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "不要なジョブで変更権限を削減。",
+    "references": [
+      {
+        "title": "GitHub · permissions",
+        "url": "https://docs.github.com/en/actions/reference/security/secure-use"
+      }
+    ],
+    "tags": [
+      "permissions",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0085",
+    "category": "security",
+    "subcategory": "secrets",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "すべての登録済みSecretが、それを受け取っていないジョブでも自動的に伏せ字になると仮定できる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "ランナーが扱える値に限界がある",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "そのジョブで使用されランナーから認識できる値が対象",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "そのジョブで使用されランナーから認識できる値が対象。",
+    "references": [
+      {
+        "title": "GitHub · secrets",
+        "url": "https://docs.github.com/en/actions/reference/security/secure-use"
+      }
+    ],
+    "tags": [
+      "secrets",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0086",
+    "category": "security",
+    "subcategory": "secrets",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "秘密鍵から署名付きJWTを生成した。鍵はSecretに登録済みだがJWTも機密として扱う。必要な対策は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "標準エラーだけに表示",
+        "explanation": "ログに残り得る",
+        "id": "a"
+      },
+      {
+        "text": "JWTも別途マスク対象へ登録",
+        "explanation": "生成値は元の秘密鍵と一致しない",
+        "id": "b"
+      },
+      {
+        "text": "鍵の登録だけに依存",
+        "explanation": "別文字列の漏えいを防げない",
+        "id": "c"
+      },
+      {
+        "text": "URLエンコードして生ログ保存",
+        "explanation": "変換後の保護がない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "生成値は元の秘密鍵と一致しない。",
+    "references": [
+      {
+        "title": "GitHub · secrets",
+        "url": "https://docs.github.com/en/actions/reference/security/secure-use"
+      }
+    ],
+    "tags": [
+      "secrets",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0087",
+    "category": "security",
+    "subcategory": "secrets",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "CLIが失敗した場合だけ資格情報をログに出していないか監査する。推奨する検証を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正常終了時だけ確認",
+        "explanation": "異常経路が検証されない",
+        "id": "a"
+      },
+      {
+        "text": "終了コードだけ集計",
+        "explanation": "表示内容を検出できない",
+        "id": "b"
+      },
+      {
+        "text": "標準出力と標準エラーを両方確認",
+        "explanation": "想定外の記録先を検査",
+        "id": "c"
+      },
+      {
+        "text": "成功用と失敗用のテスト入力を用意",
+        "explanation": "エラー時の経路も動かす",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c",
+      "d"
+    ],
+    "explanation": "想定外の記録先を検査。エラー時の経路も動かす。",
+    "references": [
+      {
+        "title": "GitHub · secrets",
+        "url": "https://docs.github.com/en/actions/reference/security/secure-use"
+      }
+    ],
+    "tags": [
+      "secrets",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0088",
+    "category": "security",
+    "subcategory": "injection",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "外部入力を処理する部分をJavaScriptアクションへ移す。シェルコード生成を避ける実装は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "入力を連結してシェル実行",
+        "explanation": "命令とデータが混在",
+        "id": "a"
+      },
+      {
+        "text": "文字列をそのままeval",
+        "explanation": "入力をコード化してしまう",
+        "id": "b"
+      },
+      {
+        "text": "入力をシェルファイルとして保存し実行",
+        "explanation": "信頼できない内容を実行する",
+        "id": "c"
+      },
+      {
+        "text": "データを引数として受け取り言語内で処理",
+        "explanation": "入力からスクリプトを生成しない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "入力からスクリプトを生成しない。",
+    "references": [
+      {
+        "title": "GitHub · injection",
+        "url": "https://docs.github.com/en/actions/reference/security/secure-use"
+      }
+    ],
+    "tags": [
+      "injection",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0089",
+    "category": "security",
+    "subcategory": "audit",
+    "difficulty": "beginner",
+    "type": "multiple",
+    "question": "サードパーティアクションへ資格情報を渡す必要がある。情報の流れを監査する確認点を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "リリース名の長さ",
+        "explanation": "情報の取り扱いとは無関係",
+        "id": "a"
+      },
+      {
+        "text": "通信先が想定したホストか",
+        "explanation": "意図しない送信を防止",
+        "id": "b"
+      },
+      {
+        "text": "バッジの色",
+        "explanation": "送信先を保証しない",
+        "id": "c"
+      },
+      {
+        "text": "ログ出力に機密値が含まれないか",
+        "explanation": "実行履歴からの漏えいを確認",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "d"
+    ],
+    "explanation": "意図しない送信を防止。実行履歴からの漏えいを確認。",
+    "references": [
+      {
+        "title": "GitHub · audit",
+        "url": "https://docs.github.com/en/actions/reference/security/secure-use"
+      }
+    ],
+    "tags": [
+      "audit",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0090",
+    "category": "security",
+    "subcategory": "secrets",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "書き込み権限のある共同開発者を信用できなくても、リポジトリSecretは設定画面から読めないのでワークフロー経由の使用を考慮しなくてよい。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "設定画面だけで評価できない",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "書き込み可能な利用者はワークフローからSecretを扱えるため資格情報を最小権限に絞る",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "書き込み可能な利用者はワークフローからSecretを扱えるため資格情報を最小権限に絞る。",
+    "references": [
+      {
+        "title": "GitHub · secrets",
+        "url": "https://docs.github.com/en/actions/reference/security/secure-use"
+      }
+    ],
+    "tags": [
+      "secrets",
+      "security"
+    ],
+    "createdAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-16",
+    "verificationStatus": "verified"
+  }
+]
