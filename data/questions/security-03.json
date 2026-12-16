@@ -1,0 +1,2905 @@
+[
+  {
+    "id": "GH200-SE-0091",
+    "category": "security",
+    "subcategory": "cache",
+    "difficulty": "beginner",
+    "type": "multiple",
+    "question": "actions/cache を使って依存ディレクトリを復元する際、必須の入力を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "path",
+        "explanation": "対象ファイルの場所を指定する",
+        "id": "a"
+      },
+      {
+        "text": "restore-keys",
+        "explanation": "代替候補は任意",
+        "id": "b"
+      },
+      {
+        "text": "key",
+        "explanation": "検索するエントリを識別する",
+        "id": "c"
+      },
+      {
+        "text": "enableCrossOsArchive",
+        "explanation": "OS間の共有は任意",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "c"
+    ],
+    "explanation": "対象ファイルの場所を指定する。検索するエントリを識別する。",
+    "references": [
+      {
+        "title": "GitHub · cache",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching"
+      }
+    ],
+    "tags": [
+      "cache",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0092",
+    "category": "security",
+    "subcategory": "cache",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "依存ファイル名をすべて連結したキーが600文字になった。actions/cache の挙動は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "先頭512文字で検索",
+        "explanation": "自動短縮はされない",
+        "id": "a"
+      },
+      {
+        "text": "完全一致検索は可能",
+        "explanation": "検索用も制約を受ける",
+        "id": "b"
+      },
+      {
+        "text": "保存だけスキップ",
+        "explanation": "キー自体が上限違反",
+        "id": "c"
+      },
+      {
+        "text": "失敗する",
+        "explanation": "最大512文字なのでハッシュなどで短くする",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "最大512文字なのでハッシュなどで短くする。",
+    "references": [
+      {
+        "title": "GitHub · cache",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching"
+      }
+    ],
+    "tags": [
+      "cache",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0093",
+    "category": "security",
+    "subcategory": "cache",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "一つのキャッシュに2つのディレクトリを含めたい。pathの指定方法は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "keyにパスを連結",
+        "explanation": "識別名だけでは対象に含まれない",
+        "id": "a"
+      },
+      {
+        "text": "複数行の文字列で一行ずつ指定",
+        "explanation": "パスを改行で区切れる",
+        "id": "b"
+      },
+      {
+        "text": "同じ入力名を2回書く",
+        "explanation": "重複キーになる",
+        "id": "c"
+      },
+      {
+        "text": "restore-keysに第2のパスを追加",
+        "explanation": "検索候補用で保存場所ではない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "パスを改行で区切れる。",
+    "references": [
+      {
+        "title": "GitHub · cache",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching"
+      }
+    ],
+    "tags": [
+      "cache",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0094",
+    "category": "security",
+    "subcategory": "cache",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "通常の書き込み可能な actions/cache でミスした直後、ジョブのテストが失敗した。常に失敗時の内容が自動保存される。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "保存にはジョブの成功が必要",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "標準の自動保存は正常終了が条件",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "標準の自動保存は正常終了が条件。",
+    "references": [
+      {
+        "title": "GitHub · cache",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching"
+      }
+    ],
+    "tags": [
+      "cache",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0095",
+    "category": "security",
+    "subcategory": "cache",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "キャッシュ取得に成功したが主キーではなく代替キーで見つかった。actions/cache の cache-hit はどの文字列になる？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "true",
+        "explanation": "完全一致のときだけ",
+        "id": "a"
+      },
+      {
+        "text": "partial",
+        "explanation": "専用の語は返さない",
+        "id": "b"
+      },
+      {
+        "text": "false",
+        "explanation": "復元されたが主キーに完全一致しなかった",
+        "id": "c"
+      },
+      {
+        "text": "空文字列",
+        "explanation": "候補が何も見つからない場合",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "復元されたが主キーに完全一致しなかった。",
+    "references": [
+      {
+        "title": "GitHub · cache",
+        "url": "https://github.com/actions/cache"
+      }
+    ],
+    "tags": [
+      "cache",
+      "security",
+      "e-"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0096",
+    "category": "security",
+    "subcategory": "cache",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "主キーが一致しないすべての場合に依存関係の更新を実行したい。cache-hit が空文字列でも動く条件は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "steps.deps.outputs.cache-hit == 'true'",
+        "explanation": "完全一致だけで動く",
+        "id": "a"
+      },
+      {
+        "text": "steps.deps.outputs.cache-hit == 'false'",
+        "explanation": "空文字列の場合を落とす",
+        "id": "b"
+      },
+      {
+        "text": "steps.deps.outputs.cache-hit != 'true'",
+        "explanation": "部分一致と完全なミスの両方を含む",
+        "id": "c"
+      },
+      {
+        "text": "steps.deps.outputs.cache-hit == ''",
+        "explanation": "代替キーで復元した場合を落とす",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "部分一致と完全なミスの両方を含む。",
+    "references": [
+      {
+        "title": "GitHub · cache",
+        "url": "https://github.com/actions/cache"
+      }
+    ],
+    "tags": [
+      "cache",
+      "security",
+      "e-"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0097",
+    "category": "security",
+    "subcategory": "cache",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "同じブランチで主キーの完全一致はない。restore-keys として先に詳細な接頭辞、次に一般的な接頭辞を指定した。異なる候補に部分一致した場合の優先順位は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "全候補で作成が最新のもの",
+        "explanation": "接頭辞の優先順を無視している",
+        "id": "a"
+      },
+      {
+        "text": "後に記述した一般候補",
+        "explanation": "逆順ではない",
+        "id": "b"
+      },
+      {
+        "text": "先に記述した詳細な候補",
+        "explanation": "指定順に検索し一致した段階で採用する",
+        "id": "c"
+      },
+      {
+        "text": "最小サイズ",
+        "explanation": "容量比較は行わない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "指定順に検索し一致した段階で採用する。",
+    "references": [
+      {
+        "title": "GitHub · cache",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching"
+      }
+    ],
+    "tags": [
+      "cache",
+      "security",
+      "e-"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0098",
+    "category": "security",
+    "subcategory": "cache",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "featureブランチ自身に代替キー一致、既定のmainに主キー完全一致がある。両方同じキャッシュ版で復元可能。どちらになる？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "両方をマージ",
+        "explanation": "復元時に合成しない",
+        "id": "a"
+      },
+      {
+        "text": "両方を破棄",
+        "explanation": "競合エラーにはならない",
+        "id": "b"
+      },
+      {
+        "text": "main側の主キー候補",
+        "explanation": "既定側へ進む前に現在のブランチで見つかる",
+        "id": "c"
+      },
+      {
+        "text": "feature側の代替候補",
+        "explanation": "現在のブランチで検索を終えてから既定ブランチへ進む",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "現在のブランチで検索を終えてから既定ブランチへ進む。",
+    "references": [
+      {
+        "title": "GitHub · cache",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching"
+      }
+    ],
+    "tags": [
+      "cache",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0099",
+    "category": "security",
+    "subcategory": "cache",
+    "difficulty": "advanced",
+    "type": "multiple",
+    "question": "既定mainから分岐したintegrationを宛先とする通常のPRをテストする。提出元自身以外に、復元元になり得るブランチを2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "無関係なfeature-b",
+        "explanation": "兄弟ブランチは対象外",
+        "id": "a"
+      },
+      {
+        "text": "別のPRだけのマージref",
+        "explanation": "他PRの専用領域は復元できない",
+        "id": "b"
+      },
+      {
+        "text": "main",
+        "explanation": "既定ブランチのキャッシュが利用可能",
+        "id": "c"
+      },
+      {
+        "text": "integration",
+        "explanation": "PRのベースも対象",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c",
+      "d"
+    ],
+    "explanation": "既定ブランチのキャッシュが利用可能。PRのベースも対象。",
+    "references": [
+      {
+        "title": "GitHub · cache",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching"
+      }
+    ],
+    "tags": [
+      "cache",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0100",
+    "category": "security",
+    "subcategory": "cache",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "独立した2本の作業ブランチで直接の相互参照ができない。共通の依存キャッシュを効率的に使う構成は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "共通の既定ブランチに事前生成",
+        "explanation": "両ブランチから復元できる",
+        "id": "a"
+      },
+      {
+        "text": "別のPRで一度だけ保存",
+        "explanation": "PR専用範囲になる",
+        "id": "b"
+      },
+      {
+        "text": "別のリポジトリで同名キーを保存",
+        "explanation": "リポジトリ境界を越えない",
+        "id": "c"
+      },
+      {
+        "text": "一方だけに生成",
+        "explanation": "兄弟ブランチからは復元不可",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "両ブランチから復元できる。",
+    "references": [
+      {
+        "title": "GitHub · cache",
+        "url": "https://github.com/actions/cache/blob/main/tips-and-workarounds.md"
+      }
+    ],
+    "tags": [
+      "cache",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0101",
+    "category": "security",
+    "subcategory": "cache",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "リリースタグv1とv2が同じコミットを指せば、v1タグの実行だけで保存したキャッシュをv2タグ実行でも直接復元できる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "同じ内容でもスコープは別",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "異なるタグ名のキャッシュにはアクセスできない",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "異なるタグ名のキャッシュにはアクセスできない。",
+    "references": [
+      {
+        "title": "GitHub · cache",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching"
+      }
+    ],
+    "tags": [
+      "cache",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0102",
+    "category": "security",
+    "subcategory": "cache",
+    "difficulty": "beginner",
+    "type": "boolean",
+    "question": "同じリポジトリ・同じブランチで、別ワークフローが作成したキャッシュをキーと版が一致すれば利用できる。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "ワークフローをまたいで共有可能",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "ファイル名ごとの完全分離ではない",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "ワークフローをまたいで共有可能。",
+    "references": [
+      {
+        "title": "GitHub · cache",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching"
+      }
+    ],
+    "tags": [
+      "cache",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0103",
+    "category": "security",
+    "subcategory": "cache-mode",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "信頼度の低いジョブで既存のキャッシュを使いたいが、新しいエントリを保存する権限を持たせたくない。cache-mode の最小設定は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "write-only",
+        "explanation": "保存しかできない",
+        "id": "a"
+      },
+      {
+        "text": "read",
+        "explanation": "復元だけ許可",
+        "id": "b"
+      },
+      {
+        "text": "none",
+        "explanation": "復元も不可",
+        "id": "c"
+      },
+      {
+        "text": "write",
+        "explanation": "読み書き両方を許可",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "復元だけ許可。",
+    "references": [
+      {
+        "title": "GitHub · cache-mode",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching"
+      }
+    ],
+    "tags": [
+      "cache-mode",
+      "security",
+      "e-"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0104",
+    "category": "security",
+    "subcategory": "cache-mode",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "配布用依存を外部キャッシュに依存せず再生成し、次回のために保存だけ許可する。現在のジョブで最適な設定は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "cache-mode: read",
+        "explanation": "保存が許可されない",
+        "id": "a"
+      },
+      {
+        "text": "cache-mode: write-only",
+        "explanation": "保存を許可し既存内容を読ませない",
+        "id": "b"
+      },
+      {
+        "text": "cache-mode: write",
+        "explanation": "既存内容も読める",
+        "id": "c"
+      },
+      {
+        "text": "cache-mode: none",
+        "explanation": "新しい保存もできない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "保存を許可し既存内容を読ませない。",
+    "references": [
+      {
+        "title": "GitHub · cache-mode",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching"
+      }
+    ],
+    "tags": [
+      "cache-mode",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0105",
+    "category": "security",
+    "subcategory": "cache-mode",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "通常のpushで、全ジョブは既定でキャッシュに触れず信頼済みbuildだけに読み書きを許す。必要な設定を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "buildジョブのcache-modeをwrite",
+        "explanation": "ジョブ単位の指定が既定を上書き",
+        "id": "a"
+      },
+      {
+        "text": "ワークフローのcache-modeをnone",
+        "explanation": "既定は両方禁止",
+        "id": "b"
+      },
+      {
+        "text": "buildだけread",
+        "explanation": "再生成内容を保存できない",
+        "id": "c"
+      },
+      {
+        "text": "全体をwrite",
+        "explanation": "他のジョブにも過剰な権限",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "ジョブ単位の指定が既定を上書き。既定は両方禁止。",
+    "references": [
+      {
+        "title": "GitHub · cache-mode",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching"
+      }
+    ],
+    "tags": [
+      "cache-mode",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0106",
+    "category": "security",
+    "subcategory": "cache-mode",
+    "difficulty": "advanced",
+    "type": "multiple",
+    "question": "既定ブランチのスコープで起動し明示的な上書きがない。標準でキャッシュが読み取り専用になるイベントを2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "push",
+        "explanation": "書き込み可能な契機に含まれる",
+        "id": "a"
+      },
+      {
+        "text": "workflow_run",
+        "explanation": "既定の書き込み許可対象外",
+        "id": "b"
+      },
+      {
+        "text": "schedule",
+        "explanation": "許可対象の一つ",
+        "id": "c"
+      },
+      {
+        "text": "issue_comment",
+        "explanation": "外部から影響される契機を制限",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "d"
+    ],
+    "explanation": "既定の書き込み許可対象外。外部から影響される契機を制限。",
+    "references": [
+      {
+        "title": "GitHub · cache-mode",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching"
+      }
+    ],
+    "tags": [
+      "cache-mode",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0107",
+    "category": "security",
+    "subcategory": "cache-poisoning",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "既定ブランチで外部から影響される処理と高権限処理がキャッシュを利用する。汚染リスクを抑えて再利用する方針を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "信頼できるpush実行で更新",
+        "explanation": "作成者を制御できる",
+        "id": "a"
+      },
+      {
+        "text": "すべての結果を高権限側で無条件に実行",
+        "explanation": "作成元を信頼できない",
+        "id": "b"
+      },
+      {
+        "text": "低信頼側は cache-mode: read と actions/cache/restore を使う",
+        "explanation": "書き込み権限を与えず、不要な保存処理も避ける",
+        "id": "c"
+      },
+      {
+        "text": "低信頼側に明示的な書き込みを許可",
+        "explanation": "保護が弱まる",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "c"
+    ],
+    "explanation": "作成者を制御できる。書き込み権限を与えず、不要な保存処理も避ける。",
+    "references": [
+      {
+        "title": "GitHub · cache-poisoning",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching"
+      }
+    ],
+    "tags": [
+      "cache-poisoning",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0108",
+    "category": "security",
+    "subcategory": "cache",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "依存アーカイブが存在するかだけ確認し、転送を避けて軽量な判定を行うための入力は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "enableCrossOsArchive: true",
+        "explanation": "互換アーカイブの設定",
+        "id": "a"
+      },
+      {
+        "text": "fail-on-cache-miss: true",
+        "explanation": "失敗条件を変える",
+        "id": "b"
+      },
+      {
+        "text": "restore-keys",
+        "explanation": "候補を増やす",
+        "id": "c"
+      },
+      {
+        "text": "lookup-only: true",
+        "explanation": "検索だけでダウンロードを省く",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "検索だけでダウンロードを省く。",
+    "references": [
+      {
+        "title": "GitHub · cache",
+        "url": "https://github.com/actions/cache"
+      }
+    ],
+    "tags": [
+      "cache",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0109",
+    "category": "security",
+    "subcategory": "cache",
+    "difficulty": "advanced",
+    "type": "boolean",
+    "question": "actions/cache の lookup-only を有効化したら、同じアクションの保存処理も自動的に完全停止する。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "検索処理と保存処理を混同している",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "ダウンロードは省くが保存時の挙動は変更しない",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "ダウンロードは省くが保存時の挙動は変更しない。",
+    "references": [
+      {
+        "title": "GitHub · cache",
+        "url": "https://github.com/actions/cache"
+      }
+    ],
+    "tags": [
+      "cache",
+      "security",
+      "p-"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0110",
+    "category": "security",
+    "subcategory": "cache",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "必要なキャッシュがない場合は次の高コストな処理へ進まずステップを失敗させる。専用入力は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "enableCrossOsArchive: false",
+        "explanation": "OS間共有の制御",
+        "id": "a"
+      },
+      {
+        "text": "restore-keysを省略",
+        "explanation": "主キーのミスでも通常は失敗しない",
+        "id": "b"
+      },
+      {
+        "text": "fail-on-cache-miss: true",
+        "explanation": "該当エントリが見つからない場合に失敗する",
+        "id": "c"
+      },
+      {
+        "text": "lookup-only: true",
+        "explanation": "有無を調べるだけ",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "該当エントリが見つからない場合に失敗する。",
+    "references": [
+      {
+        "title": "GitHub · cache",
+        "url": "https://github.com/actions/cache"
+      }
+    ],
+    "tags": [
+      "cache",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0111",
+    "category": "security",
+    "subcategory": "cache",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "大容量キャッシュの一部が転送中に停止した。セグメント単位で打ち切る待ち時間を分指定する環境変数は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "RUNNER_TEMP",
+        "explanation": "一時領域の場所",
+        "id": "a"
+      },
+      {
+        "text": "RUNNER_DEBUG",
+        "explanation": "詳細診断用",
+        "id": "b"
+      },
+      {
+        "text": "SEGMENT_DOWNLOAD_TIMEOUT_MINS",
+        "explanation": "分単位で個別ダウンロードの上限を設定する",
+        "id": "c"
+      },
+      {
+        "text": "GITHUB_ENV",
+        "explanation": "変数登録に使うファイル",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "分単位で個別ダウンロードの上限を設定する。",
+    "references": [
+      {
+        "title": "GitHub · cache",
+        "url": "https://github.com/actions/cache"
+      }
+    ],
+    "tags": [
+      "cache",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0112",
+    "category": "security",
+    "subcategory": "cache",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "最小構成のジョブコンテナ内だけで actions/cache がアーカイブ処理に失敗する。最初に確認すべき必須ツールは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "POSIX互換tar",
+        "explanation": "実行パスから利用できる必要がある",
+        "id": "a"
+      },
+      {
+        "text": "GitHub CLI",
+        "explanation": "キャッシュを手動管理する場合の選択肢",
+        "id": "b"
+      },
+      {
+        "text": "Docker Compose",
+        "explanation": "複数コンテナ構成の管理用",
+        "id": "c"
+      },
+      {
+        "text": "kubectl",
+        "explanation": "Kubernetes管理用",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "実行パスから利用できる必要がある。",
+    "references": [
+      {
+        "title": "GitHub · cache",
+        "url": "https://github.com/actions/cache"
+      }
+    ],
+    "tags": [
+      "cache",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0113",
+    "category": "security",
+    "subcategory": "cache",
+    "difficulty": "advanced",
+    "type": "multiple",
+    "question": "自己ホスト型WindowsでOS間キャッシュを利用したい。公式READMEで必要なツールを2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "zstd",
+        "explanation": "共通の圧縮方式に必要",
+        "id": "a"
+      },
+      {
+        "text": "GNU tar",
+        "explanation": "互換アーカイブの処理に必要",
+        "id": "b"
+      },
+      {
+        "text": "7-Zip",
+        "explanation": "必須ツールの代用には指定されていない",
+        "id": "c"
+      },
+      {
+        "text": "Git LFS",
+        "explanation": "大容量ファイルの版管理用",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "共通の圧縮方式に必要。互換アーカイブの処理に必要。",
+    "references": [
+      {
+        "title": "GitHub · cache",
+        "url": "https://github.com/actions/cache"
+      }
+    ],
+    "tags": [
+      "cache",
+      "security",
+      "ow"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0114",
+    "category": "security",
+    "subcategory": "cache",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "Linuxで保存したOS非依存のデータをWindowsランナーでも復元したい。Windows側で明示する入力は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "lookup-only: true",
+        "explanation": "ダウンロードを止めてしまう",
+        "id": "a"
+      },
+      {
+        "text": "pathにOS名を追加",
+        "explanation": "別の保存対象になる",
+        "id": "b"
+      },
+      {
+        "text": "enableCrossOsArchive: true",
+        "explanation": "異なるOSとの共有を有効にする",
+        "id": "c"
+      },
+      {
+        "text": "fail-on-cache-miss: false",
+        "explanation": "失敗判定の設定",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "異なるOSとの共有を有効にする。",
+    "references": [
+      {
+        "title": "GitHub · cache",
+        "url": "https://github.com/actions/cache/blob/main/tips-and-workarounds.md"
+      }
+    ],
+    "tags": [
+      "cache",
+      "security",
+      "ow"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0115",
+    "category": "security",
+    "subcategory": "cache",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "複数OSで同一キャッシュを使う。アーカイブ機能は有効でファイル形式も共通。復元時の差異を減らす注意点を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "ホームディレクトリの実パスを固定",
+        "explanation": "OS間で一致しない",
+        "id": "a"
+      },
+      {
+        "text": "ワークスペース相対パスを利用",
+        "explanation": "異なる絶対パスへの依存を減らせる",
+        "id": "b"
+      },
+      {
+        "text": "シンボリックリンクへの依存を避ける",
+        "explanation": "OSで扱いが異なる",
+        "id": "c"
+      },
+      {
+        "text": "OS固有のネイティブ実行物も共有",
+        "explanation": "実行形式が一致しない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "c"
+    ],
+    "explanation": "異なる絶対パスへの依存を減らせる。OSで扱いが異なる。",
+    "references": [
+      {
+        "title": "GitHub · cache",
+        "url": "https://github.com/actions/cache/blob/main/tips-and-workarounds.md"
+      }
+    ],
+    "tags": [
+      "cache",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0116",
+    "category": "security",
+    "subcategory": "cache",
+    "difficulty": "beginner",
+    "type": "boolean",
+    "question": "WindowsとLinuxで依存キャッシュを共有できるようにしても、OS固有のコンパイル済みモジュールが必ず両方で動くわけではない。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "共有するのは互換ファイルに限定する",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "アーカイブの互換性は実行形式を変換しない",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "共有するのは互換ファイルに限定する。",
+    "references": [
+      {
+        "title": "GitHub · cache",
+        "url": "https://github.com/actions/cache"
+      }
+    ],
+    "tags": [
+      "cache",
+      "security",
+      "ow"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0117",
+    "category": "security",
+    "subcategory": "cache",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "actions/cache v5 を古い自己ホスト型で使う前に確認する最低ランナーバージョンは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "2.320.0",
+        "explanation": "要求された版に達しない",
+        "id": "a"
+      },
+      {
+        "text": "2.327.1",
+        "explanation": "Node.js 24で動くv5の必要条件",
+        "id": "b"
+      },
+      {
+        "text": "2.300.0",
+        "explanation": "最低版より古い",
+        "id": "c"
+      },
+      {
+        "text": "2.327.0",
+        "explanation": "パッチ番号が不足",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "Node.js 24で動くv5の必要条件。",
+    "references": [
+      {
+        "title": "GitHub · cache",
+        "url": "https://github.com/actions/cache"
+      }
+    ],
+    "tags": [
+      "cache",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0118",
+    "category": "security",
+    "subcategory": "cache",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "GitHubのCaches画面で全ブランチを対象に特定のキーを絞り込む検索構文は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "path: linux-deps",
+        "explanation": "パス条件ではない",
+        "id": "a"
+      },
+      {
+        "text": "key: linux-deps",
+        "explanation": "key条件で使用ブランチをまたいで絞り込める",
+        "id": "b"
+      },
+      {
+        "text": "id=linux-deps",
+        "explanation": "数値識別子の検索ではない",
+        "id": "c"
+      },
+      {
+        "text": "branch: linux-deps",
+        "explanation": "ブランチとキーを混同",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "key条件で使用ブランチをまたいで絞り込める。",
+    "references": [
+      {
+        "title": "GitHub · cache",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manage-caches"
+      }
+    ],
+    "tags": [
+      "cache",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0119",
+    "category": "security",
+    "subcategory": "cache",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "大量のPR用キャッシュで既定ブランチのキャッシュが頻繁に退避される。不要な再作成を減らす対処は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "終了済みPRだけ保持を延長",
+        "explanation": "消費容量が減らない",
+        "id": "a"
+      },
+      {
+        "text": "各PRで毎回異なるキーを作成",
+        "explanation": "保存件数が増える",
+        "id": "b"
+      },
+      {
+        "text": "終了したPRの専用キャッシュを早めに削除",
+        "explanation": "利用範囲の狭いデータによる圧迫を減らす",
+        "id": "c"
+      },
+      {
+        "text": "既定ブランチのキャッシュを優先削除",
+        "explanation": "再生成を増やす",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "利用範囲の狭いデータによる圧迫を減らす。",
+    "references": [
+      {
+        "title": "GitHub · cache",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manage-caches"
+      }
+    ],
+    "tags": [
+      "cache",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0120",
+    "category": "security",
+    "subcategory": "cache",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "取得専用トークンでactions/cacheが保存を試み、cache write deniedと記録された。現在の公式READMEによる扱いは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "別リポジトリへ保存",
+        "explanation": "対象は切り替わらない",
+        "id": "a"
+      },
+      {
+        "text": "常にジョブ失敗",
+        "explanation": "保存拒否は警告に留まる",
+        "id": "b"
+      },
+      {
+        "text": "自動で書き込み権限を取得",
+        "explanation": "権限は増えない",
+        "id": "c"
+      },
+      {
+        "text": "警告を示し保存を省く",
+        "explanation": "この拒否だけではジョブを失敗させない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "この拒否だけではジョブを失敗させない。",
+    "references": [
+      {
+        "title": "GitHub · cache",
+        "url": "https://github.com/actions/cache"
+      }
+    ],
+    "tags": [
+      "cache",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0121",
+    "category": "security",
+    "subcategory": "cache-api",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "組織全体のアクティブなキャッシュ使用量を集計済みの値として取得する。GET /orgs/acme/actions/cache/ の続きは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "retention-limit",
+        "explanation": "保持上限の管理用",
+        "id": "a"
+      },
+      {
+        "text": "usage-by-repository",
+        "explanation": "リポジトリごとの内訳",
+        "id": "b"
+      },
+      {
+        "text": "usage",
+        "explanation": "組織合計のサイズと件数を取得する",
+        "id": "c"
+      },
+      {
+        "text": "storage-limit",
+        "explanation": "容量上限と実績は別",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "組織合計のサイズと件数を取得する。",
+    "references": [
+      {
+        "title": "GitHub · cache-api",
+        "url": "https://docs.github.com/en/rest/actions/cache"
+      }
+    ],
+    "tags": [
+      "cache-api",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0122",
+    "category": "security",
+    "subcategory": "cache-api",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "組織のキャッシュを削除した直後、使用量APIに古い合計値が返った。最初の対応は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "ジョブをすべて再実行",
+        "explanation": "新規保存を招く可能性がある",
+        "id": "a"
+      },
+      {
+        "text": "容量上限を引き上げる",
+        "explanation": "表示の更新とは無関係",
+        "id": "b"
+      },
+      {
+        "text": "同じ削除を連続実行",
+        "explanation": "集計遅延は解決しない",
+        "id": "c"
+      },
+      {
+        "text": "約5分の更新周期を考慮し再確認",
+        "explanation": "集計値への反映に時間差がある",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "集計値への反映に時間差がある。",
+    "references": [
+      {
+        "title": "GitHub · cache-api",
+        "url": "https://docs.github.com/en/rest/actions/cache"
+      }
+    ],
+    "tags": [
+      "cache-api",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0123",
+    "category": "security",
+    "subcategory": "cache-api",
+    "difficulty": "advanced",
+    "type": "multiple",
+    "question": "組織のキャッシュ使用量をリポジトリ別に監査する。Fine-grained PATで使用する組織向けAPIと最小権限を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "組織のMembers読み取りだけ",
+        "explanation": "メンバー情報では不足",
+        "id": "a"
+      },
+      {
+        "text": "組織のAdministration読み取り",
+        "explanation": "集計の参照に必要",
+        "id": "b"
+      },
+      {
+        "text": "GET /orgs/acme/actions/cache/usage",
+        "explanation": "合計のみで内訳がない",
+        "id": "c"
+      },
+      {
+        "text": "GET /orgs/acme/actions/cache/usage-by-repository",
+        "explanation": "内訳を返す",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "d"
+    ],
+    "explanation": "集計の参照に必要。内訳を返す。",
+    "references": [
+      {
+        "title": "GitHub · cache-api",
+        "url": "https://docs.github.com/en/rest/actions/cache"
+      }
+    ],
+    "tags": [
+      "cache-api",
+      "security",
+      "e-"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0124",
+    "category": "security",
+    "subcategory": "cache-api",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "組織のusage-by-repository応答に含まれる各要素の active_caches_size_in_bytes が1048576。容量は何MiBか？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "1048576 MiB",
+        "explanation": "元の単位はバイト",
+        "id": "a"
+      },
+      {
+        "text": "1 MiB",
+        "explanation": "バイト数を1024の2乗で割る",
+        "id": "b"
+      },
+      {
+        "text": "1 GiB",
+        "explanation": "さらに1024倍が必要",
+        "id": "c"
+      },
+      {
+        "text": "1024 MiB",
+        "explanation": "KiBと誤認している",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "バイト数を1024の2乗で割る。",
+    "references": [
+      {
+        "title": "GitHub · cache-api",
+        "url": "https://docs.github.com/en/rest/actions/cache"
+      }
+    ],
+    "tags": [
+      "cache-api",
+      "security",
+      "e-",
+      "y-"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0125",
+    "category": "security",
+    "subcategory": "cache-api",
+    "difficulty": "intermediate",
+    "type": "boolean",
+    "question": "組織の usage-by-repository 応答の total_count は各リポジトリ内のキャッシュ数を合算した値である。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "キャッシュ件数は個々のactive_caches_countにある",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "total_countはリポジトリの件数なのでエントリ数とは異なる",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "total_countはリポジトリの件数なのでエントリ数とは異なる。",
+    "references": [
+      {
+        "title": "GitHub · cache-api",
+        "url": "https://docs.github.com/en/rest/actions/cache"
+      }
+    ],
+    "tags": [
+      "cache-api",
+      "security",
+      "e-",
+      "y-"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0126",
+    "category": "security",
+    "subcategory": "retention",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "上位制限が30日で、対象リポジトリのキャッシュ保持上限を14日に設定するREST処理を選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "PUT actions/cache/storage-limit に14を指定",
+        "explanation": "容量と期間は別",
+        "id": "a"
+      },
+      {
+        "text": "DELETE actions/caches に14を指定",
+        "explanation": "ポリシーの更新にならない",
+        "id": "b"
+      },
+      {
+        "text": "PUT actions/cache/retention-limit に max_cache_retention_days=14",
+        "explanation": "日数の上限をリポジトリ設定として更新",
+        "id": "c"
+      },
+      {
+        "text": "GET actions/cache/retention-limit に14を指定",
+        "explanation": "取得のみ",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "日数の上限をリポジトリ設定として更新。",
+    "references": [
+      {
+        "title": "GitHub · retention",
+        "url": "https://docs.github.com/en/rest/actions/cache"
+      }
+    ],
+    "tags": [
+      "retention",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0127",
+    "category": "security",
+    "subcategory": "retention",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "非公開リポジトリでキャッシュの保持ポリシーを監査し、必要なときだけ修正する。タスク別にFine-grained PATの最小権限を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "設定変更はAdministration書き込み",
+        "explanation": "上限のPUTで必要",
+        "id": "a"
+      },
+      {
+        "text": "設定変更はActions書き込みだけ",
+        "explanation": "エントリ削除と管理設定は異なる",
+        "id": "b"
+      },
+      {
+        "text": "設定参照はContentsだけ",
+        "explanation": "コード閲覧権限では不足",
+        "id": "c"
+      },
+      {
+        "text": "設定参照はAdministration読み取り",
+        "explanation": "保持上限のGETで必要",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "d"
+    ],
+    "explanation": "上限のPUTで必要。保持上限のGETで必要。",
+    "references": [
+      {
+        "title": "GitHub · retention",
+        "url": "https://docs.github.com/en/rest/actions/cache"
+      }
+    ],
+    "tags": [
+      "retention",
+      "security",
+      "e-"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0128",
+    "category": "security",
+    "subcategory": "cache-api",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "組織配下の各リポジトリのキャッシュ総量の上限をAPIで設定する。組織のstorage-limitに渡す値は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "max_cache_size_gbにGB単位の整数",
+        "explanation": "保存容量の上限を指定",
+        "id": "a"
+      },
+      {
+        "text": "total_countに件数",
+        "explanation": "容量単位の設定にならない",
+        "id": "b"
+      },
+      {
+        "text": "max_cache_retention_daysに日数",
+        "explanation": "保存期間を変更",
+        "id": "c"
+      },
+      {
+        "text": "active_caches_size_in_bytesにバイト数",
+        "explanation": "利用実績のフィールド",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "保存容量の上限を指定。",
+    "references": [
+      {
+        "title": "GitHub · cache-api",
+        "url": "https://docs.github.com/en/rest/actions/cache"
+      }
+    ],
+    "tags": [
+      "cache-api",
+      "security",
+      "e-"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0129",
+    "category": "security",
+    "subcategory": "cache-api",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "非公開リポジトリのキャッシュ一覧を参照し、消費量を監視するだけのFine-grained PATに必要な最小権限は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "Actions読み取り",
+        "explanation": "一覧のGETに対応",
+        "id": "a"
+      },
+      {
+        "text": "Contents読み取りだけ",
+        "explanation": "コード閲覧とは別",
+        "id": "b"
+      },
+      {
+        "text": "Actions書き込み",
+        "explanation": "削除まで可能で過剰",
+        "id": "c"
+      },
+      {
+        "text": "Administration書き込み",
+        "explanation": "設定変更権限は不要",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "一覧のGETに対応。",
+    "references": [
+      {
+        "title": "GitHub · cache-api",
+        "url": "https://docs.github.com/en/rest/actions/cache"
+      }
+    ],
+    "tags": [
+      "cache-api",
+      "security",
+      "e-"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0130",
+    "category": "security",
+    "subcategory": "cache-api",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "一覧で不要なエントリのIDが505と確認できた。他の同名エントリを残して1件だけ消すRESTパスは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "DELETE actions/artifacts/505",
+        "explanation": "成果物を対象にする",
+        "id": "a"
+      },
+      {
+        "text": "DELETE actions/caches/505",
+        "explanation": "一意なキャッシュIDを指定",
+        "id": "b"
+      },
+      {
+        "text": "GET actions/caches",
+        "explanation": "参照だけで削除しない",
+        "id": "c"
+      },
+      {
+        "text": "DELETE actions/runs/505",
+        "explanation": "実行履歴が対象",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "一意なキャッシュIDを指定。",
+    "references": [
+      {
+        "title": "GitHub · cache-api",
+        "url": "https://docs.github.com/en/rest/actions/cache"
+      }
+    ],
+    "tags": [
+      "cache-api",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0131",
+    "category": "security",
+    "subcategory": "cache-api",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "DELETEで同じキーを使う他のブランチを残し、releaseブランチのlinux-depsだけを削除する。クエリを2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "ref=refs/heads/release",
+        "explanation": "ブランチの完全参照で限定",
+        "id": "a"
+      },
+      {
+        "text": "sort=created_at",
+        "explanation": "並べ方は削除範囲を限定しない",
+        "id": "b"
+      },
+      {
+        "text": "key=linux-deps",
+        "explanation": "削除するキーを特定",
+        "id": "c"
+      },
+      {
+        "text": "ref=refs/tags/release",
+        "explanation": "同名タグが対象",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "c"
+    ],
+    "explanation": "ブランチの完全参照で限定。削除するキーを特定。",
+    "references": [
+      {
+        "title": "GitHub · cache-api",
+        "url": "https://docs.github.com/en/rest/actions/cache"
+      }
+    ],
+    "tags": [
+      "cache-api",
+      "security",
+      "x-"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0132",
+    "category": "security",
+    "subcategory": "cache-api",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "キャッシュ削除APIのラッパーで常に応答JSONを解析すると、ID指定の成功時に例外になる。正しい処理は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "ID指定は204で本文なしとして扱う",
+        "explanation": "キー指定の200応答と分ける",
+        "id": "a"
+      },
+      {
+        "text": "204を権限不足として再試行",
+        "explanation": "正常終了を誤判定する",
+        "id": "b"
+      },
+      {
+        "text": "キー指定でも必ず204を要求",
+        "explanation": "キー指定は削除結果を返す",
+        "id": "c"
+      },
+      {
+        "text": "全成功時にJSON必須",
+        "explanation": "本文を返さない場合がある",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "キー指定の200応答と分ける。",
+    "references": [
+      {
+        "title": "GitHub · cache-api",
+        "url": "https://docs.github.com/en/rest/actions/cache"
+      }
+    ],
+    "tags": [
+      "cache-api",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0133",
+    "category": "security",
+    "subcategory": "cache-api",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "最終アクセスの古いエントリを削除する専用処理に必要なリポジトリ権限は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "Packages書き込み",
+        "explanation": "パッケージの操作とは異なる",
+        "id": "a"
+      },
+      {
+        "text": "Actions読み取り",
+        "explanation": "参照はできるが削除不可",
+        "id": "b"
+      },
+      {
+        "text": "Actions書き込み",
+        "explanation": "キャッシュ削除を許可する",
+        "id": "c"
+      },
+      {
+        "text": "Contents書き込み",
+        "explanation": "Gitファイルの更新とは別",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "キャッシュ削除を許可する。",
+    "references": [
+      {
+        "title": "GitHub · cache-api",
+        "url": "https://docs.github.com/en/rest/actions/cache"
+      }
+    ],
+    "tags": [
+      "cache-api",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0134",
+    "category": "security",
+    "subcategory": "cache-api",
+    "difficulty": "beginner",
+    "type": "multiple",
+    "question": "キャッシュ一覧の各エントリからサイズと最終利用日時を取得したい。項目を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "created_at",
+        "explanation": "作成時刻にすぎない",
+        "id": "a"
+      },
+      {
+        "text": "size_in_bytes",
+        "explanation": "エントリ単体のバイト数",
+        "id": "b"
+      },
+      {
+        "text": "last_accessed_at",
+        "explanation": "最近アクセスされた時刻",
+        "id": "c"
+      },
+      {
+        "text": "version",
+        "explanation": "復元時の互換性を区別する情報",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "c"
+    ],
+    "explanation": "エントリ単体のバイト数。最近アクセスされた時刻。",
+    "references": [
+      {
+        "title": "GitHub · cache-api",
+        "url": "https://docs.github.com/en/rest/actions/cache"
+      }
+    ],
+    "tags": [
+      "cache-api",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0135",
+    "category": "security",
+    "subcategory": "cache-api",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "同じキーとrefに異なる版のキャッシュが残った。対象バージョンだけを除去し、他を保持する安全な処理を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "一覧のversionとrefとキーを照合",
+        "explanation": "対象エントリを区別する",
+        "id": "a"
+      },
+      {
+        "text": "一致したIDだけで削除",
+        "explanation": "対象を個別に限定できる",
+        "id": "b"
+      },
+      {
+        "text": "キーだけで一括削除",
+        "explanation": "他の版まで削除し得る",
+        "id": "c"
+      },
+      {
+        "text": "現在の保持上限を短縮",
+        "explanation": "特定の版だけに絞れない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "対象エントリを区別する。対象を個別に限定できる。",
+    "references": [
+      {
+        "title": "GitHub · cache-api",
+        "url": "https://docs.github.com/en/rest/actions/cache"
+      }
+    ],
+    "tags": [
+      "cache-api",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0136",
+    "category": "security",
+    "subcategory": "billing",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "公開リポジトリでGitHub標準ホスト型ランナーを使う。実行時間が月間の含有コンピューティング利用枠を消費するか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "消費しない",
+        "explanation": "公開リポジトリでの標準ランナーは無料",
+        "id": "a"
+      },
+      {
+        "text": "Windowsだけ消費",
+        "explanation": "標準ランナーにも無料扱いが適用",
+        "id": "b"
+      },
+      {
+        "text": "Linuxだけ消費",
+        "explanation": "標準ランナーの無料対象",
+        "id": "c"
+      },
+      {
+        "text": "実行者の個人枠を消費",
+        "explanation": "実行者に転嫁されない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "公開リポジトリでの標準ランナーは無料。",
+    "references": [
+      {
+        "title": "GitHub · billing",
+        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+      }
+    ],
+    "tags": [
+      "billing",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0137",
+    "category": "security",
+    "subcategory": "billing",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "Actionsの成果物が共有する付属ストレージ枠はどれか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "カスタムイメージ",
+        "explanation": "独立した枠",
+        "id": "a"
+      },
+      {
+        "text": "GitHub Packages",
+        "explanation": "成果物とパッケージは合算する",
+        "id": "b"
+      },
+      {
+        "text": "ランナーのワークスペース",
+        "explanation": "一時ディスクとは別",
+        "id": "c"
+      },
+      {
+        "text": "Actionsキャッシュ",
+        "explanation": "リポジトリ単位の別枠",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "成果物とパッケージは合算する。",
+    "references": [
+      {
+        "title": "GitHub · billing",
+        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+      }
+    ],
+    "tags": [
+      "billing",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0138",
+    "category": "security",
+    "subcategory": "billing",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "非公開リポジトリの成果物ストレージを減らしたい。自動的には成果物容量としてカウントされないものを2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "ジョブの概要",
+        "explanation": "概要のMarkdownも対象外",
+        "id": "a"
+      },
+      {
+        "text": "通常の実行ログ",
+        "explanation": "ログファイルは成果物枠の対象外",
+        "id": "b"
+      },
+      {
+        "text": "成果物としてアップロードしたレポート",
+        "explanation": "明示的な保存対象",
+        "id": "c"
+      },
+      {
+        "text": "アップロードしたZIP",
+        "explanation": "保存された成果物に該当",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "概要のMarkdownも対象外。ログファイルは成果物枠の対象外。",
+    "references": [
+      {
+        "title": "GitHub · billing",
+        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+      }
+    ],
+    "tags": [
+      "billing",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0139",
+    "category": "security",
+    "subcategory": "billing",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "月の途中で有料対象の成果物を全削除した。すでに蓄積された当月のストレージ使用量は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "削除済みでも月末まで同量を加算",
+        "explanation": "削除後はその分の加算は止まる",
+        "id": "a"
+      },
+      {
+        "text": "過去に遡ってゼロになる",
+        "explanation": "保存していた期間は算入される",
+        "id": "b"
+      },
+      {
+        "text": "実行時間に変換される",
+        "explanation": "計算資源とは別の利用量",
+        "id": "c"
+      },
+      {
+        "text": "残り、以後の加算が止まる",
+        "explanation": "現在量と過去の累積量は別",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "現在量と過去の累積量は別。",
+    "references": [
+      {
+        "title": "GitHub · billing",
+        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+      }
+    ],
+    "tags": [
+      "billing",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0140",
+    "category": "security",
+    "subcategory": "billing",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "キャッシュ上限を20 GBへ引き上げた。ある1時間で8 GBから16 GBに増え最後は9 GBに戻った。含まれる枠が10 GBならその時間の超過計算に使う量は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "6 GB",
+        "explanation": "時間内のピーク16 GBから10 GBを引く",
+        "id": "a"
+      },
+      {
+        "text": "10 GB",
+        "explanation": "設定上限まで使ったわけではない",
+        "id": "b"
+      },
+      {
+        "text": "0 GB",
+        "explanation": "終了時だけでは判定しない",
+        "id": "c"
+      },
+      {
+        "text": "16 GB",
+        "explanation": "含まれる枠を引いていない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "時間内のピーク16 GBから10 GBを引く。",
+    "references": [
+      {
+        "title": "GitHub · billing",
+        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+      }
+    ],
+    "tags": [
+      "billing",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0141",
+    "category": "security",
+    "subcategory": "billing",
+    "difficulty": "exam",
+    "type": "multiple",
+    "question": "2つのリポジトリでキャッシュ上限を各20 GBに設定。1時間のピークはAが14 GB、Bが4 GB。各10 GBの枠を適用した判断を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "Bの超過は4 GB",
+        "explanation": "10 GB以内なので超過しない",
+        "id": "a"
+      },
+      {
+        "text": "Aの超過は4 GB",
+        "explanation": "リポジトリごとにピークから10 GBを控除",
+        "id": "b"
+      },
+      {
+        "text": "合計18 GBなので超過なし",
+        "explanation": "組織で合算しない",
+        "id": "c"
+      },
+      {
+        "text": "Bの未使用分はAに移せない",
+        "explanation": "枠はリポジトリごとに独立",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b",
+      "d"
+    ],
+    "explanation": "リポジトリごとにピークから10 GBを控除。枠はリポジトリごとに独立。",
+    "references": [
+      {
+        "title": "GitHub · billing",
+        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+      }
+    ],
+    "tags": [
+      "billing",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0142",
+    "category": "security",
+    "subcategory": "billing",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "同一単価の課金対象ランナーで1回目は4分で失敗し、再実行は9分で成功した。消費される合計時間は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "5分",
+        "explanation": "差分だけを計上しない",
+        "id": "a"
+      },
+      {
+        "text": "9分",
+        "explanation": "成功分だけではない",
+        "id": "b"
+      },
+      {
+        "text": "18分",
+        "explanation": "初回の実際の使用時間は4分",
+        "id": "c"
+      },
+      {
+        "text": "13分",
+        "explanation": "失敗した処理時間も加算する",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "d"
+    ],
+    "explanation": "失敗した処理時間も加算する。",
+    "references": [
+      {
+        "title": "GitHub · billing",
+        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+      }
+    ],
+    "tags": [
+      "billing",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0143",
+    "category": "security",
+    "subcategory": "billing",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "課金対象の同一ランナー種別で、各6分の独立ジョブを4本並列実行した。待機なしで全件成功。計算使用量の解釈は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "合計12分相当",
+        "explanation": "並列数の半分にはならない",
+        "id": "a"
+      },
+      {
+        "text": "実時間約6分で合計24分相当",
+        "explanation": "並列化で経過時間を短縮しても各機の処理分は合算",
+        "id": "b"
+      },
+      {
+        "text": "合計30分相当",
+        "explanation": "全体の経過時間を重ねて加算しない",
+        "id": "c"
+      },
+      {
+        "text": "合計6分相当",
+        "explanation": "壁時計だけでは計算しない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "並列化で経過時間を短縮しても各機の処理分は合算。",
+    "references": [
+      {
+        "title": "GitHub · billing",
+        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+      }
+    ],
+    "tags": [
+      "billing",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0144",
+    "category": "security",
+    "subcategory": "billing",
+    "difficulty": "beginner",
+    "type": "multiple",
+    "question": "課金対象のホスト型ランナーで、分当たり単価を直接左右する仕様を2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "OS",
+        "explanation": "種類により単価が変わる",
+        "id": "a"
+      },
+      {
+        "text": "処理能力",
+        "explanation": "ランナーの計算資源区分で異なる",
+        "id": "b"
+      },
+      {
+        "text": "実行したコミットの文字数",
+        "explanation": "価格区分の要素ではない",
+        "id": "c"
+      },
+      {
+        "text": "ワークフロー名",
+        "explanation": "識別用で単価には影響しない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "種類により単価が変わる。ランナーの計算資源区分で異なる。",
+    "references": [
+      {
+        "title": "GitHub · billing",
+        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+      }
+    ],
+    "tags": [
+      "billing",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0145",
+    "category": "security",
+    "subcategory": "billing",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "GitHubの料金案内で月間コンピューティング枠が金額ベースで示されている場合、同じ10分でも消費額が異なり得るのはなぜか。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "常に10分の固定値だけ控除",
+        "explanation": "金額換算を考慮していない",
+        "id": "a"
+      },
+      {
+        "text": "利用単位に機種ごとのレートを掛ける",
+        "explanation": "時間が同じでも適用単価が異なり得る",
+        "id": "b"
+      },
+      {
+        "text": "コミット件数で課金",
+        "explanation": "実際の処理量を用いる",
+        "id": "c"
+      },
+      {
+        "text": "成功したジョブは控除対象外",
+        "explanation": "処理時間に応じて消費する",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "時間が同じでも適用単価が異なり得る。",
+    "references": [
+      {
+        "title": "GitHub · billing",
+        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+      }
+    ],
+    "tags": [
+      "billing",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0146",
+    "category": "security",
+    "subcategory": "billing",
+    "difficulty": "beginner",
+    "type": "boolean",
+    "question": "支払い方法を登録しておらず、非公開リポジトリで付属の計算利用枠を消費し切った。そのまま追加の有料分を使える。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "正しい",
+        "explanation": "追加の有料利用には支払い方法が必要",
+        "id": "a"
+      },
+      {
+        "text": "誤り",
+        "explanation": "有効な支払い方法がないと枠を超える利用はブロックされる",
+        "id": "b"
+      }
+    ],
+    "correctAnswers": [
+      "b"
+    ],
+    "explanation": "有効な支払い方法がないと枠を超える利用はブロックされる。",
+    "references": [
+      {
+        "title": "GitHub · billing",
+        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+      }
+    ],
+    "tags": [
+      "billing",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0147",
+    "category": "security",
+    "subcategory": "billing",
+    "difficulty": "intermediate",
+    "type": "single",
+    "question": "支払い方法が有効なGitHub Teamの請求アカウントでlarger runnerを使う。現行の料金説明に沿う判断は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "付属の計算利用枠を消費し得る",
+        "explanation": "TeamとEnterprise Cloudが対象",
+        "id": "a"
+      },
+      {
+        "text": "Teamでは付属枠が絶対に使えない",
+        "explanation": "対象プランに含まれる",
+        "id": "b"
+      },
+      {
+        "text": "常に無料",
+        "explanation": "処理に応じて利用額が発生",
+        "id": "c"
+      },
+      {
+        "text": "成果物容量だけを消費",
+        "explanation": "計算資源の利用に該当",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "TeamとEnterprise Cloudが対象。",
+    "references": [
+      {
+        "title": "GitHub · billing",
+        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+      }
+    ],
+    "tags": [
+      "billing",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0148",
+    "category": "security",
+    "subcategory": "billing",
+    "difficulty": "advanced",
+    "type": "single",
+    "question": "有料対象のホスト型ランナーを比較する。Aは毎分0.01ドルで15分、Bは毎分0.03ドルで6分。他の費用は同一。計算費用最小の判断は？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "Aが0.03ドル安い",
+        "explanation": "Aが0.15ドル、Bが0.18ドルで差は0.03ドル",
+        "id": "a"
+      },
+      {
+        "text": "どちらも0.15ドル",
+        "explanation": "Bは0.18ドル",
+        "id": "b"
+      },
+      {
+        "text": "Bが0.09ドル安い",
+        "explanation": "経過時間だけで比較している",
+        "id": "c"
+      },
+      {
+        "text": "Bが0.03ドル安い",
+        "explanation": "短時間でも単価差を補えない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "explanation": "Aが0.15ドル、Bが0.18ドルで差は0.03ドル。",
+    "references": [
+      {
+        "title": "GitHub · billing",
+        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+      }
+    ],
+    "tags": [
+      "billing",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0149",
+    "category": "security",
+    "subcategory": "billing",
+    "difficulty": "intermediate",
+    "type": "multiple",
+    "question": "Copilotコードレビューが既定の標準GitHubホスト型ランナーを使う。非公開リポジトリのコスト見積もりで考慮するものを2つ選ぶ。",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "Actionsの計算利用枠",
+        "explanation": "非公開でのランナー処理も計上する",
+        "id": "a"
+      },
+      {
+        "text": "AIクレジット",
+        "explanation": "レビューに利用される",
+        "id": "b"
+      },
+      {
+        "text": "専用larger runnerの必須費用",
+        "explanation": "既定は標準機",
+        "id": "c"
+      },
+      {
+        "text": "毎回必須のカスタムイメージ保管費",
+        "explanation": "既定構成では前提でない",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "a",
+      "b"
+    ],
+    "explanation": "非公開でのランナー処理も計上する。レビューに利用される。",
+    "references": [
+      {
+        "title": "GitHub · billing",
+        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+      }
+    ],
+    "tags": [
+      "billing",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "GH200-SE-0150",
+    "category": "security",
+    "subcategory": "billing",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "月間の付属コンピューティング枠がリセットされるタイミングは？",
+    "code": null,
+    "codeLanguage": null,
+    "choices": [
+      {
+        "text": "実行履歴の削除時",
+        "explanation": "計算済みの消費は残る",
+        "id": "a"
+      },
+      {
+        "text": "リポジトリ名の変更時",
+        "explanation": "請求期間は変わらない",
+        "id": "b"
+      },
+      {
+        "text": "請求サイクルの開始時",
+        "explanation": "月間の枠は請求期間単位で更新される",
+        "id": "c"
+      },
+      {
+        "text": "各ジョブの終了時",
+        "explanation": "月間で積算する",
+        "id": "d"
+      }
+    ],
+    "correctAnswers": [
+      "c"
+    ],
+    "explanation": "月間の枠は請求期間単位で更新される。",
+    "references": [
+      {
+        "title": "GitHub · billing",
+        "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+      }
+    ],
+    "tags": [
+      "billing",
+      "security"
+    ],
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
+    "verificationStatus": "verified"
+  }
+]

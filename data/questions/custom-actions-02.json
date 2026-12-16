@@ -526,50 +526,50 @@
   {
     "id": "GH200-CA-0048",
     "category": "custom-actions",
-    "subcategory": "commands",
+    "subcategory": "glob-generator",
     "difficulty": "advanced",
     "type": "single",
-    "question": "一時停止に使った固有値を marker に保持している。Bashで命令の認識を再開する出力は？",
+    "question": "JavaScript アクションで大量の一致ファイルを1件ずつ非同期に処理したい。@actions/glob の create で得た globber で、全件の配列化を避ける方法は？",
     "code": null,
     "codeLanguage": null,
     "choices": [
       {
-        "text": "::$marker::",
-        "explanation": "停止時のトークンを二重コロンで囲む",
-        "id": "a"
+        "id": "a",
+        "text": "for await で globber.globGenerator() を処理",
+        "explanation": "非同期ジェネレーターから順次受け取れる"
       },
       {
-        "text": "別の乱数",
-        "explanation": "停止時と一致しない",
-        "id": "b"
+        "id": "b",
+        "text": "await globber.glob() の後で配列を走査",
+        "explanation": "全件の取得を先に行う"
       },
       {
-        "text": "resume-commands",
-        "explanation": "その名前の再開命令ではない",
-        "id": "c"
+        "id": "c",
+        "text": "glob.hashFiles() を呼ぶ",
+        "explanation": "ファイル名の列ではなくハッシュを返す"
       },
       {
-        "text": "endgroup",
-        "explanation": "ログの区切りを閉じるだけ",
-        "id": "d"
+        "id": "d",
+        "text": "glob.create() の戻り値をそのまま配列として使う",
+        "explanation": "検索器と検索結果は異なる"
       }
     ],
     "correctAnswers": [
       "a"
     ],
-    "explanation": "停止時のトークンを二重コロンで囲む。",
+    "explanation": "非同期ジェネレーターから順次受け取れる。",
     "references": [
       {
-        "title": "GitHub · commands",
-        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+        "title": "toolkit/packages/glob at main · actions/toolkit · GitHub",
+        "url": "https://github.com/actions/toolkit/tree/main/packages/glob"
       }
     ],
     "tags": [
-      "commands",
+      "glob-generator",
       "custom-actions"
     ],
-    "createdAt": "2026-12-16",
-    "lastVerifiedAt": "2026-12-16",
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
     "verificationStatus": "verified"
   },
   {
@@ -762,41 +762,40 @@
   {
     "id": "GH200-CA-0053",
     "category": "custom-actions",
-    "subcategory": "environment",
+    "subcategory": "glob-links",
     "difficulty": "intermediate",
     "type": "boolean",
-    "question": "GITHUB_ENV で NODE_OPTIONS を指定し後続のNode.js起動オプションを任意に設定できる。",
+    "question": "@actions/glob の create で followSymbolicLinks: false を指定しても、シンボリックリンクの追跡を無効化することはできない。",
     "code": null,
     "codeLanguage": null,
     "choices": [
       {
+        "id": "a",
         "text": "正しい",
-        "explanation": "一般の変数と異なる制約がある",
-        "id": "a"
+        "explanation": "このオプションは追跡制御そのものなので記述は誤り"
       },
       {
+        "id": "b",
         "text": "誤り",
-        "explanation": "セキュリティ上この変数は設定禁止",
-        "id": "b"
+        "explanation": "false を渡すとリンクの追跡を抑止できる"
       }
     ],
     "correctAnswers": [
       "b"
     ],
-    "explanation": "セキュリティ上この変数は設定禁止。",
+    "explanation": "false を渡すとリンクの追跡を抑止できる。",
     "references": [
       {
-        "title": "GitHub · environment",
-        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+        "title": "toolkit/packages/glob at main · actions/toolkit · GitHub",
+        "url": "https://github.com/actions/toolkit/tree/main/packages/glob"
       }
     ],
     "tags": [
-      "environment",
-      "custom-actions",
-      "e."
+      "glob-links",
+      "custom-actions"
     ],
-    "createdAt": "2026-12-16",
-    "lastVerifiedAt": "2026-12-16",
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
     "verificationStatus": "verified"
   },
   {
@@ -900,40 +899,40 @@
   {
     "id": "GH200-CA-0056",
     "category": "custom-actions",
-    "subcategory": "summary",
+    "subcategory": "tool-cache",
     "difficulty": "intermediate",
     "type": "boolean",
-    "question": "後続で GITHUB_STEP_SUMMARY を削除すれば完了した先行ステップの概要も削除できる。",
+    "question": "JavaScript アクションが @actions/tool-cache の downloadTool で ZIP を取得した。その戻り値は展開済みディレクトリなので展開処理を省略できる。",
     "code": null,
     "codeLanguage": null,
     "choices": [
       {
+        "id": "a",
         "text": "正しい",
-        "explanation": "ステップごとに別ファイル",
-        "id": "a"
+        "explanation": "ダウンロードと展開を混同している"
       },
       {
+        "id": "b",
         "text": "誤り",
-        "explanation": "アップロード後は他ステップから変更できない",
-        "id": "b"
+        "explanation": "取得したパスを extractZip などの展開関数へ渡す必要がある"
       }
     ],
     "correctAnswers": [
       "b"
     ],
-    "explanation": "アップロード後は他ステップから変更できない。",
+    "explanation": "取得したパスを extractZip などの展開関数へ渡す必要がある。",
     "references": [
       {
-        "title": "GitHub · summary",
-        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+        "title": "toolkit/packages/tool-cache at main · actions/toolkit · GitHub",
+        "url": "https://github.com/actions/toolkit/tree/main/packages/tool-cache"
       }
     ],
     "tags": [
-      "summary",
+      "tool-cache",
       "custom-actions"
     ],
-    "createdAt": "2026-12-16",
-    "lastVerifiedAt": "2026-12-16",
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
     "verificationStatus": "verified"
   },
   {
@@ -1132,8 +1131,7 @@
     "createdAt": "2026-12-16",
     "lastVerifiedAt": "2026-12-16",
     "verificationStatus": "verified"
-  }
-,
+  },
   {
     "id": "GH200-CA-0061",
     "category": "custom-actions",
@@ -2283,8 +2281,7 @@
     "createdAt": "2026-12-16",
     "lastVerifiedAt": "2026-12-16",
     "verificationStatus": "verified"
-  }
-,
+  },
   {
     "id": "GH200-CA-0085",
     "category": "custom-actions",
@@ -2575,50 +2572,50 @@
   {
     "id": "GH200-CA-0091",
     "category": "custom-actions",
-    "subcategory": "Composite",
+    "subcategory": "tool-cache",
     "difficulty": "intermediate",
     "type": "single",
-    "question": "内部の一つのrunだけ LANG=C とし、次のステップへ影響を残したくない。指定先は？",
+    "question": "社内 CLI のセットアップ用 JavaScript アクションで単一の実行ファイルを別のファイル名でツールキャッシュに登録したい。@actions/tool-cache の関数は？",
     "code": null,
     "codeLanguage": null,
     "choices": [
       {
-        "text": "該当ステップのenv",
-        "explanation": "その処理のスコープに限定",
-        "id": "a"
+        "id": "a",
+        "text": "cacheFile",
+        "explanation": "元パスと登録先ファイル名に加えツール名やバージョンを指定できる"
       },
       {
-        "text": "GITHUB_ENV",
-        "explanation": "後続へ伝わる",
-        "id": "b"
+        "id": "b",
+        "text": "cacheDir",
+        "explanation": "ディレクトリ単位で登録する"
       },
       {
-        "text": "呼び出しジョブのenv",
-        "explanation": "全手順へ適用",
-        "id": "c"
+        "id": "c",
+        "text": "find",
+        "explanation": "登録済みのものを検索する"
       },
       {
-        "text": "workflowのenv",
-        "explanation": "全体に及ぶ",
-        "id": "d"
+        "id": "d",
+        "text": "extractTar",
+        "explanation": "アーカイブの展開を行う"
       }
     ],
     "correctAnswers": [
       "a"
     ],
-    "explanation": "その処理のスコープに限定。",
+    "explanation": "元パスと登録先ファイル名に加えツール名やバージョンを指定できる。",
     "references": [
       {
-        "title": "GitHub · Composite",
-        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+        "title": "toolkit/packages/tool-cache at main · actions/toolkit · GitHub",
+        "url": "https://github.com/actions/toolkit/tree/main/packages/tool-cache"
       }
     ],
     "tags": [
-      "Composite",
+      "tool-cache",
       "custom-actions"
     ],
-    "createdAt": "2026-12-16",
-    "lastVerifiedAt": "2026-12-16",
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
     "verificationStatus": "verified"
   },
   {

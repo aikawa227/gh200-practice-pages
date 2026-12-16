@@ -1,5 +1,5 @@
 const prefix = "gh200-" + self.registration.scope,
-  version = prefix + "-f09cd76b8ecf7c3908abf9aeb5e1a54657069e0a246a60382282fad27314718d";
+  version = prefix + "-b4c0b9e5265dc8e10b51acf5eceb57be829dede8eced10bb3470e8e876f633a1";
 const files = [
   "./",
   "./index.html",
@@ -14,9 +14,13 @@ const files = [
 self.oninstall = (e) =>
   e.waitUntil(
     caches.open(version).then(async (c) => {
-      await c.addAll(files);
+      const fresh = (path) =>
+        new Request(new URL(path, self.registration.scope), {
+          cache: "reload",
+        });
+      await c.addAll(files.map(fresh));
       const list = await (await c.match("./data/manifest.json")).json();
-      await c.addAll(list.map((f) => "./data/questions/" + f));
+      await c.addAll(list.map((f) => fresh("./data/questions/" + f)));
     }),
   );
 self.onactivate = (e) =>

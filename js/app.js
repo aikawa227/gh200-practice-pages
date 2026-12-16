@@ -18,7 +18,9 @@ const all = (
         fetch("./data/questions/" + c).then((r) => r.json()),
       ),
     )
-  ).flat().sort((a,b)=>a.id.localeCompare(b.id)),
+  )
+    .flat()
+    .sort((a, b) => a.id.localeCompare(b.id)),
   bank = new Map(all.map((q) => [q.id, q]));
 const main = document.querySelector("main"),
   nav = document.querySelector("nav");
@@ -823,4 +825,3 @@ if ("serviceWorker" in navigator) {
     controlled = true;
   };
 }
-

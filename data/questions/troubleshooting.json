@@ -572,100 +572,100 @@
   {
     "id": "GH200-TS-0013",
     "category": "troubleshooting",
-    "subcategory": "cache-scope",
+    "subcategory": "cache-matched-key",
     "difficulty": "advanced",
     "type": "single",
-    "question": "PR #8 の pull_request で初めて作ったキャッシュが、マージ後の main の push から見えない。なぜか？",
-    "code": null,
-    "codeLanguage": null,
+    "question": "依存の復元で旧版が選ばれた。実際に使われたエントリのキー文字列をログに残すには、steps.deps.outputs のどれを参照する？",
+    "code": "- uses: actions/cache/restore@v5\n  id: deps\n  with:\n    path: ~/.npm\n    key: deps-v3\n    restore-keys: deps-",
+    "codeLanguage": "yaml",
     "choices": [
       {
         "id": "a",
-        "text": "マージ時に即削除",
-        "explanation": "削除ではなくスコープが原因"
+        "text": "cache-hit",
+        "explanation": "主キーとの一致を表す値で、復元した名前は分かりません。"
       },
       {
         "id": "b",
-        "text": "push は読み取り不可",
-        "explanation": "通常の push でも復元できる"
+        "text": "cache-primary-key",
+        "explanation": "入力した deps-v3 が返るので、代替キーの実名を特定できません。"
       },
       {
         "id": "c",
-        "text": "成果物へ自動変換",
-        "explanation": "キャッシュのまま保存される"
+        "text": "restore-keys",
+        "explanation": "検索に使う入力であり、結果を表す出力ではありません。"
       },
       {
         "id": "d",
-        "text": "PR のマージ参照に限定",
-        "explanation": "同じ PR の再実行向けでベースからは復元できない"
+        "text": "cache-matched-key",
+        "explanation": "実際に復元したエントリのキーを示します。"
       }
     ],
     "correctAnswers": [
       "d"
     ],
-    "explanation": "PR のマージ参照に限定。同じ PR の再実行向けでベースからは復元できない。",
+    "explanation": "接頭辞 deps- に複数の候補があるときは cache-matched-key を記録すると、どの版を再利用したか追跡できます。",
     "references": [
       {
-        "title": "Dependency caching reference - GitHub Docs",
-        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching"
+        "url": "https://github.com/actions/cache/blob/main/restore/README.md",
+        "title": "actions/cache/restore"
       }
     ],
     "tags": [
-      "cache-scope",
-      "troubleshooting"
+      "cache",
+      "cache-matched-key"
     ],
     "createdAt": "2026-12-16",
-    "lastVerifiedAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-17",
     "verificationStatus": "verified"
   },
   {
     "id": "GH200-TS-0014",
     "category": "troubleshooting",
-    "subcategory": "cache-version",
+    "subcategory": "cache-primary-key",
     "difficulty": "exam",
     "type": "multiple",
-    "question": "同一ブランチに同名キーがあるが復元できない。キャッシュのバージョンに影響する変更を2つ選ぶ。",
-    "code": null,
-    "codeLanguage": null,
+    "question": "依存の復元後にビルドがロックファイルを書き換える。別の保存ステップで、開始時に計算した主キーを使って保存したい。必要な対応を2つ選ぶ。",
+    "code": "- uses: actions/cache/restore@v5\n  id: deps\n  with:\n    path: .cache\n    key: lib-${{ hashFiles('lock.json') }}\n    restore-keys: lib-",
+    "codeLanguage": "yaml",
     "choices": [
       {
         "id": "a",
-        "text": "対象 path の変更",
-        "explanation": "保存対象がバージョンに反映される"
+        "text": "保存先のkeyに steps.deps.outputs.cache-primary-key を渡す",
+        "explanation": "復元時に計算した主キーが保持されています。"
       },
       {
         "id": "b",
-        "text": "圧縮ツールの変更",
-        "explanation": "展開互換性を判定するために使う"
+        "text": "復元した .cache を actions/cache/save のpathに指定する",
+        "explanation": "保存アクション側にも対象パスが必要です。"
       },
       {
         "id": "c",
-        "text": "ジョブ表示名の変更",
-        "explanation": "表示名は判定外"
+        "text": "ビルド後に同じhashFiles式を再計算する",
+        "explanation": "ファイル内容が変わっているため別の値が得られます。"
       },
       {
         "id": "d",
-        "text": "ステップ名の翻訳",
-        "explanation": "表示用の文字列は判定外"
+        "text": "常にcache-matched-keyを保存先に指定する",
+        "explanation": "旧版を復元した場合に、今回の主キーとは異なるキーになります。"
       }
     ],
     "correctAnswers": [
       "a",
       "b"
     ],
-    "explanation": "対象 path の変更。保存対象がバージョンに反映される。圧縮ツールの変更。展開互換性を判定するために使う。",
+    "explanation": "保存と復元を分けた場合、開始時のキーを出力として受け取り、保存対象のパスも明示します。ファイルの再計算でキーが変わるのを防げます。",
     "references": [
       {
-        "title": "Dependency caching reference - GitHub Docs",
-        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching"
+        "url": "https://github.com/actions/cache/blob/main/save/README.md",
+        "title": "actions/cache/save"
       }
     ],
     "tags": [
-      "cache-version",
-      "troubleshooting"
+      "cache",
+      "cache-primary-key"
     ],
     "createdAt": "2026-12-16",
-    "lastVerifiedAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-17",
     "verificationStatus": "verified"
   },
   {

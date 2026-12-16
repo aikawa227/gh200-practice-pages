@@ -1128,8 +1128,7 @@
     "createdAt": "2026-12-16",
     "lastVerifiedAt": "2026-12-16",
     "verificationStatus": "verified"
-  }
-,
+  },
   {
     "id": "GH200-CA-0133",
     "category": "custom-actions",
@@ -1231,90 +1230,94 @@
   {
     "id": "GH200-CA-0135",
     "category": "custom-actions",
-    "subcategory": "sharing",
+    "subcategory": "glob-roots",
     "difficulty": "advanced",
     "type": "boolean",
-    "question": "非公開アクションの直接閲覧を許していない外部協力者でも、利用先の実行ログから内部情報を読める場合がある。",
+    "question": "@actions/glob の hashFiles で許可ルートを限定した。ルート内のリンクを解決した実体がルート外なら、外部参照を明示許可しない限り、その一致ファイルはハッシュ対象から外れる。",
     "code": null,
     "codeLanguage": null,
     "choices": [
       {
+        "id": "a",
         "text": "正しい",
-        "explanation": "共有先のログを通じ間接的に情報が見える",
-        "id": "a"
+        "explanation": "許可判定には実際に解決されたパスが使われる"
       },
       {
+        "id": "b",
         "text": "誤り",
-        "explanation": "直接のリポジトリ権限だけでは判断できない",
-        "id": "b"
+        "explanation": "見かけ上のパスだけで判定するわけではない"
       }
     ],
     "correctAnswers": [
       "a"
     ],
-    "explanation": "共有先のログを通じ間接的に情報が見える。",
+    "explanation": "許可判定には実際に解決されたパスが使われる。",
     "references": [
       {
-        "title": "GitHub · sharing",
-        "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/share-with-your-organization"
+        "title": "toolkit/packages/glob at main · actions/toolkit · GitHub",
+        "url": "https://github.com/actions/toolkit/tree/main/packages/glob"
       }
     ],
     "tags": [
-      "sharing",
+      "glob-roots",
       "custom-actions"
     ],
-    "createdAt": "2026-12-16",
-    "lastVerifiedAt": "2026-12-16",
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
     "verificationStatus": "verified"
   },
   {
     "id": "GH200-CA-0136",
     "category": "custom-actions",
-    "subcategory": "sharing",
+    "subcategory": "tool-cache",
     "difficulty": "exam",
     "type": "multiple",
-    "question": "Enterprise内の共有アクションをダウンロードするためにランナーに渡される専用トークンの特徴を2つ選ぶ。",
+    "question": "セットアップアクションがランナーに登録済みの node の 22.x 系 x64 を利用する。該当バージョンが存在するとして、後続の手順で node を名前から起動するまでの処理を2つ選ぶ。tc は @actions/tool-cache、core は @actions/core とする。",
     "code": null,
     "codeLanguage": null,
     "choices": [
       {
-        "text": "全リポジトリの書き込み",
-        "explanation": "取得用として過大",
-        "id": "a"
+        "id": "a",
+        "text": "tc.findAllVersions('node') をそのまま PATH に追加",
+        "explanation": "バージョンの配列は実行ディレクトリではない"
       },
       {
-        "text": "対象リポジトリの読み取り権限",
-        "explanation": "ダウンロード用に範囲を絞る",
-        "id": "b"
+        "id": "b",
+        "text": "tc.find('node', '22.x', 'x64') で検索",
+        "explanation": "版の条件とアーキテクチャを指定して登録場所を取得する"
       },
       {
-        "text": "所有者のPATを複製",
-        "explanation": "個人の資格情報ではない",
-        "id": "c"
+        "id": "c",
+        "text": "core.setOutput にパスを渡すだけ",
+        "explanation": "出力は探索先を変更しない"
       },
       {
-        "text": "1時間で自動失効",
-        "explanation": "一時的なインストールトークンを使う",
-        "id": "d"
+        "id": "d",
+        "text": "core.addPath に取得した場所を渡す",
+        "explanation": "後続のコマンド探索に加わる"
       }
     ],
     "correctAnswers": [
       "b",
       "d"
     ],
-    "explanation": "ダウンロード用に範囲を絞る。一時的なインストールトークンを使う。",
+    "explanation": "版の条件とアーキテクチャを指定して登録場所を取得する。後続のコマンド探索に加わる。",
     "references": [
       {
-        "title": "GitHub · sharing",
-        "url": "https://docs.github.com/en/enterprise-cloud%40latest/actions/how-tos/reuse-automations/share-with-your-enterprise"
+        "title": "toolkit/packages/tool-cache at main · actions/toolkit · GitHub",
+        "url": "https://github.com/actions/toolkit/tree/main/packages/tool-cache"
+      },
+      {
+        "title": "Actions Toolkit · core",
+        "url": "https://github.com/actions/toolkit/tree/main/packages/core"
       }
     ],
     "tags": [
-      "sharing",
+      "tool-cache",
       "custom-actions"
     ],
-    "createdAt": "2026-12-16",
-    "lastVerifiedAt": "2026-12-16",
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
     "verificationStatus": "verified"
   },
   {
@@ -2277,8 +2280,7 @@
     "createdAt": "2026-12-16",
     "lastVerifiedAt": "2026-12-16",
     "verificationStatus": "verified"
-  }
-,
+  },
   {
     "id": "GH200-CA-0157",
     "category": "custom-actions",
@@ -2864,50 +2866,50 @@
   {
     "id": "GH200-CA-0169",
     "category": "custom-actions",
-    "subcategory": "variables",
+    "subcategory": "glob",
     "difficulty": "beginner",
     "type": "single",
-    "question": "Toolkitを使わないシェル実装で完全なWebhook本文のJSONファイルを開く。ファイル位置は？",
+    "question": "アクションが成果物候補を @actions/glob で検索する。相対パスのパターンの基準は？",
     "code": null,
     "codeLanguage": null,
     "choices": [
       {
-        "text": "GITHUB_REF",
-        "explanation": "参照名",
-        "id": "a"
+        "id": "a",
+        "text": "ツールのキャッシュ",
+        "explanation": "ツール検索とパターン照合は別"
       },
       {
-        "text": "GITHUB_EVENT_PATH",
-        "explanation": "イベント本体を格納した場所",
-        "id": "b"
+        "id": "b",
+        "text": "現在の作業ディレクトリ",
+        "explanation": "相対パターンはここを起点に解決される"
       },
       {
-        "text": "GITHUB_OUTPUT",
-        "explanation": "出力先",
-        "id": "c"
+        "id": "c",
+        "text": "常にユーザーのホーム",
+        "explanation": "ホーム参照のチルダとは異なる"
       },
       {
-        "text": "GITHUB_EVENT_NAME",
-        "explanation": "イベントの種類",
-        "id": "d"
+        "id": "d",
+        "text": "システムの一時ディレクトリ",
+        "explanation": "一時ファイルの保存先とは独立"
       }
     ],
     "correctAnswers": [
       "b"
     ],
-    "explanation": "イベント本体を格納した場所。",
+    "explanation": "相対パターンはここを起点に解決される。",
     "references": [
       {
-        "title": "GitHub · variables",
-        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/variables"
+        "title": "toolkit/packages/glob at main · actions/toolkit · GitHub",
+        "url": "https://github.com/actions/toolkit/tree/main/packages/glob"
       }
     ],
     "tags": [
-      "variables",
+      "glob",
       "custom-actions"
     ],
-    "createdAt": "2026-12-16",
-    "lastVerifiedAt": "2026-12-16",
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
     "verificationStatus": "verified"
   },
   {

@@ -395,38 +395,38 @@
   {
     "id": "GH200-TS-0141",
     "category": "troubleshooting",
-    "subcategory": "schedule",
+    "subcategory": "branch-protection",
     "difficulty": "advanced",
     "type": "single",
-    "question": "Enterprise Managed Users を使う企業で cron の actor が IdP で無効化されて以降、定期実行が止まった。スケジュール自体は妥当。理由は？",
+    "question": "既存のブランチ保護ルールを管理者が編集しても監査が起動しない。ファイルは既定ブランチにあり、現在は branch_protection_rule の created だけを購読中。追加すべき活動種別は？",
     "code": null,
     "codeLanguage": null,
     "choices": [
       {
         "id": "c",
-        "text": "IdP 変更でタイムゾーンが消去された",
-        "explanation": "時刻の定義とは別"
+        "text": "deleted",
+        "explanation": "ルールが削除されたときを指す"
       },
       {
         "id": "b",
-        "text": "実行に必ず個人の PAT が必要",
-        "explanation": "cron 自体には不要"
+        "text": "synchronize",
+        "explanation": "PR の作業元更新を指す"
       },
       {
         "id": "d",
-        "text": "組織では schedule を利用できない",
-        "explanation": "利用可能なイベント"
+        "text": "renamed",
+        "explanation": "このイベントで独立した変更種別ではない"
       },
       {
         "id": "a",
-        "text": "関連する actor のアカウントが有効である必要がある",
-        "explanation": "プロビジョニング解除で実行されなくなる"
+        "text": "edited",
+        "explanation": "既存ルールの設定変更が対象"
       }
     ],
     "correctAnswers": [
       "a"
     ],
-    "explanation": "関連する actor のアカウントが有効である必要がある。プロビジョニング解除で実行されなくなる。",
+    "explanation": "既存ルールの設定変更が対象。",
     "references": [
       {
         "title": "Events that trigger workflows - GitHub Docs",
@@ -434,11 +434,11 @@
       }
     ],
     "tags": [
-      "schedule",
+      "branch-protection",
       "troubleshooting"
     ],
-    "createdAt": "2026-12-16",
-    "lastVerifiedAt": "2026-12-16",
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
     "verificationStatus": "verified"
   },
   {
@@ -1121,38 +1121,38 @@
   {
     "id": "GH200-TS-0156",
     "category": "troubleshooting",
-    "subcategory": "runner",
+    "subcategory": "runner-identity",
     "difficulty": "advanced",
     "type": "single",
-    "question": "前のジョブで作ったファイルが runner.temp に残った。同じマシンを使い、標準のクリーンアップは動いていた。調べるべき原因は？",
+    "question": "同じ run の診断データを runner.name で集計したら、組織とリポジトリに異なるマシンを用意したのに一件にまとまった。データの欠損がない場合の原因は？",
     "code": null,
     "codeLanguage": null,
     "choices": [
       {
         "id": "a",
-        "text": "ランナーの実行ユーザーに削除権限がない",
-        "explanation": "削除できないファイルは残り得る"
+        "text": "登録範囲をまたいで名前が重複した",
+        "explanation": "組織とリポジトリのランナー間で名前の一意性は保証されない"
       },
       {
         "id": "b",
-        "text": "temp は常に永続保存用",
-        "explanation": "開始と終了時に掃除される"
+        "text": "runner.name はジョブの表示名",
+        "explanation": "実行機の名前が入る"
       },
       {
         "id": "d",
-        "text": "完了したジョブが成功だった",
-        "explanation": "成否だけでは説明できない"
+        "text": "複数のマシンには同じ UUID が自動発行される",
+        "explanation": "参照している値は UUID ではない"
       },
       {
         "id": "c",
-        "text": "temp を参照すると削除対象外になる",
-        "explanation": "参照だけでは変わらない"
+        "text": "runner.name は全実行で OS 名に正規化",
+        "explanation": "OS は runner.os にある"
       }
     ],
     "correctAnswers": [
       "a"
     ],
-    "explanation": "ランナーの実行ユーザーに削除権限がない。削除できないファイルは残り得る。",
+    "explanation": "組織とリポジトリのランナー間で名前の一意性は保証されない。",
     "references": [
       {
         "title": "Contexts reference - GitHub Docs",
@@ -1160,11 +1160,11 @@
       }
     ],
     "tags": [
-      "runner",
+      "runner-identity",
       "troubleshooting"
     ],
-    "createdAt": "2026-12-16",
-    "lastVerifiedAt": "2026-12-16",
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
     "verificationStatus": "verified"
   },
   {
@@ -1957,38 +1957,38 @@
   {
     "id": "GH200-TS-0173",
     "category": "troubleshooting",
-    "subcategory": "timeout",
+    "subcategory": "service-command",
     "difficulty": "advanced",
     "type": "single",
-    "question": "セルフホスト機の長時間ジョブで開始直後は成功していた API 呼び出しが25時間後に認証失敗。ジョブ上限は30時間。既定トークンについて考慮する制約は？",
+    "question": "サービスコンテナの既定の起動プログラムは正しいが、イメージに定義された CMD 引数で初期化が失敗する。ENTRYPOINT を維持し services.db の下で CMD だけを置き換えるキーは？",
     "code": null,
     "codeLanguage": null,
     "choices": [
       {
         "id": "a",
-        "text": "利用は最長24時間",
-        "explanation": "ジョブの終了時刻より前に失効し得る"
+        "text": "command",
+        "explanation": "イメージの既定コマンドに代わる引数を渡せる"
       },
       {
         "id": "d",
-        "text": "ログの保持期限まで有効",
-        "explanation": "保持日数とは別"
+        "text": "credentials",
+        "explanation": "レジストリの認証に使用する"
       },
       {
         "id": "c",
-        "text": "初回 API 呼び出しで必ず失効",
-        "explanation": "単回専用ではない"
+        "text": "ports",
+        "explanation": "通信先の対応を定義する"
       },
       {
         "id": "b",
-        "text": "ジョブ上限まで必ず有効",
-        "explanation": "トークン側に別の上限がある"
+        "text": "entrypoint",
+        "explanation": "実行プログラム自体を置き換える"
       }
     ],
     "correctAnswers": [
       "a"
     ],
-    "explanation": "利用は最長24時間。ジョブの終了時刻より前に失効し得る。",
+    "explanation": "イメージの既定コマンドに代わる引数を渡せる。",
     "references": [
       {
         "title": "Workflow syntax for GitHub Actions - GitHub Docs",
@@ -1996,11 +1996,11 @@
       }
     ],
     "tags": [
-      "timeout",
+      "service-command",
       "troubleshooting"
     ],
-    "createdAt": "2026-12-16",
-    "lastVerifiedAt": "2026-12-16",
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
     "verificationStatus": "verified"
   },
   {

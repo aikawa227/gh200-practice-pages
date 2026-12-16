@@ -1922,151 +1922,151 @@
   {
     "id": "GH200-EN-0241",
     "category": "enterprise",
-    "subcategory": "再利用の深さ",
+    "subcategory": "チェックスイート",
     "difficulty": "advanced",
     "type": "single",
-    "question": "起点を1階層目として、各ワークフローが次の1件だけを呼ぶ。循環なしで再利用の呼び出しを直列に何回まで重ねられるか。",
+    "question": "あるチェックスイートに外部の Checks API 連携で作成したチェック実行が49,990件ある。同じチェックスイートに Actions がさらに20件のチェック実行を追加したい。1チェックスイートの上限を考えると何件まで追加できるか。",
     "code": null,
     "codeLanguage": null,
     "choices": [
       {
         "id": "a",
-        "text": "3回",
-        "explanation": "現在の階層上限より少ない。"
+        "text": "20件",
+        "explanation": "外部連携による実行も上限の対象だ。"
       },
       {
         "id": "b",
-        "text": "10回",
-        "explanation": "起点を含めると11階層になる。"
+        "text": "0件",
+        "explanation": "上限まで10件分の余地がある。"
       },
       {
         "id": "c",
-        "text": "50回",
-        "explanation": "一意な呼出先総数と深さは異なる。"
+        "text": "1件",
+        "explanation": "上限直前でも1件だけに制限されるわけではない。"
       },
       {
         "id": "d",
-        "text": "9回",
-        "explanation": "起点を含めた最大10階層に相当する。"
+        "text": "10件",
+        "explanation": "作成元を問わず1チェックスイートあたり合計50,000件までだ。"
       }
     ],
     "correctAnswers": [
       "d"
     ],
-    "explanation": "起点を含めた最大10階層に相当する。",
+    "explanation": "作成元を問わず1チェックスイートあたり合計50,000件までだ。",
     "references": [
       {
-        "title": "Reusing workflow configurations",
-        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+        "title": "Actions limits",
+        "url": "https://docs.github.com/en/actions/reference/limits"
       }
     ],
     "tags": [
-      "再利用の深さ",
+      "チェックスイート",
       "enterprise",
       "Enterprise Policies"
     ],
     "createdAt": "2026-12-16",
-    "lastVerifiedAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-17",
     "verificationStatus": "verified"
   },
   {
     "id": "GH200-EN-0242",
     "category": "enterprise",
-    "subcategory": "再利用の総数",
+    "subcategory": "キュー容量",
     "difficulty": "exam",
     "type": "single",
-    "question": "起点から異なる再利用ワークフロー10本を呼び、各々がさらに固有の別ワークフロー5本を呼ぶ。重複はない。上限に照らしてどの判断になるか。",
+    "question": "既定のキュー投入上限を使うリポジトリで、10秒間に480件の実行をキューに入れた。それぞれが10種類の再利用ワークフローを呼ぶ。同じ10秒間に、さらに30件の独立した実行を順に投入すると、上限だけを考えて何件追加できるか。",
     "code": null,
     "codeLanguage": null,
     "choices": [
       {
         "id": "a",
-        "text": "合計60本で上限超過",
-        "explanation": "ネストを含む一意な参照先は50本までだ。"
+        "text": "20件",
+        "explanation": "再利用部分を含む各実行を1件と数える。10秒間の500件枠から480件を引く。"
       },
       {
         "id": "b",
-        "text": "起点も含めた61本がカウント対象",
-        "explanation": "起点は呼ばれたワークフローではない。"
+        "text": "0件",
+        "explanation": "再利用先をそれぞれ独立した投入として数えない。"
       },
       {
         "id": "c",
-        "text": "末端の50本だけなので可能",
-        "explanation": "中間の10本も対象だ。"
+        "text": "30件",
+        "explanation": "起動イベントの上限とは別に実行の投入上限がある。"
       },
       {
         "id": "d",
-        "text": "直接の10本だけなので可能",
-        "explanation": "子孫も数える。"
+        "text": "2件",
+        "explanation": "空き枠を再利用先の数で割る必要はない。"
       }
     ],
     "correctAnswers": [
       "a"
     ],
-    "explanation": "ネストを含む一意な参照先は50本までだ。",
+    "explanation": "再利用部分を含む各実行を1件と数える。10秒間の500件枠から480件を引く。",
     "references": [
       {
-        "title": "Reusing workflow configurations",
-        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+        "title": "Actions limits",
+        "url": "https://docs.github.com/en/actions/reference/limits"
       }
     ],
     "tags": [
-      "再利用の総数",
+      "キュー容量",
       "enterprise",
       "Enterprise Policies"
     ],
     "createdAt": "2026-12-16",
-    "lastVerifiedAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-17",
     "verificationStatus": "verified"
   },
   {
     "id": "GH200-EN-0243",
     "category": "enterprise",
-    "subcategory": "共有値",
+    "subcategory": "保持期間の取得",
     "difficulty": "intermediate",
     "type": "single",
-    "question": "呼出元のワークフロー直下に env で REGION を定義した。共通ワークフローで同値を使いたい。両側の複数ファイルで共有できる選択は何か。",
+    "question": "複数のリポジトリで共通の監査スクリプトを動かす。実行ログと Artifact の保持日数をランナーから取得できる既定変数はどれか。",
     "code": null,
     "codeLanguage": null,
     "choices": [
       {
         "id": "a",
-        "text": "共通側で常に inputs.REGION を参照",
-        "explanation": "入力として渡していない。"
+        "text": "GITHUB_RUN_NUMBER",
+        "explanation": "そのワークフローの実行通番だ。"
       },
       {
         "id": "b",
-        "text": "組織の構成変数を vars で参照",
-        "explanation": "呼出元が使える変数ならファイルをまたいで共有できる。"
+        "text": "GITHUB_RETENTION_DAYS",
+        "explanation": "ワークフロー実行に適用される保持日数を表す。"
       },
       {
         "id": "c",
-        "text": "呼出元で GITHUB_ENV に書くだけ",
-        "explanation": "同一ジョブの後続ステップ向けだ。"
+        "text": "GITHUB_RUN_ATTEMPT",
+        "explanation": "同じ実行内の試行回数だ。"
       },
       {
         "id": "d",
-        "text": "呼出元の env が自動伝播すると考える",
-        "explanation": "別のワークフローには継承されない。"
+        "text": "GITHUB_WORKFLOW_REF",
+        "explanation": "定義ファイルのパスと参照を示す。"
       }
     ],
     "correctAnswers": [
       "b"
     ],
-    "explanation": "呼出元が使える変数ならファイルをまたいで共有できる。",
+    "explanation": "ワークフロー実行に適用される保持日数を表す。",
     "references": [
       {
-        "title": "Reusing workflow configurations",
-        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+        "title": "Variables reference",
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/variables"
       }
     ],
     "tags": [
-      "共有値",
+      "保持期間の取得",
       "enterprise",
       "Enterprise Policies"
     ],
     "createdAt": "2026-12-16",
-    "lastVerifiedAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-17",
     "verificationStatus": "verified"
   },
   {
@@ -2123,101 +2123,101 @@
   {
     "id": "GH200-EN-0245",
     "category": "enterprise",
-    "subcategory": "競合グループ",
+    "subcategory": "CNAME",
     "difficulty": "exam",
     "type": "single",
-    "question": "同じ実行で共通ワークフローの開始時に親がキャンセルされた。親子とも github.workflow だけを concurrency.group に使い cancel-in-progress を有効にしている。最も直接的な対処は何か。",
+    "question": "GitHub ホスト型ランナー向けにホスト名ベースの通信許可リストを維持している。製品は DNS の別名を自動追跡しない。ドキュメント掲載のドメインを許可したが、名前解決後の接続が一部拒否される。継続運用に適した対処はどれか。",
     "code": null,
     "codeLanguage": null,
     "choices": [
       {
         "id": "a",
-        "text": "親のタイムアウトを延長",
-        "explanation": "排他によるキャンセルを防げない。"
+        "text": "現在の参照先だけを永久に許可する",
+        "explanation": "別名の指す先が変わると再発する。"
       },
       {
         "id": "b",
-        "text": "子のファイル名だけ変更",
-        "explanation": "親の名前を使う点は変わらない。"
+        "text": "ジョブの並列数を減らす",
+        "explanation": "名前解決先の許可規則は変わらない。"
       },
       {
         "id": "c",
-        "text": "親子で group の接頭辞を分ける",
-        "explanation": "子でも親のワークフロー名になるため同じグループで競合する。"
+        "text": "掲載名を基準に CNAME の連鎖を追って規則を更新する",
+        "explanation": "ファイアウォールによっては参照先も許可する必要があり、参照先は変わり得る。"
       },
       {
         "id": "d",
-        "text": "子の並列数を1に制限",
-        "explanation": "親とのグループ衝突は残る。"
+        "text": "ランナーの表示ラベルを DNS 名に合わせる",
+        "explanation": "実行先のラベルと宛先の認可は別の仕組みだ。"
       }
     ],
     "correctAnswers": [
       "c"
     ],
-    "explanation": "子でも親のワークフロー名になるため同じグループで競合する。",
+    "explanation": "ファイアウォールによっては参照先も許可する必要があり、参照先は変わり得る。",
     "references": [
       {
-        "title": "Reusing workflow configurations",
-        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+        "title": "GitHub-hosted runners reference",
+        "url": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
       }
     ],
     "tags": [
-      "競合グループ",
+      "CNAME",
       "enterprise",
-      "Enterprise Policies"
+      "Runner"
     ],
     "createdAt": "2026-12-16",
-    "lastVerifiedAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-17",
     "verificationStatus": "verified"
   },
   {
     "id": "GH200-EN-0246",
     "category": "enterprise",
-    "subcategory": "再利用の課金",
+    "subcategory": "利用対象の監査",
     "difficulty": "intermediate",
     "type": "single",
-    "question": "アプリ組織の非公開リポジトリから別組織が公開する再利用ワークフローを呼ぶ。GitHub ホスト型の割当と課金はどの文脈で決まるか。",
+    "question": "組織 acme の Actions 利用ポリシーは enabled_repositories が selected だ。実行を許可されたリポジトリを REST の GET で列挙するときのパスはどれか。",
     "code": null,
     "codeLanguage": null,
     "choices": [
       {
         "id": "a",
-        "text": "どちらも呼出元",
-        "explanation": "提供側が公開でも実行主体は呼出元だ。"
+        "text": "/orgs/acme/actions/permissions/repositories",
+        "explanation": "実行可能なリポジトリの選択一覧が返る。"
       },
       {
         "id": "b",
-        "text": "課金だけ提供元",
-        "explanation": "共通部品の作者には請求されない。"
+        "text": "/orgs/acme/actions/permissions",
+        "explanation": "全体のポリシー種別を返す。"
       },
       {
         "id": "c",
-        "text": "どちらも提供元",
-        "explanation": "提供側のランナー枠は借りられない。"
+        "text": "/orgs/acme/actions/permissions/selected-actions",
+        "explanation": "許可するアクションの一覧を扱う。"
       },
       {
         "id": "d",
-        "text": "割当だけ提供元",
-        "explanation": "割当も呼出元で評価する。"
+        "text": "/orgs/acme/actions/runner-groups",
+        "explanation": "自己ホスト型ランナー群を列挙する。"
       }
     ],
     "correctAnswers": [
       "a"
     ],
-    "explanation": "提供側が公開でも実行主体は呼出元だ。",
+    "explanation": "実行可能なリポジトリの選択一覧が返る。",
     "references": [
       {
-        "title": "Reusing workflow configurations",
-        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+        "title": "REST API endpoints for GitHub Actions permissions",
+        "url": "https://docs.github.com/en/rest/actions/permissions"
       }
     ],
     "tags": [
-      "再利用の課金",
+      "利用対象の監査",
       "enterprise",
       "Enterprise Policies"
     ],
     "createdAt": "2026-12-16",
-    "lastVerifiedAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-17",
     "verificationStatus": "verified"
   },
   {
@@ -2274,41 +2274,41 @@
   {
     "id": "GH200-EN-0248",
     "category": "enterprise",
-    "subcategory": "ネストの閲覧権",
+    "subcategory": "グループ継承",
     "difficulty": "advanced",
     "type": "boolean",
-    "question": "A → B → C と再利用する。A は B を参照でき、B は C を参照できるが、A には C の利用許可がない。結果はどうなるか。",
+    "question": "Enterprise から組織に共有されたランナーグループで、公開リポジトリからの利用が禁止されている。組織だけでこの制限を上書きして公開リポジトリに使わせられる。",
     "code": null,
     "codeLanguage": null,
     "choices": [
       {
         "id": "a",
-        "text": "失敗する",
-        "explanation": "起点の A がネストされた各参照先にアクセスできる必要がある。"
+        "text": "誤り",
+        "explanation": "Enterprise から共有されたグループではこの設定を組織が上書きできない。"
       },
       {
         "id": "b",
-        "text": "成功する",
-        "explanation": "中間の B が C を利用できるだけでは足りない。"
+        "text": "正しい",
+        "explanation": "組織自身が作成したグループの管理権限と混同している。"
       }
     ],
     "correctAnswers": [
       "a"
     ],
-    "explanation": "起点の A がネストされた各参照先にアクセスできる必要がある。",
+    "explanation": "Enterprise から共有されたグループではこの設定を組織が上書きできない。",
     "references": [
       {
-        "title": "Reusing workflow configurations",
-        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+        "title": "Managing access to self-hosted runners using groups",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/manage-access"
       }
     ],
     "tags": [
-      "ネストの閲覧権",
+      "グループ継承",
       "enterprise",
-      "Enterprise Policies"
+      "Runner"
     ],
     "createdAt": "2026-12-16",
-    "lastVerifiedAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-17",
     "verificationStatus": "verified"
   },
   {
@@ -2364,51 +2364,51 @@
   {
     "id": "GH200-EN-0250",
     "category": "enterprise",
-    "subcategory": "テンプレート権限",
+    "subcategory": "既定グループ",
     "difficulty": "beginner",
     "type": "single",
-    "question": "組織の非公開 .github にあるテンプレートを対象範囲内の非公開プロジェクトで使う。利用者またはチームに対する .github の最小権限は何か。",
+    "question": "組織へ自己ホスト型ランナーを新規登録した。グループを特に指定しなかった場合、登録直後にどこへ入るか。",
     "code": null,
     "codeLanguage": null,
     "choices": [
       {
         "id": "a",
-        "text": "Admin",
-        "explanation": "所有者に近い管理権を与える必要はない。"
+        "text": "グループ未所属",
+        "explanation": "未指定でも既定の所属先がある。"
       },
       {
         "id": "b",
-        "text": "Maintain",
-        "explanation": "設定管理権限まで必要ない。"
+        "text": "直近に作ったグループ",
+        "explanation": "作成日時で所属先を選ばない。"
       },
       {
         "id": "c",
-        "text": "Write",
-        "explanation": "利用するだけなら編集権は不要だ。"
+        "text": "すべてのグループ",
+        "explanation": "複数のグループへ一括登録されない。"
       },
       {
         "id": "d",
-        "text": "Read",
-        "explanation": "テンプレートを読む権限を付与する。"
+        "text": "組織の既定グループ",
+        "explanation": "明示指定しない場合は既定グループに入り、後から移動できる。"
       }
     ],
     "correctAnswers": [
       "d"
     ],
-    "explanation": "テンプレートを読む権限を付与する。",
+    "explanation": "明示指定しない場合は既定グループに入り、後から移動できる。",
     "references": [
       {
-        "title": "Reusing workflow configurations",
-        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+        "title": "Managing access to self-hosted runners using groups",
+        "url": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/manage-access"
       }
     ],
     "tags": [
-      "テンプレート権限",
+      "既定グループ",
       "enterprise",
-      "Enterprise Policies"
+      "Runner"
     ],
     "createdAt": "2026-12-16",
-    "lastVerifiedAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-17",
     "verificationStatus": "verified"
   }
 ]

@@ -1950,50 +1950,50 @@
   {
     "id": "GH200-TS-0077",
     "category": "troubleshooting",
-    "subcategory": "入力上限",
+    "subcategory": "workflow-api",
     "difficulty": "advanced",
     "type": "single",
-    "question": "GitHub.comの現行RESTでworkflow dispatchに26個の独立したinputsプロパティを渡す設計をレビューする。どの制約に触れる？",
+    "question": "REST で特定のワークフローを取得したいが、画面の表示名「本番検査」を workflow_id に入れると見つからない。数値 ID を調べずに GET /repos/O/R/actions/workflows/ の末尾に指定できるのは？",
     "code": null,
     "codeLanguage": null,
     "choices": [
       {
         "id": "a",
-        "text": "最大25個",
-        "explanation": "inputsのプロパティ数を超えている。"
+        "text": "prod.yml",
+        "explanation": "ワークフローファイル名で定義を指定できる"
       },
       {
         "id": "b",
-        "text": "最大100個",
-        "explanation": "ページサイズの上限と混同。"
+        "text": "refs/heads/main",
+        "explanation": "ブランチの参照は定義を識別しない"
       },
       {
         "id": "c",
-        "text": "最大20個",
-        "explanation": "CLIの実行一覧の既定件数と混同。"
+        "text": "prod.yml@main",
+        "explanation": "再利用時の参照構文とは異なる"
       },
       {
         "id": "d",
-        "text": "最大10個",
-        "explanation": "現行ドキュメントの値と異なる。"
+        "text": "ジョブ ID",
+        "explanation": "定義内部でのみ有効な名前"
       }
     ],
     "correctAnswers": [
       "a"
     ],
-    "explanation": "最大25個。inputsのプロパティ数を超えている。",
+    "explanation": "ワークフローファイル名で定義を指定できる。",
     "references": [
       {
-        "title": "workflows",
+        "title": "REST API endpoints for workflows - GitHub Docs",
         "url": "https://docs.github.com/en/rest/actions/workflows"
       }
     ],
     "tags": [
-      "入力上限",
-      "workflows"
+      "workflow-api",
+      "troubleshooting"
     ],
-    "createdAt": "2026-12-16",
-    "lastVerifiedAt": "2026-12-16",
+    "createdAt": "2026-12-17",
+    "lastVerifiedAt": "2026-12-17",
     "verificationStatus": "verified"
   },
   {

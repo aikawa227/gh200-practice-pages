@@ -2286,38 +2286,38 @@
   {
     "id": "GH200-EN-0197",
     "category": "enterprise",
-    "subcategory": "コンテキスト",
+    "subcategory": "変数の切り捨て",
     "difficulty": "advanced",
     "type": "single",
-    "question": "ワークフローで明示的な env の指定はない。ランナーでは既定の GITHUB_REF を読めるのに env.GITHUB_REF では得られない。理由は何か。",
+    "question": "組織変数はなく、リポジトリに40 KB ずつの構成変数 A、B、C、D、E、F、G がある。G だけが使えない。名前を変えずに全変数を使うにはどの変更が有効か。",
     "code": null,
     "codeLanguage": null,
     "choices": [
       {
         "id": "a",
-        "text": "Secret に自動変換される",
-        "explanation": "機密化のためではない。"
+        "text": "G を最後に登録し直す",
+        "explanation": "更新順では選ばれない。"
       },
       {
         "id": "b",
-        "text": "文字数上限を超えた",
-        "explanation": "短い ref でも同じだ。"
+        "text": "G の参照を YAML の先頭に移動",
+        "explanation": "参照順は枠の割当を変更しない。"
       },
       {
         "id": "c",
-        "text": "既定変数は env 定義由来ではない",
-        "explanation": "対応する github.ref を式で参照する。"
+        "text": "A のサイズを10 KB に縮小",
+        "explanation": "名前順に256 KB の枠を使う。合計250 KB になれば G まで収まる。"
       },
       {
         "id": "d",
-        "text": "Git の fetch が不足",
-        "explanation": "既定値と env の対応は取得履歴に依存しない。"
+        "text": "同じ値のまま実行先を大規模ランナーに変更",
+        "explanation": "計算資源を増やしても変数の合計枠は変わらない。"
       }
     ],
     "correctAnswers": [
       "c"
     ],
-    "explanation": "対応する github.ref を式で参照する。",
+    "explanation": "名前順に256 KB の枠を使う。合計250 KB になれば G まで収まる。",
     "references": [
       {
         "title": "Variables reference",
@@ -2325,62 +2325,62 @@
       }
     ],
     "tags": [
-      "コンテキスト",
+      "変数の切り捨て",
       "enterprise",
       "Secrets・Variables"
     ],
     "createdAt": "2026-12-16",
-    "lastVerifiedAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-17",
     "verificationStatus": "verified"
   },
   {
     "id": "GH200-EN-0198",
     "category": "enterprise",
-    "subcategory": "再利用と環境",
+    "subcategory": "公開鍵の委譲",
     "difficulty": "advanced",
     "type": "single",
-    "question": "本番の Environment Secret を扱う共通ワークフローに環境を結び付ける。environment キーワードはどこへ書くか。",
+    "question": "組織 Secret のローテーションを分業し、ある GitHub App には組織の暗号化用公開鍵の取得だけを担当させたい。Get an organization public key に必要な最小の組織権限はどれか。",
     "code": null,
     "codeLanguage": null,
     "choices": [
       {
         "id": "a",
-        "text": "on.workflow_call の直下",
-        "explanation": "実行先の環境指定ではない。"
+        "text": "Secrets の書込",
+        "explanation": "更新担当には必要だが、鍵の取得だけには過剰だ。"
       },
       {
         "id": "b",
-        "text": "呼び出された側の実行ジョブ",
-        "explanation": "呼び出すだけのジョブには environment を置けない。"
+        "text": "Secrets の読取",
+        "explanation": "暗号化用公開鍵の取得は参照操作だ。値を書き込む権限は不要だ。"
       },
       {
         "id": "c",
-        "text": "呼び出し側のステップ",
-        "explanation": "再利用ワークフローはジョブとして呼ぶ。"
+        "text": "Variables の読取",
+        "explanation": "構成変数の権限では Secret 用の鍵を取得できない。"
       },
       {
         "id": "d",
-        "text": "呼び出し専用ジョブの uses と同じ階層",
-        "explanation": "そのジョブで使えない項目だ。"
+        "text": "Members の読取",
+        "explanation": "メンバー一覧へのアクセス権とは異なる。"
       }
     ],
     "correctAnswers": [
       "b"
     ],
-    "explanation": "呼び出すだけのジョブには environment を置けない。",
+    "explanation": "暗号化用公開鍵の取得は参照操作だ。値を書き込む権限は不要だ。",
     "references": [
       {
-        "title": "Reuse workflows",
-        "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows"
+        "title": "REST API endpoints for GitHub Actions Secrets",
+        "url": "https://docs.github.com/en/rest/actions/secrets"
       }
     ],
     "tags": [
-      "再利用と環境",
+      "公開鍵の委譲",
       "enterprise",
       "Secrets・Variables"
     ],
     "createdAt": "2026-12-16",
-    "lastVerifiedAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-17",
     "verificationStatus": "verified"
   },
   {

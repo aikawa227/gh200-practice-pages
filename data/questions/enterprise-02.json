@@ -634,51 +634,51 @@
   {
     "id": "GH200-EN-0064",
     "category": "enterprise",
-    "subcategory": "イメージ履歴",
+    "subcategory": "ダウンロード経路",
     "difficulty": "intermediate",
     "type": "single",
-    "question": "過去の特定ジョブで使ったホスト型イメージと搭載ソフトの版を特定したい。最も直接的な手掛かりはどこか。",
+    "question": "組織管理のファイアウォール経由で GitHub ホスト型ランナーから API には接続できるが、公開アクションのダウンロード時だけ通信を拒否される。公式の用途別一覧で最初に確認するドメインはどれか。",
     "code": null,
     "codeLanguage": null,
     "choices": [
       {
         "id": "a",
-        "text": "ワークフローの名前",
-        "explanation": "イメージの実版は記録しない。"
+        "text": "results-receiver.actions.githubusercontent.com",
+        "explanation": "実行結果やログなどの送信に関係する。"
       },
       {
         "id": "b",
-        "text": "ジョブの課金明細",
-        "explanation": "搭載ソフトの内訳ではない。"
+        "text": "github-releases.githubusercontent.com",
+        "explanation": "ランナーの版更新に関係する。"
       },
       {
         "id": "c",
-        "text": "Set up job のログ",
-        "explanation": "実行時のイメージ情報を確認できる。"
+        "text": "codeload.github.com",
+        "explanation": "アクションをダウンロードするための通信先だ。"
       },
       {
         "id": "d",
-        "text": "現在の main の一覧",
-        "explanation": "更新後は過去と異なり得る。"
+        "text": "api.github.com",
+        "explanation": "一般の API 通信はすでに成功している。"
       }
     ],
     "correctAnswers": [
       "c"
     ],
-    "explanation": "実行時のイメージ情報を確認できる。",
+    "explanation": "アクションをダウンロードするための通信先だ。",
     "references": [
       {
-        "title": "GitHub Actions runner images",
-        "url": "https://github.com/actions/runner-images"
+        "title": "GitHub-hosted runners reference",
+        "url": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
       }
     ],
     "tags": [
-      "イメージ履歴",
+      "ダウンロード経路",
       "enterprise",
       "Runner"
     ],
     "createdAt": "2026-12-16",
-    "lastVerifiedAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-17",
     "verificationStatus": "verified"
   },
   {

@@ -667,7 +667,7 @@
     "subcategory": "PAT",
     "difficulty": "intermediate",
     "type": "single",
-    "question": "退職したメンバーが発行したPATが、本人の組織アクセス削除後に使えなくなった。該当する種類は？",
+    "question": "発行者が退職し、組織の非公開リポジトリへの本人のアクセス権がすべて削除された。このリポジトリに以後アクセスできなくなる PAT の種類はどれか。",
     "code": null,
     "codeLanguage": null,
     "choices": [
@@ -677,7 +677,7 @@
         "id": "a"
       },
       {
-        "text": "どちらも失効日まで有効",
+        "text": "どちらも失効日までアクセス可能",
         "explanation": "権限削除の影響を受ける",
         "id": "b"
       },
@@ -695,7 +695,7 @@
     "correctAnswers": [
       "a"
     ],
-    "explanation": "どちらも発行者のアクセスに依存。",
+    "explanation": "どちらの PAT も発行者が持つ権限の範囲で動作する。このリポジトリへのアクセスを失うことと、トークン自体の失効は別だ。",
     "references": [
       {
         "title": "GitHub · PAT",
@@ -707,7 +707,7 @@
       "security"
     ],
     "createdAt": "2026-12-16",
-    "lastVerifiedAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-17",
     "verificationStatus": "verified"
   },
   {
@@ -2176,7 +2176,7 @@
     "subcategory": "Sigstore",
     "difficulty": "intermediate",
     "type": "boolean",
-    "question": "非公開リポジトリの証明も、公開版と同じ透明性ログでインターネットに公開される。",
+    "question": "GitHub Enterprise Cloud の非公開リポジトリで生成した成果物証明も、公開リポジトリと同じ透明性ログでインターネットに公開される。",
     "code": null,
     "codeLanguage": null,
     "choices": [
@@ -2199,6 +2199,10 @@
       {
         "title": "GitHub · Sigstore",
         "url": "https://docs.github.com/en/actions/concepts/security/artifact-attestations"
+      },
+      {
+        "title": "Using artifact attestations to establish provenance for builds",
+        "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations"
       }
     ],
     "tags": [
@@ -2206,7 +2210,7 @@
       "security"
     ],
     "createdAt": "2026-12-16",
-    "lastVerifiedAt": "2026-12-16",
+    "lastVerifiedAt": "2026-12-17",
     "verificationStatus": "verified"
   },
   {
